@@ -5,6 +5,10 @@ import { Notify, Loading, Dialog, QSpinnerClock, QSpinnerTail } from 'quasar';
 import { t } from 'src/i18n';
 
 export default class Alerts {
+  private static _loadingShownAt = 0;
+  private static _loadingMinDurationMs = 0;
+  private static _loadingHideTimer: ReturnType<typeof setTimeout> | null = null;
+
   static _toast(
     message: string,
     type: 'positive' | 'negative' | 'warning' | 'info' | 'ongoing' = 'info',
@@ -36,7 +40,13 @@ export default class Alerts {
     this._toast(t(message), 'negative');
   }
 
-  static showLoading(message: string, spinnerClock: boolean = false) {
+  static showLoading(message: string, spinnerClock: boolean = false, minDurationMs: number = 0) {
+    if (this._loadingHideTimer) {
+      clearTimeout(this._loadingHideTimer);
+      this._loadingHideTimer = null;
+    }
+    this._loadingShownAt = Date.now();
+    this._loadingMinDurationMs = Math.max(0, minDurationMs);
     Loading.show({
       message: t(message),
       boxClass: 'bg-grey-2 text-grey-9 text-bold',
@@ -45,7 +55,33 @@ export default class Alerts {
     });
   }
 
-  static hideLoading() {
+  static hideLoading(immediate: boolean = false) {
+    if (this._loadingHideTimer) {
+      clearTimeout(this._loadingHideTimer);
+      this._loadingHideTimer = null;
+    }
+
+    if (immediate) {
+      this._loadingShownAt = 0;
+      this._loadingMinDurationMs = 0;
+      Loading.hide();
+      return;
+    }
+
+    const elapsed = Date.now() - this._loadingShownAt;
+    const remaining = this._loadingMinDurationMs - elapsed;
+    if (remaining > 0) {
+      this._loadingHideTimer = setTimeout(() => {
+        this._loadingHideTimer = null;
+        this._loadingShownAt = 0;
+        this._loadingMinDurationMs = 0;
+        Loading.hide();
+      }, remaining);
+      return;
+    }
+
+    this._loadingShownAt = 0;
+    this._loadingMinDurationMs = 0;
     Loading.hide();
   }
 

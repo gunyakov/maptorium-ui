@@ -42,6 +42,13 @@ const MEASURE_VERTEX_LABEL_LAYER_ID = 'measure-vertex-label';
 const TILE_SQUARE_PREVIEW_SOURCE_ID = 'tile-square-preview-source';
 const TILE_SQUARE_PREVIEW_FILL_LAYER_ID = 'tile-square-preview-fill';
 const TILE_SQUARE_PREVIEW_LINE_LAYER_ID = 'tile-square-preview-line';
+const ROUTE_LAYER_ORDER_ANCHORS = [
+  'gps-route-active-line-outline',
+  'gps-route-active-line-main',
+  'gps-route-history-line-main',
+  'gps-route-history-line-hover-outline',
+  'gps-route-history-line-hover-main',
+];
 
 class Drawer implements maplibregl.IControl {
   private _map: maplibregl.Map | undefined = undefined;
@@ -57,6 +64,7 @@ class Drawer implements maplibregl.IControl {
   private _onMapMouseMove: ((e?: unknown) => void) | undefined = undefined;
   private _onMapMouseOut: (() => void) | undefined = undefined;
   private _onMapLoad: (() => void) | undefined = undefined;
+  private _onStyleLoad: (() => void) | undefined = undefined;
   private _unsubscribePOIStore: (() => void) | undefined = undefined;
   private _saveButton: HTMLButtonElement | undefined = undefined;
   private _deleteButton: HTMLButtonElement | undefined = undefined;
@@ -130,12 +138,21 @@ class Drawer implements maplibregl.IControl {
       this._map.on('styledata', this._onStyleData);
 
       this._onMapLoad = () => {
-        this._syncPOILayersAndData();
+        this._syncPOILayersAndDataWithRetry();
         this._ensureTileSquarePreviewLayers();
         this._refreshTileSquarePreview();
         this._refreshMeasurementOverlay();
       };
       this._map.on('load', this._onMapLoad);
+
+      this._onStyleLoad = () => {
+        this._syncPOILayersAndDataWithRetry();
+        this._ensureTileSquarePreviewLayers();
+        this._refreshTileSquarePreview();
+        this._setHoveredFeatureId(this._hoveredFeatureId);
+        this._refreshMeasurementOverlay();
+      };
+      this._map.on('style.load', this._onStyleLoad);
 
       if (!this._unsubscribePOIStore) {
         this._unsubscribePOIStore = poiStore.$subscribe(() => {
@@ -334,6 +351,9 @@ class Drawer implements maplibregl.IControl {
     if (this._map && this._onMapLoad) {
       this._map.off('load', this._onMapLoad);
     }
+    if (this._map && this._onStyleLoad) {
+      this._map.off('style.load', this._onStyleLoad);
+    }
     this._setHoveredFeatureId(null);
     if (this._map && this._draw) {
       try {
@@ -359,6 +379,7 @@ class Drawer implements maplibregl.IControl {
     this._onMapMouseMove = undefined;
     this._onMapMouseOut = undefined;
     this._onMapLoad = undefined;
+    this._onStyleLoad = undefined;
     if (this._unsubscribePOIStore) {
       this._unsubscribePOIStore();
       this._unsubscribePOIStore = undefined;
@@ -423,7 +444,7 @@ class Drawer implements maplibregl.IControl {
   }
 
   public restoreSavedDrawings() {
-    this._syncPOILayersAndData();
+    this._syncPOILayersAndDataWithRetry();
     this._draw?.deleteAll();
     this._draw?.changeMode('simple_select', { featureIds: [] });
     this._refreshMeasurementOverlay();
@@ -1035,6 +1056,8 @@ class Drawer implements maplibregl.IControl {
     fromPOILayers = false,
   ): DrawFeatureId | null {
     if (!this._map) return null;
+    const poiQueryLayers = fromPOILayers ? this._getExistingPOIQueryLayers() : [];
+    if (fromPOILayers && poiQueryLayers.length === 0) return null;
     const queryPoint = fromPOILayers
       ? ([
           [point.x - 4, point.y - 4],
@@ -1045,15 +1068,7 @@ class Drawer implements maplibregl.IControl {
       queryPoint,
       fromPOILayers
         ? {
-            layers: [
-              POI_LAYER_POLYGON_FILL,
-              POI_LAYER_POLYGON_LINE,
-              POI_LAYER_LINE,
-              POI_LAYER_POINT,
-              POI_LAYER_POLYGON_HOVER_MAIN,
-              POI_LAYER_LINE_HOVER_MAIN,
-              POI_LAYER_POINT_HOVER_MAIN,
-            ],
+            layers: poiQueryLayers,
           }
         : undefined,
     );
@@ -1081,6 +1096,8 @@ class Drawer implements maplibregl.IControl {
     fromPOILayers = false,
   ): DrawFeatureId | null {
     if (!this._map) return null;
+    const poiQueryLayers = fromPOILayers ? this._getExistingPOIQueryLayers() : [];
+    if (fromPOILayers && poiQueryLayers.length === 0) return null;
     const hitBox: [[number, number], [number, number]] = [
       [point.x - 4, point.y - 4],
       [point.x + 4, point.y + 4],
@@ -1089,15 +1106,7 @@ class Drawer implements maplibregl.IControl {
       hitBox,
       fromPOILayers
         ? {
-            layers: [
-              POI_LAYER_POLYGON_FILL,
-              POI_LAYER_POLYGON_LINE,
-              POI_LAYER_LINE,
-              POI_LAYER_POINT,
-              POI_LAYER_POLYGON_HOVER_MAIN,
-              POI_LAYER_LINE_HOVER_MAIN,
-              POI_LAYER_POINT_HOVER_MAIN,
-            ],
+            layers: poiQueryLayers,
           }
         : undefined,
     );
@@ -1121,6 +1130,21 @@ class Drawer implements maplibregl.IControl {
       if (typeof feature.id === 'string' || typeof feature.id === 'number') return feature.id;
     }
     return null;
+  }
+
+  private _getExistingPOIQueryLayers(): string[] {
+    if (!this._map) return [];
+    const layers = [
+      POI_LAYER_POLYGON_FILL,
+      POI_LAYER_POLYGON_LINE,
+      POI_LAYER_LINE,
+      POI_LAYER_POINT,
+      POI_LAYER_POLYGON_HOVER_MAIN,
+      POI_LAYER_LINE_HOVER_MAIN,
+      POI_LAYER_POINT_HOVER_MAIN,
+    ];
+
+    return layers.filter((layerId) => Boolean(this._map?.getLayer(layerId)));
   }
 
   private _setHoveredFeatureId(next: DrawFeatureId | null) {
@@ -1644,7 +1668,7 @@ class Drawer implements maplibregl.IControl {
     if (!this._map) return;
     const poiStore = usePOIStore();
     let source = this._map.getSource(POI_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
-    if (!source && this._isStyleReady()) {
+    if (!source) {
       this._ensurePOILayers();
       source = this._map.getSource(POI_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
     }
@@ -1673,7 +1697,6 @@ class Drawer implements maplibregl.IControl {
 
   private _ensurePOILayers() {
     if (!this._map) return;
-    if (!this._isStyleReady()) return;
     try {
       const poiStore = usePOIStore();
       const polygonColor = poiStore.style.polygonColor;
@@ -1686,6 +1709,7 @@ class Drawer implements maplibregl.IControl {
       const fillColorExpr: unknown = ['coalesce', ['get', 'fillColor'], polygonFillColor];
       const fillOpacityExpr: unknown = ['coalesce', ['get', 'fillOpacity'], polygonFillOpacity];
       const pointRadiusExpr: unknown = ['max', ['coalesce', ['get', 'width'], 5], 1];
+      const poiBeforeId = this._getPOIBeforeLayerId();
 
       if (!this._map.getSource(POI_SOURCE_ID)) {
         this._map.addSource(POI_SOURCE_ID, {
@@ -1718,7 +1742,7 @@ class Drawer implements maplibregl.IControl {
             'fill-outline-color': lineColorExpr,
             'fill-opacity': fillOpacityExpr,
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_POLYGON_FILL)) {
         this._map.setPaintProperty(POI_LAYER_POLYGON_FILL, 'fill-color', fillColorExpr);
@@ -1736,7 +1760,7 @@ class Drawer implements maplibregl.IControl {
             'line-color': '#ffffff',
             'line-width': ['+', lineWidthExpr, 4],
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_POLYGON_HOVER_OUTLINE)) {
         this._map.setPaintProperty(POI_LAYER_POLYGON_HOVER_OUTLINE, 'line-width', [
@@ -1756,7 +1780,7 @@ class Drawer implements maplibregl.IControl {
             'line-color': lineColorExpr,
             'line-width': ['+', lineWidthExpr, 2],
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_POLYGON_HOVER_MAIN)) {
         this._map.setPaintProperty(POI_LAYER_POLYGON_HOVER_MAIN, 'line-color', lineColorExpr);
@@ -1777,7 +1801,7 @@ class Drawer implements maplibregl.IControl {
             'line-color': lineColorExpr,
             'line-width': lineWidthExpr,
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_POLYGON_LINE)) {
         this._map.setPaintProperty(POI_LAYER_POLYGON_LINE, 'line-color', lineColorExpr);
@@ -1794,7 +1818,7 @@ class Drawer implements maplibregl.IControl {
             'line-color': '#ffffff',
             'line-width': ['+', lineWidthExpr, 4],
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_LINE_HOVER_OUTLINE)) {
         this._map.setPaintProperty(POI_LAYER_LINE_HOVER_OUTLINE, 'line-width', [
@@ -1814,7 +1838,7 @@ class Drawer implements maplibregl.IControl {
             'line-color': lineColorExpr,
             'line-width': ['+', lineWidthExpr, 2],
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_LINE_HOVER_MAIN)) {
         this._map.setPaintProperty(POI_LAYER_LINE_HOVER_MAIN, 'line-color', lineColorExpr);
@@ -1835,7 +1859,7 @@ class Drawer implements maplibregl.IControl {
             'line-color': lineColorExpr,
             'line-width': lineWidthExpr,
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_LINE)) {
         this._map.setPaintProperty(POI_LAYER_LINE, 'line-color', lineColorExpr);
@@ -1851,7 +1875,7 @@ class Drawer implements maplibregl.IControl {
             'circle-radius': ['+', pointRadiusExpr, 4],
             'circle-color': '#ffffff',
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_POINT_HOVER_OUTLINE)) {
         this._map.setPaintProperty(POI_LAYER_POINT_HOVER_OUTLINE, 'circle-radius', [
@@ -1870,7 +1894,7 @@ class Drawer implements maplibregl.IControl {
             'circle-radius': ['+', pointRadiusExpr, 2],
             'circle-color': lineColorExpr,
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_POINT_HOVER_MAIN)) {
         this._map.setPaintProperty(POI_LAYER_POINT_HOVER_MAIN, 'circle-color', lineColorExpr);
@@ -1892,7 +1916,7 @@ class Drawer implements maplibregl.IControl {
             'circle-stroke-width': 1,
             'circle-stroke-color': '#fff',
           },
-        });
+        }, poiBeforeId);
       }
       if (this._map.getLayer(POI_LAYER_POINT)) {
         this._map.setPaintProperty(POI_LAYER_POINT, 'circle-color', lineColorExpr);
@@ -1911,7 +1935,7 @@ class Drawer implements maplibregl.IControl {
             'circle-stroke-color': '#ffffff',
             'circle-opacity': 0.8,
           },
-        });
+        }, poiBeforeId);
       }
 
       if (!this._map.getLayer(MEASURE_VERTEX_LABEL_LAYER_ID)) {
@@ -1931,7 +1955,7 @@ class Drawer implements maplibregl.IControl {
             'text-halo-color': '#000000',
             'text-halo-width': 1.2,
           },
-        });
+        }, poiBeforeId);
       }
     } catch {
       return;
@@ -1940,9 +1964,47 @@ class Drawer implements maplibregl.IControl {
 
   private _syncPOILayersAndData() {
     if (!this._map) return;
-    if (!this._isStyleReady()) return;
-    this._ensurePOILayers();
-    this._refreshPOILayerData();
+    try {
+      this._ensurePOILayers();
+      this._refreshPOILayerData();
+    } catch {
+      return;
+    }
+  }
+
+  private _getFirstSymbolLayerId(): string | undefined {
+    if (!this._map) return undefined;
+    const layers = this._map.getStyle()?.layers;
+    if (!layers) return undefined;
+    return layers.find((layer) => layer.type === 'symbol')?.id;
+  }
+
+  private _getPOIBeforeLayerId(): string | undefined {
+    if (!this._map) return undefined;
+    const routeAnchor = ROUTE_LAYER_ORDER_ANCHORS.find((layerId) => this._map?.getLayer(layerId));
+    if (routeAnchor) return routeAnchor;
+    return this._getFirstSymbolLayerId();
+  }
+
+  private _syncPOILayersAndDataWithRetry(attempt = 0) {
+    if (!this._map) return;
+
+    this._syncPOILayersAndData();
+
+    const hasPOISource = Boolean(this._map.getSource(POI_SOURCE_ID));
+    const hasPOILayer =
+      Boolean(this._map.getLayer(POI_LAYER_POINT)) ||
+      Boolean(this._map.getLayer(POI_LAYER_LINE)) ||
+      Boolean(this._map.getLayer(POI_LAYER_POLYGON_FILL));
+
+    if (hasPOISource && hasPOILayer) return;
+    if (attempt >= 6) return;
+
+    const delays = [0, 50, 120, 250, 500, 900, 1400];
+    const delay = delays[attempt + 1] ?? 200;
+    window.setTimeout(() => {
+      this._syncPOILayersAndDataWithRetry(attempt + 1);
+    }, delay);
   }
 
   private _isStyleReady() {

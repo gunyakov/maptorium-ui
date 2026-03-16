@@ -214,6 +214,11 @@ export default {
       center: 'Center on GPS Position',
       add_marker: 'Add marker at GPS Position',
     },
+    help: {
+      root: 'Help',
+      about: 'About',
+      help: 'Help',
+    },
     file: {
       root: 'File',
       preferences: {
@@ -315,6 +320,63 @@ export default {
     actions: {
       ok: 'OK',
       cancel: 'Cancel',
+    },
+    help: {
+      about: {
+        title: 'About Maptorium',
+        description: 'Offline/online map application for working with maps, layers, POI and GPS.',
+        app_name_label: 'Application',
+        app_name: 'Maptorium',
+        years_label: 'Years',
+        years: '2020-2026',
+        author_label: 'Author',
+        author: 'Maptorium Team',
+        copyright_label: 'Copyright',
+        copyright: 'Copyright (c) 2020-2026 Maptorium Team. All rights reserved.',
+      },
+      main: {
+        title: 'Maptorium Help',
+        intro:
+          'This quick guide describes key application functions: basemap switching, layer control and GPS tools.',
+        basemap: {
+          title: 'Change Basemap',
+          step1: 'Open the Maps menu in the top panel.',
+          step2: 'Select the map source (OSM, Google, Mapbox, Yandex, etc.).',
+          step3: 'The selected map becomes the active basemap immediately.',
+        },
+        layers: {
+          title: 'Add / Remove Layer',
+          step1: 'Open the Layers menu to manage visible map layers.',
+          step2: 'Enable a layer to add it to the map and disable it to remove it.',
+          step3: 'Use View options to show POI manager and other data controls.',
+        },
+        draw: {
+          title: 'Draw Tools',
+          step1: 'Use Draw to create points, polylines, polygons or tile squares.',
+          step2: 'Right-click drawn geometry to open context actions (properties, edit, move, delete).',
+          step3: 'Use Save/Delete/Cancel controls while editing geometry.',
+        },
+        gps: {
+          title: 'GPS Menu (Short Description)',
+          step1: 'GPS service: Start/stop GPS receiver and open GPS options.',
+          step2: 'Route -> Record: enable or disable route recording.',
+          step3: 'Route -> Show on map: toggle route visibility.',
+          step4: 'Route -> Start new route: begin a new track with a custom name.',
+          step5: 'Route -> Sample time / Distance to go / Load from file: route utilities.',
+          step6: 'History: clear route history or show/hide saved routes.',
+          step7: 'Center on GPS Position: lock map centering to current GPS coordinates.',
+        },
+        view: {
+          title: 'View Menu',
+          step1: 'Toggle dark mode, globe mode and tile grid rendering.',
+          step2: 'Open POI Manager, GPS info and Job Manager panels.',
+        },
+        file: {
+          title: 'File / Preferences',
+          step1: 'In Preferences you can change language, network mode and POI backups.',
+          step2: 'Use Force reload map to refresh map state when needed.',
+        },
+      },
     },
     cached_map: {
       main: {

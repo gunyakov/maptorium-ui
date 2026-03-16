@@ -428,6 +428,7 @@ import socket from 'src/API/Socket';
 //SOCKET.IO new GPS coords event
 //----------------------------------------------------------------------------------------------------------------------
 socket.on('gps.now', (data: { lat: number; lng: number; dir?: number }) => {
+  //console.log('New GPS coords', data);
   //Update coords and fire event
   GPS.set(data.lat, data.lng, data.dir);
 });

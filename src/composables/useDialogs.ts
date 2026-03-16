@@ -9,6 +9,8 @@ import FileSystemTree from 'src/components/dialogs/FileSystemTree.vue';
 import CachedMap from 'src/components/dialogs/CachedMap.vue';
 import POIBackupImportFile from 'src/components/dialogs/POIBackupImportFile.vue';
 import POIBackupConflict from 'src/components/dialogs/POIBackupConflict.vue';
+import AboutDialog from 'src/components/dialogs/AboutDialog.vue';
+import HelpDialog from 'src/components/dialogs/HelpDialog.vue';
 import type { Component } from 'vue';
 
 export enum ModalsList {
@@ -23,6 +25,8 @@ export enum ModalsList {
   POIBackupConflict = 'poi.backup.conflict',
   Job = 'job.main',
   FileTree = 'filesystem_tree',
+  HelpAbout = 'help.about',
+  HelpMain = 'help.main',
 }
 
 type DialogPayload = Record<string, unknown>;
@@ -43,6 +47,8 @@ const modalRegistry: Record<ModalsList, ModalConfig> = {
   [ModalsList.POIBackupConflict]: { component: POIBackupConflict },
   [ModalsList.Job]: { component: Job },
   [ModalsList.FileTree]: { component: FileSystemTree },
+  [ModalsList.HelpAbout]: { component: AboutDialog },
+  [ModalsList.HelpMain]: { component: HelpDialog },
 };
 
 export const useDialogs = () => {

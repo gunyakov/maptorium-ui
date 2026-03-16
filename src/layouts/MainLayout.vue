@@ -66,7 +66,7 @@ const poiManagerOpen = computed({
 function resizeMapAfterDrawerChange() {
   const resize = () => {
     try {
-      const map = getMap().init();
+      const map = getMap().getInstance();
       map?.resize();
     } catch {
       return;

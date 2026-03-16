@@ -61,11 +61,12 @@ export const useMapsList = () => {
           }
         }
       }
-      layers.value = [];
-      layersStore.overlayLayers.forEach((item) => {
-        const mapInfo = getMapInfo(item);
-        if (mapInfo) layers.value.push(mapInfo);
-      });
+      const nextLayers: Array<iMapItem> = [];
+      for (const item of layersStore.overlayLayers) {
+        const mapInfo = await getMapInfo(item);
+        if (mapInfo) nextLayers.push(mapInfo);
+      }
+      layers.value = nextLayers;
     }
   };
   //------------------------------------------------------------------------
@@ -87,14 +88,15 @@ export const useMapsList = () => {
   //------------------------------------------------------------------------
   //Get map info by ID
   //------------------------------------------------------------------------
-  const getMapInfo = (ID: string): iMapItem | null => {
+  const getMapInfo = async (ID: string): Promise<iMapItem | null> => {
+    if (!rawMapsList.value.length) await refresh();
     const map = rawMapsList.value.find((item) => item.id == ID);
     return map ? map : null;
   };
 
-  const addLayer = (layerID: string | undefined) => {
+  const addLayer = async (layerID: string | undefined) => {
     if (!layerID) return;
-    const mapInfo = getMapInfo(layerID);
+    const mapInfo = await getMapInfo(layerID);
     if (!mapInfo) return;
     if (!isLayer(layerID)) {
       layers.value.push(mapInfo);
@@ -115,7 +117,9 @@ export const useMapsList = () => {
     if (!layerID) return;
     const index = layers.value.findIndex((item) => item.id == layerID);
     if (index == -1) {
-      addLayer(layerID);
+      addLayer(layerID).catch((e) => {
+        console.error(e?.message ?? e);
+      });
     } else {
       layers.value.splice(index, 1);
       layersStore.removeOverlayLayer(layerID);

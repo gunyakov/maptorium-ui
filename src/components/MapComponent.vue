@@ -9,7 +9,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue';
+import { onMounted } from 'vue';
 import { getMap } from 'src/map/Map';
 import { useMapsList } from 'src/composables/useMapsList';
 import InfoBar from 'src/components/InfoBar.vue';
@@ -17,6 +17,7 @@ import GPSinfo from 'src/components/GPSinfo.vue';
 import CachedMapBar from 'src/components/CachedMapBar.vue';
 import DrawMeasureOverlay from 'src/components/DrawMeasureOverlay.vue';
 import RouteHoverMeasureOverlay from 'src/components/RouteHoverMeasureOverlay.vue';
+import { useSettingsStore } from 'src/stores/settings';
 import Routes from 'src/API/Routes';
 import init from 'src/API/init';
 import Alerts from 'src/alerts';
@@ -33,6 +34,9 @@ socket.on('pong', () => {
 });
 //On component mount
 onMounted(async () => {
+  const settingsStore = useSettingsStore();
+  settingsStore.poiManager = false;
+  settingsStore.jobManager = false;
   Alerts.showLoading('txt.preLoader');
   console.log('Waiting for socket connection...');
   //Wait for the socket connection before initializing the map and fetching data
@@ -41,23 +45,16 @@ onMounted(async () => {
     socket.emit('ping');
   }
   console.log('Socket connected, initializing map and fetching data...');
-  Alerts.showLoading('txt.initializing');
+  Alerts.showLoading('txt.initializing', false, 2000);
   await init();
   const maps = useMapsList();
   await maps.refresh();
   const Map = getMap();
   Map.init();
-  Map.initRouteHistoryHover();
 
   Routes.refresh().catch((e) => {
     console.error(e.message);
   });
-  Alerts.hideLoading();
-});
-
-onBeforeUnmount(() => {
-  const Map = getMap();
-  Map.destroyRouteHistoryHover();
 });
 </script>
 <style lang="css" scoped>

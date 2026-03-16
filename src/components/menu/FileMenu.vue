@@ -34,14 +34,13 @@ import Alerts from 'src/alerts';
 const { closeApp } = useWindowControls();
 
 const forceReloadMap = () => {
-  Alerts.showLoading('txt.initializing');
+  Alerts.showLoading('txt.initializing', false, 2000);
   try {
     const Map = getMap();
     Map.forceReload();
   } catch (error) {
     console.error('Failed to force reload map', error);
-  } finally {
-    Alerts.hideLoading();
+    Alerts.hideLoading(true);
   }
 };
 </script>

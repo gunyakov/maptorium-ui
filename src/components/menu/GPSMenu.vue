@@ -57,10 +57,10 @@
               <q-item
                 clickable
                 v-close-popup
-                @click="Routes.toggle()"
+                @click="RouteControl.toggle()"
                 :class="{
-                  'bg-primary': Routes.onMap.value,
-                  'text-white': Routes.onMap.value,
+                  'bg-primary': RouteControl.onMap.value,
+                  'text-white': RouteControl.onMap.value,
                 }"
               >
                 <q-item-section>{{ $t('menu.gps.route.show') }}</q-item-section>
@@ -102,7 +102,7 @@
                 v-close-popup
                 v-for="(item, index) in Routes.routes.value"
                 :key="index"
-                @click="Routes.Points(item.ID)"
+                @click="RouteControl.toggleHistoryRoute(item.ID)"
                 :class="{
                   'bg-primary': routeHistory.isVisible(item.ID),
                   'text-white': routeHistory.isVisible(item.ID),
@@ -144,6 +144,7 @@
 import { useGPS } from 'src/composables/useGPS';
 import GPS from 'src/API/GPS';
 import Routes from 'src/API/Routes';
+import RouteControl from 'src/map/RouteControl';
 import { useRouteHistoryStore } from 'src/stores/routeHistory';
 const gps = useGPS();
 const routeHistory = useRouteHistoryStore();

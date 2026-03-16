@@ -4,6 +4,8 @@ import type { iMapItem } from 'src/interface';
 import { useMapLayersStore } from 'src/stores/layers';
 import { useMapsList } from 'src/composables/useMapsList';
 import { watch } from 'vue';
+import { drawer } from 'src/map/Drawer';
+import Alerts from 'src/alerts';
 
 /**
  * Layer Manipulator Plugin for MapLibre GL
@@ -16,6 +18,7 @@ class LayerManipulator implements maplibregl.IControl {
   private _baseMap: iMapItem | null = null;
   private _extendStyleID: string = '';
   private _extendStyle: maplibregl.StyleSpecification | null = null;
+  private _lastAppliedStyleKey: string = '';
   private _ignoreWatchChange: boolean = false;
   private _stoppers: Array<() => void> = [];
 
@@ -25,13 +28,14 @@ class LayerManipulator implements maplibregl.IControl {
   onAdd(map: maplibregl.Map): HTMLElement {
     //Save map instance
     this._map = map;
+    const mapsList = useMapsList();
+    this._layers = [...mapsList.layers.value];
     //Add base layer on map
     const mapLayersStore = useMapLayersStore();
     this.setBaseMap(mapLayersStore.baseLayer).catch((e) => {
       console.error('Failed to set base map:', e);
     });
     //Watch for changes in current base map and update map style accordingly
-    const mapsList = useMapsList();
     const stopBaseMapWatch = watch(mapsList.currentBaseMap, (newMapID: string) => {
       //If basemap setted by class events, ignore new value to prevent recurcive loop
       if (this._ignoreWatchChange) {
@@ -54,7 +58,7 @@ class LayerManipulator implements maplibregl.IControl {
         this._layers = [...newLayers];
         this._updateMapStyle();
       },
-      { deep: true, immediate: true },
+      { deep: true },
     );
     this._stoppers.push(stopBaseMapWatch, stopLayersWatch);
     // Create a container for the control (can be used for UI elements if needed)
@@ -83,7 +87,8 @@ class LayerManipulator implements maplibregl.IControl {
 
   public async setBaseMap(mapID: string, style?: string) {
     const mapsList = useMapsList();
-    const mapInfo = mapsList.getMapInfo(mapID);
+    const mapInfo = await mapsList.getMapInfo(mapID);
+    //console.log(mapsList.rawMapsList.value);
     if (!mapInfo) {
       console.error(`Map with ID ${mapID} does not exist`);
       return;
@@ -100,7 +105,7 @@ class LayerManipulator implements maplibregl.IControl {
   public async AddLayer(layerID: string, style?: string) {
     this._ignoreWatchChange = true;
     const mapsList = useMapsList();
-    mapsList.addLayer(layerID);
+    await mapsList.addLayer(layerID);
     this._layers = [...mapsList.layers.value];
     await this._getStyle(style);
     this._updateMapStyle();
@@ -119,9 +124,11 @@ class LayerManipulator implements maplibregl.IControl {
   private async _getStyle(style = 'bright'): Promise<boolean> {
     if (style != undefined && style != this._extendStyleID) {
       this._extendStyleID = style;
+      console.log(`Loading style ${style} from server...`);
       const jsonStyle = await requestPath<maplibregl.StyleSpecification>(
         `json/${style}/style.json`,
       );
+      console.log(`Style ${style} loaded:`, jsonStyle);
       //If style from server
       if (jsonStyle && typeof jsonStyle === 'object') {
         //Save style
@@ -133,9 +140,9 @@ class LayerManipulator implements maplibregl.IControl {
   }
   private _updateMapStyle() {
     if (this._map) {
-      console.log('Update map style');
-
+      if (!this._baseMap) return;
       let anyVectorMap = false;
+      const spriteStyleID = this._extendStyleID || 'bright';
       //If style from server is
       const mainStyle: maplibregl.StyleSpecification = {
         version: 8,
@@ -157,7 +164,7 @@ class LayerManipulator implements maplibregl.IControl {
         bearing: 0,
         pitch: 0,
         sources: {},
-        sprite: `http://localhost/json/${this._extendStyleID}/sprite`,
+        sprite: `http://localhost/json/${spriteStyleID}/sprite`,
         glyphs: 'fonts/{fontstack}/{range}.pbf',
         layers: [
           {
@@ -258,8 +265,20 @@ class LayerManipulator implements maplibregl.IControl {
         }
       });
       //console.log(mainStyle);
+      const styleKey = JSON.stringify(mainStyle);
+      if (styleKey === this._lastAppliedStyleKey) return;
+      this._lastAppliedStyleKey = styleKey;
+      Alerts.showLoading('txt.initializing', false, 2000);
       //Set style for map
       this._map.setStyle(mainStyle);
+      this._map.once('style.load', () => {
+        try {
+          drawer.restoreSavedDrawings();
+        } finally {
+          Alerts.hideLoading();
+        }
+      });
+      console.log('Update map style', mainStyle);
     }
   }
 }
