@@ -3,12 +3,8 @@
     <q-card class="q-dialog-plugin">
       <q-card-section class="text-h6">{{ dialogTitle }}</q-card-section>
       <q-card-section>
-        <q-input
-          filled
-          v-model="color"
-          :label="t('dialog.poi.properties.color')"
-          class="my-input"
-        >
+        <q-input filled v-model="name" :label="t('dialog.poi.properties.name')" class="my-input" />
+        <q-input filled v-model="color" :label="t('dialog.poi.properties.color')" class="my-input">
           <template v-slot:append>
             <q-icon name="colorize" class="cursor-pointer">
               <q-popup-proxy cover transition-show="scale" transition-hide="scale">
@@ -17,7 +13,12 @@
             </q-icon>
           </template>
         </q-input>
-        <q-input v-model.number="width" :label="t('dialog.poi.properties.width')" type="number" min="1" />
+        <q-input
+          v-model.number="width"
+          :label="t('dialog.poi.properties.width')"
+          type="number"
+          min="1"
+        />
         <template v-if="isPolygon">
           <q-input
             filled
@@ -67,6 +68,7 @@ const props = defineProps<{
 
 const dialogTitle = computed(() => t(`dialog.${props.modalName}.title`));
 const isPolygon = computed(() => props.poi?.geometry?.type === 'Polygon');
+const name = ref(props.poi?.properties?.name ?? '');
 const color = ref(props.poi?.properties?.color ?? '#0D99FF');
 const width = ref(props.poi?.properties?.width ?? 1);
 const fillColor = ref(props.poi?.properties?.fillColor ?? '#0D99FF');
@@ -77,8 +79,10 @@ defineEmits([...useDialogPluginComponent.emits]);
 const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } = useDialogPluginComponent();
 
 function onOKClick() {
+  const normalizedName = typeof name.value === 'string' ? name.value.trim() : '';
   onDialogOK({
     data: {
+      name: normalizedName,
       color: color.value,
       width: width.value,
       fillColor: isPolygon.value ? fillColor.value : undefined,

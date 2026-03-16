@@ -1,7 +1,7 @@
 <template>
   <div class="q-ml-md cursor-pointer non-selectable">
     {{ $t('menu.gps.root') }}
-    <q-menu>
+    <q-menu @before-show="refreshRouteList">
       <q-list dense style="min-width: 100px">
         <q-item clickable>
           <q-item-section side>
@@ -91,12 +91,15 @@
             <q-icon name="keyboard_arrow_right" />
           </q-item-section>
 
-          <q-menu anchor="top end" self="top start">
+          <q-menu anchor="top end" self="top start" @before-show="refreshRouteList">
             <q-list dense>
               <q-item clickable v-close-popup @click="routeHistory.clearRoutes()">
                 <q-item-section>{{ $t('menu.gps.history.clean') }}</q-item-section>
               </q-item>
               <q-separator />
+              <q-item v-if="Routes.routes.value.length === 0" dense>
+                <q-item-section>{{ $t('txt.no_data') }}</q-item-section>
+              </q-item>
               <q-item
                 clickable
                 v-close-popup
@@ -114,7 +117,16 @@
           </q-menu>
         </q-item>
         <q-separator />
-        <q-item clickable>
+        <q-item
+          clickable
+          @click="
+            () => {
+              gps.follow.value = !gps.follow.value;
+              gps.center.value = false;
+            }
+          "
+          :class="{ 'bg-primary': gps.follow.value, 'text-white': gps.follow.value }"
+        >
           <q-item-section side>
             <q-icon name="mdi-satellite-uplink" />
           </q-item-section>
@@ -122,7 +134,12 @@
         </q-item>
         <q-item
           clickable
-          @click="gps.center.value = !gps.center.value"
+          @click="
+            () => {
+              gps.center.value = !gps.center.value;
+              gps.follow.value = false;
+            }
+          "
           :class="{ 'bg-primary': gps.center.value, 'text-white': gps.center.value }"
         >
           <q-item-section side>
@@ -130,7 +147,7 @@
           </q-item-section>
           <q-item-section>{{ $t('menu.gps.center') }}</q-item-section>
         </q-item>
-        <q-item clickable>
+        <q-item clickable v-close-popup @click="void GPSMarker.addMarkerOnPosition()">
           <q-item-section side>
             <q-icon name="mdi-pin" />
           </q-item-section>
@@ -141,11 +158,27 @@
   </div>
 </template>
 <script setup lang="ts">
+import { onMounted } from 'vue';
 import { useGPS } from 'src/composables/useGPS';
 import GPS from 'src/API/GPS';
 import Routes from 'src/API/Routes';
 import RouteControl from 'src/map/RouteControl';
+import GPSMarker from 'src/map/GPSMarker';
 import { useRouteHistoryStore } from 'src/stores/routeHistory';
 const gps = useGPS();
 const routeHistory = useRouteHistoryStore();
+
+async function refreshRouteList() {
+  try {
+    await Routes.refresh();
+  } catch (error) {
+    console.error('Failed to refresh route list', error);
+  }
+}
+
+onMounted(() => {
+  refreshRouteList().catch(() => {
+    /* handled in refreshRouteList */
+  });
+});
 </script>

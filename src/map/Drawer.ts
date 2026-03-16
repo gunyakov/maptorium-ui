@@ -29,6 +29,7 @@ const POI_LAYER_POLYGON_FILL = 'poi-polygon-fill';
 const POI_LAYER_POLYGON_LINE = 'poi-polygon-line';
 const POI_LAYER_LINE = 'poi-line';
 const POI_LAYER_POINT = 'poi-point';
+const POI_LAYER_POINT_LABEL = 'poi-point-label';
 const POI_LAYER_POLYGON_HOVER_OUTLINE = 'poi-polygon-hover-outline';
 const POI_LAYER_POLYGON_HOVER_MAIN = 'poi-polygon-hover-main';
 const POI_LAYER_LINE_HOVER_OUTLINE = 'poi-line-hover-outline';
@@ -889,15 +890,26 @@ class Drawer implements maplibregl.IControl {
             modelValue: true,
           })) as
             | false
-            | { color?: string; width?: number; fillColor?: string; fillOpacity?: number };
+            | {
+                name?: string;
+                color?: string;
+                width?: number;
+                fillColor?: string;
+                fillOpacity?: number;
+              };
           if (result) {
             const updatedDrawings = poiStore.drawings.map(
               (item: Feature<Geometry, GeoJsonProperties>) => {
                 if (item.id === featureId) {
+                  const nextName =
+                    typeof result.name === 'string' && result.name.trim().length > 0
+                      ? result.name.trim()
+                      : item.properties?.name;
                   return {
                     ...item,
                     properties: {
                       ...(item.properties || {}),
+                      name: nextName,
                       color: result.color,
                       width: result.width,
                       fillColor: result.fillColor,
@@ -1139,6 +1151,7 @@ class Drawer implements maplibregl.IControl {
       POI_LAYER_POLYGON_LINE,
       POI_LAYER_LINE,
       POI_LAYER_POINT,
+      POI_LAYER_POINT_LABEL,
       POI_LAYER_POLYGON_HOVER_MAIN,
       POI_LAYER_LINE_HOVER_MAIN,
       POI_LAYER_POINT_HOVER_MAIN,
@@ -1732,17 +1745,20 @@ class Drawer implements maplibregl.IControl {
       }
 
       if (!this._map.getLayer(POI_LAYER_POLYGON_FILL)) {
-        this._map.addLayer({
-          id: POI_LAYER_POLYGON_FILL,
-          type: 'fill',
-          source: POI_SOURCE_ID,
-          filter: ['==', '$type', 'Polygon'],
-          paint: {
-            'fill-color': fillColorExpr,
-            'fill-outline-color': lineColorExpr,
-            'fill-opacity': fillOpacityExpr,
+        this._map.addLayer(
+          {
+            id: POI_LAYER_POLYGON_FILL,
+            type: 'fill',
+            source: POI_SOURCE_ID,
+            filter: ['==', '$type', 'Polygon'],
+            paint: {
+              'fill-color': fillColorExpr,
+              'fill-outline-color': lineColorExpr,
+              'fill-opacity': fillOpacityExpr,
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_POLYGON_FILL)) {
         this._map.setPaintProperty(POI_LAYER_POLYGON_FILL, 'fill-color', fillColorExpr);
@@ -1750,17 +1766,20 @@ class Drawer implements maplibregl.IControl {
         this._map.setPaintProperty(POI_LAYER_POLYGON_FILL, 'fill-opacity', fillOpacityExpr);
       }
       if (!this._map.getLayer(POI_LAYER_POLYGON_HOVER_OUTLINE)) {
-        this._map.addLayer({
-          id: POI_LAYER_POLYGON_HOVER_OUTLINE,
-          type: 'line',
-          source: POI_SOURCE_ID,
-          filter: ['all', ['==', '$type', 'Polygon'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: {
-            'line-color': '#ffffff',
-            'line-width': ['+', lineWidthExpr, 4],
+        this._map.addLayer(
+          {
+            id: POI_LAYER_POLYGON_HOVER_OUTLINE,
+            type: 'line',
+            source: POI_SOURCE_ID,
+            filter: ['all', ['==', '$type', 'Polygon'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#ffffff',
+              'line-width': ['+', lineWidthExpr, 4],
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_POLYGON_HOVER_OUTLINE)) {
         this._map.setPaintProperty(POI_LAYER_POLYGON_HOVER_OUTLINE, 'line-width', [
@@ -1770,17 +1789,20 @@ class Drawer implements maplibregl.IControl {
         ]);
       }
       if (!this._map.getLayer(POI_LAYER_POLYGON_HOVER_MAIN)) {
-        this._map.addLayer({
-          id: POI_LAYER_POLYGON_HOVER_MAIN,
-          type: 'line',
-          source: POI_SOURCE_ID,
-          filter: ['all', ['==', '$type', 'Polygon'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: {
-            'line-color': lineColorExpr,
-            'line-width': ['+', lineWidthExpr, 2],
+        this._map.addLayer(
+          {
+            id: POI_LAYER_POLYGON_HOVER_MAIN,
+            type: 'line',
+            source: POI_SOURCE_ID,
+            filter: ['all', ['==', '$type', 'Polygon'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': lineColorExpr,
+              'line-width': ['+', lineWidthExpr, 2],
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_POLYGON_HOVER_MAIN)) {
         this._map.setPaintProperty(POI_LAYER_POLYGON_HOVER_MAIN, 'line-color', lineColorExpr);
@@ -1791,34 +1813,44 @@ class Drawer implements maplibregl.IControl {
         ]);
       }
       if (!this._map.getLayer(POI_LAYER_POLYGON_LINE)) {
-        this._map.addLayer({
-          id: POI_LAYER_POLYGON_LINE,
-          type: 'line',
-          source: POI_SOURCE_ID,
-          filter: ['==', '$type', 'Polygon'],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: {
-            'line-color': lineColorExpr,
-            'line-width': lineWidthExpr,
+        this._map.addLayer(
+          {
+            id: POI_LAYER_POLYGON_LINE,
+            type: 'line',
+            source: POI_SOURCE_ID,
+            filter: ['==', '$type', 'Polygon'],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': lineColorExpr,
+              'line-width': lineWidthExpr,
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_POLYGON_LINE)) {
         this._map.setPaintProperty(POI_LAYER_POLYGON_LINE, 'line-color', lineColorExpr);
         this._map.setPaintProperty(POI_LAYER_POLYGON_LINE, 'line-width', lineWidthExpr);
       }
       if (!this._map.getLayer(POI_LAYER_LINE_HOVER_OUTLINE)) {
-        this._map.addLayer({
-          id: POI_LAYER_LINE_HOVER_OUTLINE,
-          type: 'line',
-          source: POI_SOURCE_ID,
-          filter: ['all', ['==', '$type', 'LineString'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: {
-            'line-color': '#ffffff',
-            'line-width': ['+', lineWidthExpr, 4],
+        this._map.addLayer(
+          {
+            id: POI_LAYER_LINE_HOVER_OUTLINE,
+            type: 'line',
+            source: POI_SOURCE_ID,
+            filter: [
+              'all',
+              ['==', '$type', 'LineString'],
+              ['==', POI_HOVER_ID_PROPERTY, '__none__'],
+            ],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#ffffff',
+              'line-width': ['+', lineWidthExpr, 4],
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_LINE_HOVER_OUTLINE)) {
         this._map.setPaintProperty(POI_LAYER_LINE_HOVER_OUTLINE, 'line-width', [
@@ -1828,17 +1860,24 @@ class Drawer implements maplibregl.IControl {
         ]);
       }
       if (!this._map.getLayer(POI_LAYER_LINE_HOVER_MAIN)) {
-        this._map.addLayer({
-          id: POI_LAYER_LINE_HOVER_MAIN,
-          type: 'line',
-          source: POI_SOURCE_ID,
-          filter: ['all', ['==', '$type', 'LineString'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: {
-            'line-color': lineColorExpr,
-            'line-width': ['+', lineWidthExpr, 2],
+        this._map.addLayer(
+          {
+            id: POI_LAYER_LINE_HOVER_MAIN,
+            type: 'line',
+            source: POI_SOURCE_ID,
+            filter: [
+              'all',
+              ['==', '$type', 'LineString'],
+              ['==', POI_HOVER_ID_PROPERTY, '__none__'],
+            ],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': lineColorExpr,
+              'line-width': ['+', lineWidthExpr, 2],
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_LINE_HOVER_MAIN)) {
         this._map.setPaintProperty(POI_LAYER_LINE_HOVER_MAIN, 'line-color', lineColorExpr);
@@ -1849,33 +1888,39 @@ class Drawer implements maplibregl.IControl {
         ]);
       }
       if (!this._map.getLayer(POI_LAYER_LINE)) {
-        this._map.addLayer({
-          id: POI_LAYER_LINE,
-          type: 'line',
-          source: POI_SOURCE_ID,
-          filter: ['==', '$type', 'LineString'],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: {
-            'line-color': lineColorExpr,
-            'line-width': lineWidthExpr,
+        this._map.addLayer(
+          {
+            id: POI_LAYER_LINE,
+            type: 'line',
+            source: POI_SOURCE_ID,
+            filter: ['==', '$type', 'LineString'],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': lineColorExpr,
+              'line-width': lineWidthExpr,
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_LINE)) {
         this._map.setPaintProperty(POI_LAYER_LINE, 'line-color', lineColorExpr);
         this._map.setPaintProperty(POI_LAYER_LINE, 'line-width', lineWidthExpr);
       }
       if (!this._map.getLayer(POI_LAYER_POINT_HOVER_OUTLINE)) {
-        this._map.addLayer({
-          id: POI_LAYER_POINT_HOVER_OUTLINE,
-          type: 'circle',
-          source: POI_SOURCE_ID,
-          filter: ['all', ['==', '$type', 'Point'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
-          paint: {
-            'circle-radius': ['+', pointRadiusExpr, 4],
-            'circle-color': '#ffffff',
+        this._map.addLayer(
+          {
+            id: POI_LAYER_POINT_HOVER_OUTLINE,
+            type: 'circle',
+            source: POI_SOURCE_ID,
+            filter: ['all', ['==', '$type', 'Point'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
+            paint: {
+              'circle-radius': ['+', pointRadiusExpr, 4],
+              'circle-color': '#ffffff',
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_POINT_HOVER_OUTLINE)) {
         this._map.setPaintProperty(POI_LAYER_POINT_HOVER_OUTLINE, 'circle-radius', [
@@ -1885,16 +1930,19 @@ class Drawer implements maplibregl.IControl {
         ]);
       }
       if (!this._map.getLayer(POI_LAYER_POINT_HOVER_MAIN)) {
-        this._map.addLayer({
-          id: POI_LAYER_POINT_HOVER_MAIN,
-          type: 'circle',
-          source: POI_SOURCE_ID,
-          filter: ['all', ['==', '$type', 'Point'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
-          paint: {
-            'circle-radius': ['+', pointRadiusExpr, 2],
-            'circle-color': lineColorExpr,
+        this._map.addLayer(
+          {
+            id: POI_LAYER_POINT_HOVER_MAIN,
+            type: 'circle',
+            source: POI_SOURCE_ID,
+            filter: ['all', ['==', '$type', 'Point'], ['==', POI_HOVER_ID_PROPERTY, '__none__']],
+            paint: {
+              'circle-radius': ['+', pointRadiusExpr, 2],
+              'circle-color': lineColorExpr,
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_POINT_HOVER_MAIN)) {
         this._map.setPaintProperty(POI_LAYER_POINT_HOVER_MAIN, 'circle-color', lineColorExpr);
@@ -1905,57 +1953,96 @@ class Drawer implements maplibregl.IControl {
         ]);
       }
       if (!this._map.getLayer(POI_LAYER_POINT)) {
-        this._map.addLayer({
-          id: POI_LAYER_POINT,
-          type: 'circle',
-          source: POI_SOURCE_ID,
-          filter: ['==', '$type', 'Point'],
-          paint: {
-            'circle-radius': pointRadiusExpr,
-            'circle-color': lineColorExpr,
-            'circle-stroke-width': 1,
-            'circle-stroke-color': '#fff',
+        this._map.addLayer(
+          {
+            id: POI_LAYER_POINT,
+            type: 'circle',
+            source: POI_SOURCE_ID,
+            filter: ['==', '$type', 'Point'],
+            paint: {
+              'circle-radius': pointRadiusExpr,
+              'circle-color': lineColorExpr,
+              'circle-stroke-width': 1,
+              'circle-stroke-color': '#fff',
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
       if (this._map.getLayer(POI_LAYER_POINT)) {
         this._map.setPaintProperty(POI_LAYER_POINT, 'circle-color', lineColorExpr);
         this._map.setPaintProperty(POI_LAYER_POINT, 'circle-radius', pointRadiusExpr);
       }
 
-      if (!this._map.getLayer(MEASURE_VERTEX_CIRCLE_LAYER_ID)) {
-        this._map.addLayer({
-          id: MEASURE_VERTEX_CIRCLE_LAYER_ID,
-          type: 'circle',
-          source: MEASURE_VERTEX_SOURCE_ID,
-          paint: {
-            'circle-radius': 9,
-            'circle-color': '#000000',
-            'circle-stroke-width': 1,
-            'circle-stroke-color': '#ffffff',
-            'circle-opacity': 0.8,
+      if (!this._map.getLayer(POI_LAYER_POINT_LABEL)) {
+        this._map.addLayer(
+          {
+            id: POI_LAYER_POINT_LABEL,
+            type: 'symbol',
+            source: POI_SOURCE_ID,
+            filter: ['==', '$type', 'Point'],
+            layout: {
+              'text-field': ['coalesce', ['get', 'name'], ''],
+              'text-size': 12,
+              'text-offset': [0, 1.2],
+              'text-anchor': 'top',
+            },
+            paint: {
+              'text-color': '#202020',
+              'text-halo-color': '#ffffff',
+              'text-halo-width': 1.2,
+            },
           },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
+      }
+      if (this._map.getLayer(POI_LAYER_POINT_LABEL)) {
+        this._map.setLayoutProperty(POI_LAYER_POINT_LABEL, 'text-field', [
+          'coalesce',
+          ['get', 'name'],
+          '',
+        ]);
+      }
+
+      if (!this._map.getLayer(MEASURE_VERTEX_CIRCLE_LAYER_ID)) {
+        this._map.addLayer(
+          {
+            id: MEASURE_VERTEX_CIRCLE_LAYER_ID,
+            type: 'circle',
+            source: MEASURE_VERTEX_SOURCE_ID,
+            paint: {
+              'circle-radius': 9,
+              'circle-color': '#000000',
+              'circle-stroke-width': 1,
+              'circle-stroke-color': '#ffffff',
+              'circle-opacity': 0.8,
+            },
+          },
+          poiBeforeId,
+        );
       }
 
       if (!this._map.getLayer(MEASURE_VERTEX_LABEL_LAYER_ID)) {
-        this._map.addLayer({
-          id: MEASURE_VERTEX_LABEL_LAYER_ID,
-          type: 'symbol',
-          source: MEASURE_VERTEX_SOURCE_ID,
-          layout: {
-            'text-field': ['get', 'index'],
-            'text-size': 12,
-            'text-offset': [0, 0],
-            'text-anchor': 'center',
-            'text-allow-overlap': true,
+        this._map.addLayer(
+          {
+            id: MEASURE_VERTEX_LABEL_LAYER_ID,
+            type: 'symbol',
+            source: MEASURE_VERTEX_SOURCE_ID,
+            layout: {
+              'text-field': ['get', 'index'],
+              'text-size': 12,
+              'text-offset': [0, 0],
+              'text-anchor': 'center',
+              'text-allow-overlap': true,
+            },
+            paint: {
+              'text-color': '#ffffff',
+              'text-halo-color': '#000000',
+              'text-halo-width': 1.2,
+            },
           },
-          paint: {
-            'text-color': '#ffffff',
-            'text-halo-color': '#000000',
-            'text-halo-width': 1.2,
-          },
-        }, poiBeforeId);
+          poiBeforeId,
+        );
       }
     } catch {
       return;

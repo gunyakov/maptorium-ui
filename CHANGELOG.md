@@ -1,5 +1,17 @@
 # maptorium-ui Changelog
 
+## 4.1.1 (2026-03-16)
+
+### 🔧 Workflow
+
+- Implelent GPS marker on position.
+- Implement (finaly) follow gps function.
+- Small other improvments
+
+### 🔧 Bugs
+
+- Rectify plenty bugs
+
 ## 4.0.0 (2026-02-25)
 
 ### ✨ Features

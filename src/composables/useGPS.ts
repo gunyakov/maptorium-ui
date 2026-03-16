@@ -21,6 +21,7 @@ const data: Ref<{ type: GPSType; host: string; port: number; device: string }> =
 const run: Ref<boolean> = ref(false);
 const record: Ref<boolean> = ref(false);
 const center: Ref<boolean> = ref(false);
+const follow: Ref<boolean> = ref(false);
 export const useGPS = () => {
   const makeUSBDevList = async () => {
     usbLoading.value = true;
@@ -63,6 +64,7 @@ export const useGPS = () => {
     run,
     record,
     center,
+    follow
   };
 };
 //-------------------------------------------------------------------------

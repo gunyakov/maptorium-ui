@@ -114,6 +114,7 @@ class MAPTORIUMGPS {
       if (dir) this._lastCoords.dir = dir;
       this._fire(GPSEvents.update, lat, lng, dir);
       if (gps.center.value) this._fire(GPSEvents.center, lat, lng);
+      if (gps.follow.value) this._fire(GPSEvents.follow, lat, lng);
       if (this._points.length > 2) {
         const lastPoint = this._points[this._points.length - 1];
         if (lastPoint) {

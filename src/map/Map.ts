@@ -69,6 +69,22 @@ class MaptoriumMap {
       setInfoBarCoords(this._config.lat, this._config.lng);
       setInfoBarZoom(this._config.zoom);
 
+      const syncProjection = () => {
+        this.updateProjection();
+      };
+
+      // Register projection sync before adding controls because some controls
+      // can trigger setStyle() during onAdd and emit style.load immediately.
+      this._map.on('style.load', syncProjection);
+      this._map.on('styledata', syncProjection);
+      this._map.on('load', syncProjection);
+      const maybeMap = this._map as maplibregl.Map & {
+        isStyleLoaded?: () => boolean;
+      };
+      if (typeof maybeMap.isStyleLoaded === 'function' && maybeMap.isStyleLoaded()) {
+        syncProjection();
+      }
+
       this._map.addControl(layerManipulator, 'top-right');
       this._map.addControl(drawer, 'top-right');
       this._map.addControl(TileGrid, 'top-right');
@@ -82,9 +98,6 @@ class MaptoriumMap {
         console.log(e);
       });
 
-      this._map.on('style.load', () => {
-        this.updateProjection();
-      });
       //------------------------------------------------------------------------
       //Save current map center+zoom, to restore after loading
       //------------------------------------------------------------------------
@@ -153,18 +166,27 @@ class MaptoriumMap {
   }
 
   public updateProjection() {
+    console.log('Updating map projection');
     if (!this._map) return;
     const settings = useSettingsStore();
-    if (settings.globe) {
-      //@ts-expect-error not in types
-      this._map.setProjection({
-        type: 'globe', // Set projection to globe
+    const desiredProjection = settings.globe ? 'globe' : 'mercator';
+    const maybeMap = this._map as maplibregl.Map & {
+      getProjection?: () => { type?: string };
+      setProjection: (projection: { type: 'globe' | 'mercator' }) => void;
+    };
+
+    const currentProjection =
+      typeof maybeMap.getProjection === 'function' ? maybeMap.getProjection()?.type : undefined;
+    if (currentProjection === desiredProjection) {
+      return;
+    }
+
+    try {
+      maybeMap.setProjection({
+        type: desiredProjection,
       });
-    } else {
-      //@ts-expect-error not in types
-      this._map.setProjection({
-        type: 'mercator', // Set projection to mercator
-      });
+    } catch (error) {
+      console.warn('Failed to update map projection', error);
     }
   }
 }

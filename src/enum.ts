@@ -25,6 +25,7 @@ export enum ResponseType {
 export enum GPSEvents {
   update = 'update',
   center = 'center',
+  follow = 'follow',
 }
 //----------------------------------------------------------------------------------------------------------------------
 //List of Routes events

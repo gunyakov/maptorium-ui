@@ -2,13 +2,7 @@
   <div class="poi-manager q-pa-sm">
     <div class="text-subtitle2 q-px-sm q-pb-sm">{{ $t('menu.view.poi_manager') }}</div>
     <div class="row items-center q-gutter-xs q-px-sm q-pb-sm">
-      <q-btn
-        dense
-        flat
-        round
-        icon="create_new_folder"
-        @click="createFolder()"
-      >
+      <q-btn dense flat round icon="create_new_folder" @click="createFolder()">
         <q-tooltip>{{ $t('menu.view.poi_manager_actions.create') }}</q-tooltip>
       </q-btn>
       <q-btn
@@ -52,11 +46,7 @@
     >
       <template #default-header="scope">
         <div class="row items-center no-wrap">
-          <q-icon
-            :name="getNodeIcon(scope.node, scope.expanded)"
-            size="18px"
-            class="q-mr-sm"
-          />
+          <q-icon :name="getNodeIcon(scope.node, scope.expanded)" size="18px" class="q-mr-sm" />
           <span>{{ scope.node.label }}</span>
         </div>
       </template>
@@ -121,7 +111,8 @@ const selectedNode = computed<POITreeNode | null>(() => {
 const selectedPOI = computed(() => {
   if (selectedNode.value?.nodeType !== 'poi' || selectedNode.value.featureID == null) return null;
   return (
-    poiStore.drawings.find((item) => String(item.id) === String(selectedNode.value?.featureID)) ?? null
+    poiStore.drawings.find((item) => String(item.id) === String(selectedNode.value?.featureID)) ??
+    null
   );
 });
 
@@ -160,10 +151,12 @@ function toPOINode(feature: POIFeature, index: number): POITreeNode {
 
   return {
     id: `poi:${featureID}`,
-    label: typeof labelFromProps === 'string' && labelFromProps.length > 0 ? labelFromProps : featureID,
+    label:
+      typeof labelFromProps === 'string' && labelFromProps.length > 0 ? labelFromProps : featureID,
     nodeType: 'poi',
     featureID: featureIDRaw,
-    geometryType: geometryType === 'Point' || geometryType === 'LineString' ? geometryType : 'Polygon',
+    geometryType:
+      geometryType === 'Point' || geometryType === 'LineString' ? geometryType : 'Polygon',
   };
 }
 
@@ -217,8 +210,8 @@ async function createFolder() {
   const parentID = selectedFolderID.value;
 
   const value = (await prompt(
-    'menu.view.poi_manager_actions.create',
-    'menu.view.poi_manager_actions.create',
+    'dialog.poi_manager.create_folder.title',
+    'dialog.poi_manager.create_folder.message',
     { model: '', type: 'text' },
   )) as string | false;
 
@@ -233,8 +226,8 @@ async function createFolder() {
 async function renameSelectedItem() {
   if (selectedFolder.value) {
     const value = (await prompt(
-      'menu.view.poi_manager_actions.rename',
-      'menu.view.poi_manager_actions.rename',
+      'dialog.poi_manager.rename_folder.title',
+      'dialog.poi_manager.rename_folder.message',
       { model: selectedFolder.value.name, type: 'text' },
     )) as string | false;
 
@@ -254,8 +247,8 @@ async function renameSelectedItem() {
       : String(selectedPOI.value.id ?? '');
 
   const value = (await prompt(
-    'menu.view.poi_manager_actions.rename',
-    'menu.view.poi_manager_actions.rename',
+    'dialog.poi_manager.rename_poi.title',
+    'dialog.poi_manager.rename_poi.message',
     { model: currentName, type: 'text' },
   )) as string | false;
 
@@ -475,7 +468,10 @@ watch(
 );
 
 watch(
-  () => poiStore.drawings.map((item) => `${String(item.id)}:${Number(item.properties?.visible ?? 1)}`).join('|'),
+  () =>
+    poiStore.drawings
+      .map((item) => `${String(item.id)}:${Number(item.properties?.visible ?? 1)}`)
+      .join('|'),
   () => {
     syncTickedFromStore();
   },

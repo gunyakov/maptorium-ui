@@ -57,8 +57,8 @@ export const useSettingsStore = defineStore('settings', {
       this.zoom = 12;
     },
     getBaseURL() {
-      return 'http://127.0.0.1:9009';
-      //return window.location.origin;
+      //return 'http://127.0.0.1:9009';
+      return window.location.origin;
     },
     getVersion() {
       return '2.1.0';

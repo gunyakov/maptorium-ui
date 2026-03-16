@@ -157,9 +157,9 @@ export default {
       job_manager: 'Job Manager',
       poi_manager_actions: {
         create: 'Create folder',
-        rename: 'Rename folder',
-        move: 'Move folder',
-        delete: 'Delete folder',
+        rename: 'Rename',
+        move: 'Move',
+        delete: 'Delete',
         delete_title: 'Delete?',
         delete_confirm: 'Delete folder "{name}"? Child folders and POIs will be moved to parent.',
         delete_poi_confirm: 'Delete POI "{name}"?',
@@ -353,7 +353,8 @@ export default {
         draw: {
           title: 'Draw Tools',
           step1: 'Use Draw to create points, polylines, polygons or tile squares.',
-          step2: 'Right-click drawn geometry to open context actions (properties, edit, move, delete).',
+          step2:
+            'Right-click drawn geometry to open context actions (properties, edit, move, delete).',
           step3: 'Use Save/Delete/Cancel controls while editing geometry.',
         },
         gps: {
@@ -407,6 +408,24 @@ export default {
       route_new_name: {
         title: 'New route name',
         descr: 'Enter name for new route. It will be used in history list.',
+      },
+      poi_new_name: {
+        title: 'New point name',
+        descr: 'Enter name for point at current GPS position.',
+      },
+    },
+    poi_manager: {
+      create_folder: {
+        title: 'Create folder',
+        message: 'Folder name',
+      },
+      rename_folder: {
+        title: 'Rename folder',
+        message: 'New folder name',
+      },
+      rename_poi: {
+        title: 'Rename POI',
+        message: 'New POI name',
       },
     },
     job: {
@@ -473,6 +492,7 @@ export default {
       },
       properties: {
         title: 'POI Properties',
+        name: 'Name',
         color: 'Color',
         width: 'Width',
         fill_color: 'Fill color',
