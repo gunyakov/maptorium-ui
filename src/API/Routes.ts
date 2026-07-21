@@ -20,7 +20,6 @@ import type { Ref } from 'vue';
 //Quasar prompt dialogs
 //----------------------------------------------------------------------------------------------------------------------
 import { usePrompt } from 'src/composables/usePrompt';
-const prompt = usePrompt();
 import { useRouteHistoryStore } from 'src/stores/routeHistory';
 //----------------------------------------------------------------------------------------------------------------------
 //MAPTORIUM Routes class
@@ -47,6 +46,7 @@ class MAPTORIUMROUTES {
    * Start new route
    */
   public async new(): Promise<void> {
+    const prompt = usePrompt();
     //Show input modal and get value from
     const name = (await prompt(
       'dialog.gps.route_new_name.title',

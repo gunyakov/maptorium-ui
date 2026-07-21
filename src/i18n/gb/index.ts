@@ -137,6 +137,10 @@ export default {
       updated: 'Storage path updated.',
       save_failed: 'Unable to save map storage path.',
     },
+    api_key: {
+      updated: 'API key updated.',
+      save_failed: 'Unable to save API key.',
+    },
     poi_backup: {
       export_done: 'POI backup was exported.',
       import_done: 'POI backup was imported.',
@@ -375,6 +379,10 @@ export default {
         proxy_user: 'Proxy username',
         proxy_password: 'Proxy password',
       },
+    },
+    api_key: {
+      title: 'API key: {name}',
+      label: 'API key',
     },
     filesystem_tree: {
       title: 'Storage folder: {name}',

@@ -6,6 +6,7 @@ import POIMove from 'src/components/dialogs/POIMove.vue';
 import Job from 'src/components/dialogs/Job.vue';
 import POIProperties from 'src/components/dialogs/POIProperties.vue';
 import FileSystemTree from 'src/components/dialogs/FileSystemTree.vue';
+import ApiKey from 'src/components/dialogs/ApiKey.vue';
 import CachedMap from 'src/components/dialogs/CachedMap.vue';
 import POIBackupImportFile from 'src/components/dialogs/POIBackupImportFile.vue';
 import POIBackupConflict from 'src/components/dialogs/POIBackupConflict.vue';
@@ -23,6 +24,7 @@ export enum ModalsList {
   POIBackupConflict = 'poi.backup.conflict',
   Job = 'job.main',
   FileTree = 'filesystem_tree',
+  ApiKey = 'api_key',
 }
 
 type DialogPayload = Record<string, unknown>;
@@ -43,6 +45,7 @@ const modalRegistry: Record<ModalsList, ModalConfig> = {
   [ModalsList.POIBackupConflict]: { component: POIBackupConflict },
   [ModalsList.Job]: { component: Job },
   [ModalsList.FileTree]: { component: FileSystemTree },
+  [ModalsList.ApiKey]: { component: ApiKey },
 };
 
 export const useDialogs = () => {

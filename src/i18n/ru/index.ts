@@ -146,6 +146,10 @@ export default {
       updated: 'Путь хранения обновлён.',
       save_failed: 'Не удалось сохранить путь хранения карты.',
     },
+    api_key: {
+      updated: 'API ключ обновлён.',
+      save_failed: 'Не удалось сохранить API ключ.',
+    },
     poi_backup: {
       export_done: 'Резервная копия POI экспортирована.',
       import_done: 'Резервная копия POI импортирована.',
@@ -386,6 +390,10 @@ export default {
         proxy_user: 'Логин прокси',
         proxy_password: 'Пароль прокси',
       },
+    },
+    api_key: {
+      title: 'API ключ: {name}',
+      label: 'API ключ',
     },
     filesystem_tree: {
       title: 'Папка хранения: {name}',

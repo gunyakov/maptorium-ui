@@ -17,6 +17,7 @@ import GPSinfo from 'src/components/GPSinfo.vue';
 import CachedMapBar from 'src/components/CachedMapBar.vue';
 import DrawMeasureOverlay from 'src/components/DrawMeasureOverlay.vue';
 import RouteHoverMeasureOverlay from 'src/components/RouteHoverMeasureOverlay.vue';
+import { useSettingsStore } from 'src/stores/settings';
 import Routes from 'src/API/Routes';
 import init from 'src/API/init';
 import Alerts from 'src/alerts';
@@ -33,6 +34,9 @@ socket.on('pong', () => {
 });
 //On component mount
 onMounted(async () => {
+  const settingsStore = useSettingsStore();
+  settingsStore.poiManager = false;
+  settingsStore.jobManager = false;
   Alerts.showLoading('txt.preLoader');
   console.log('Waiting for socket connection...');
   //Wait for the socket connection before initializing the map and fetching data

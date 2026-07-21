@@ -4,6 +4,7 @@ import type { iMapItem } from 'src/interface';
 import { useMapLayersStore } from 'src/stores/layers';
 import { useMapsList } from 'src/composables/useMapsList';
 import { watch } from 'vue';
+import { drawer } from 'src/map/Drawer';
 
 /**
  * Layer Manipulator Plugin for MapLibre GL
@@ -83,7 +84,8 @@ class LayerManipulator implements maplibregl.IControl {
 
   public async setBaseMap(mapID: string, style?: string) {
     const mapsList = useMapsList();
-    const mapInfo = mapsList.getMapInfo(mapID);
+    const mapInfo = await mapsList.getMapInfo(mapID);
+    //console.log(mapsList.rawMapsList.value);
     if (!mapInfo) {
       console.error(`Map with ID ${mapID} does not exist`);
       return;
@@ -100,7 +102,7 @@ class LayerManipulator implements maplibregl.IControl {
   public async AddLayer(layerID: string, style?: string) {
     this._ignoreWatchChange = true;
     const mapsList = useMapsList();
-    mapsList.addLayer(layerID);
+    await mapsList.addLayer(layerID);
     this._layers = [...mapsList.layers.value];
     await this._getStyle(style);
     this._updateMapStyle();
@@ -119,9 +121,11 @@ class LayerManipulator implements maplibregl.IControl {
   private async _getStyle(style = 'bright'): Promise<boolean> {
     if (style != undefined && style != this._extendStyleID) {
       this._extendStyleID = style;
+      console.log(`Loading style ${style} from server...`);
       const jsonStyle = await requestPath<maplibregl.StyleSpecification>(
         `json/${style}/style.json`,
       );
+      console.log(`Style ${style} loaded:`, jsonStyle);
       //If style from server
       if (jsonStyle && typeof jsonStyle === 'object') {
         //Save style
@@ -133,8 +137,6 @@ class LayerManipulator implements maplibregl.IControl {
   }
   private _updateMapStyle() {
     if (this._map) {
-      console.log('Update map style');
-
       let anyVectorMap = false;
       //If style from server is
       const mainStyle: maplibregl.StyleSpecification = {
@@ -260,6 +262,8 @@ class LayerManipulator implements maplibregl.IControl {
       //console.log(mainStyle);
       //Set style for map
       this._map.setStyle(mainStyle);
+      drawer.restoreSavedDrawings();
+      console.log('Update map style', mainStyle);
     }
   }
 }

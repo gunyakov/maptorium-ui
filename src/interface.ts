@@ -20,6 +20,7 @@ export interface iMapItem {
   format: eMapFormat;
   submenu: string;
   storagePath?: string;
+  apiKey?: string;
 }
 
 export interface GPSCoords {

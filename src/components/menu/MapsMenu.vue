@@ -29,6 +29,14 @@
                     >{{ subItem.name }}</q-item-section>
                     <q-item-section side>
                       <q-btn
+                        v-if="subItem.apiKey !== undefined"
+                        flat
+                        dense
+                        round
+                        icon="vpn_key"
+                        @click.stop="openApiKeySettings(subItem)"
+                      />
+                      <q-btn
                         flat
                         dense
                         round
@@ -57,6 +65,14 @@
                 }"
               >{{ item.name }}</q-item-section>
               <q-item-section side>
+                <q-btn
+                  v-if="item.apiKey !== undefined"
+                  flat
+                  dense
+                  round
+                  icon="vpn_key"
+                  @click.stop="openApiKeySettings(item)"
+                />
                 <q-btn
                   flat
                   dense
@@ -106,6 +122,28 @@ const openStorageSettings = async (map: iMapItem) => {
   }
 
   Alerts.success('toast.storage.updated');
+  await maps.refresh();
+};
+
+const openApiKeySettings = async (map: iMapItem) => {
+  const key = await dialogs(ModalsList.ApiKey, {
+    mapID: map.id,
+    mapName: map.name,
+    currentKey: map.apiKey,
+  });
+
+  if (key === false) return;
+
+  const isUpdated = await request('core.default', {
+    apiKeys: { [map.id]: key },
+  }, 'post');
+
+  if (!isUpdated) {
+    Alerts.error('toast.api_key.save_failed');
+    return;
+  }
+
+  Alerts.success('toast.api_key.updated');
   await maps.refresh();
 };
 </script>
