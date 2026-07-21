@@ -28,21 +28,23 @@
                     <q-item-section
                     >{{ subItem.name }}</q-item-section>
                     <q-item-section side>
-                      <q-btn
-                        v-if="subItem.apiKey !== undefined"
-                        flat
-                        dense
-                        round
-                        icon="vpn_key"
-                        @click.stop="openApiKeySettings(subItem)"
-                      />
-                      <q-btn
-                        flat
-                        dense
-                        round
-                        icon="settings"
-                        @click.stop="openStorageSettings(subItem)"
-                      />
+                      <div class="row no-wrap items-center">
+                        <q-btn
+                          v-if="subItem.apiKey !== undefined"
+                          flat
+                          dense
+                          round
+                          icon="vpn_key"
+                          @click.stop="openApiKeySettings(subItem)"
+                        />
+                        <q-btn
+                          flat
+                          dense
+                          round
+                          icon="settings"
+                          @click.stop="openStorageSettings(subItem)"
+                        />
+                      </div>
                     </q-item-section>
                   </q-item>
                 </q-list>
@@ -65,21 +67,23 @@
                 }"
               >{{ item.name }}</q-item-section>
               <q-item-section side>
-                <q-btn
-                  v-if="item.apiKey !== undefined"
-                  flat
-                  dense
-                  round
-                  icon="vpn_key"
-                  @click.stop="openApiKeySettings(item)"
-                />
-                <q-btn
-                  flat
-                  dense
-                  round
-                  icon="settings"
-                  @click.stop="openStorageSettings(item)"
-                />
+                <div class="row no-wrap items-center">
+                  <q-btn
+                    v-if="item.apiKey !== undefined"
+                    flat
+                    dense
+                    round
+                    icon="vpn_key"
+                    @click.stop="openApiKeySettings(item)"
+                  />
+                  <q-btn
+                    flat
+                    dense
+                    round
+                    icon="settings"
+                    @click.stop="openStorageSettings(item)"
+                  />
+                </div>
               </q-item-section>
             </q-item></template
           >

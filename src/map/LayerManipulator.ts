@@ -7,6 +7,22 @@ import { watch } from 'vue';
 import { drawer } from 'src/map/Drawer';
 
 /**
+ * ArcGIS World_Basemap_v2 vector tiles use Esri's own proprietary schema
+ * (layers like "Road", "Land", "Urban area"...) which shares nothing with
+ * the OpenMapTiles schema our other vector sources (maptorium, mapboxpbf)
+ * use. The generic OpenMapTiles-based gallery styles (e.g. "bright") can't
+ * render it - none of their layers match any source-layer in this data.
+ * A converted style already lives at public_html/json/arcgis/style.json
+ * (395 layers rewritten to reference the generic "openmaptiles" source,
+ * with a matching sprite.json/sprite.png next to it) - it just needs to be
+ * picked as the default extend-style for this map instead of "bright".
+ */
+const ARCGIS_VECTOR_MAP_ID = 'arcgisvector';
+const VECTOR_MAP_DEFAULT_STYLE: Record<string, string> = {
+  [ARCGIS_VECTOR_MAP_ID]: 'arcgis',
+};
+
+/**
  * Layer Manipulator Plugin for MapLibre GL
  * Handles dynamic layer management without UI (can be extended later)
  */
@@ -95,7 +111,8 @@ class LayerManipulator implements maplibregl.IControl {
       this._baseMap = mapInfo;
       needUpdate = true;
     }
-    if (await this._getStyle(style)) needUpdate = true;
+    const effectiveStyle = style ?? VECTOR_MAP_DEFAULT_STYLE[mapInfo.id];
+    if (await this._getStyle(effectiveStyle)) needUpdate = true;
     if (needUpdate) this._updateMapStyle();
   }
 
