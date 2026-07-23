@@ -443,11 +443,14 @@ export default {
       version: 'Version {version}',
       description: 'Offline map tile browser, downloader and GPS route manager.',
       author: 'Author: {author}',
+      engine: 'Map engine: {engine}',
     },
     help: {
       title: 'How to use Maptorium',
       intro:
         'Maptorium lets you browse, download and manage offline map tiles from multiple providers, alongside GPS tracking and POI tools.',
+      data_disclaimer:
+        'Map data and tiles are provided by third-party map services (Mapbox, Google, OpenStreetMap, ArcGIS, Yandex and others). These sources are not part of Maptorium, and their availability, accuracy and terms of use are outside our control.',
       sections: {
         maps: {
           title: 'Maps',

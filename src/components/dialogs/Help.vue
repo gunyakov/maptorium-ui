@@ -4,6 +4,7 @@
       <q-card-section class="text-h6">{{ t('dialog.help.title') }}</q-card-section>
       <q-card-section>
         <p>{{ t('dialog.help.intro') }}</p>
+        <p class="text-caption text-grey">{{ t('dialog.help.data_disclaimer') }}</p>
 
         <div v-for="section in sections" :key="section" class="q-mb-sm">
           <div class="text-subtitle2">{{ t(`dialog.help.sections.${section}.title`) }}</div>
@@ -37,7 +38,7 @@ const sections = ['maps', 'layers', 'draw', 'gps', 'view', 'downloads'] as const
 
 <style scoped>
 .help-card {
-  min-width: 420px;
-  max-width: 560px;
+  width: 700px;
+  max-width: 90vw;
 }
 </style>

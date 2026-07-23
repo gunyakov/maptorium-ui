@@ -6,6 +6,10 @@
         <div>{{ t('dialog.about.version', { version: appVersion }) }}</div>
         <div>{{ t('dialog.about.description') }}</div>
         <div>{{ t('dialog.about.author', { author: appAuthor }) }}</div>
+        <div>
+          {{ t('dialog.about.engine', { engine: engineName }) }}
+          <a :href="engineUrl" target="_blank" rel="noopener noreferrer">{{ engineUrl }}</a>
+        </div>
       </q-card-section>
       <q-card-actions align="right">
         <q-btn flat :label="t('dialog.actions.close')" color="primary" v-close-popup @click="onDialogOK" />
@@ -26,8 +30,10 @@ defineEmits([...useDialogPluginComponent.emits]);
 
 const { dialogRef, onDialogHide, onDialogOK } = useDialogPluginComponent();
 
-const appVersion = '4.1.1';
+const appVersion = '4.1.2';
 const appAuthor = 'Oleg Gunyakov';
+const engineName = 'MapLibre GL JS';
+const engineUrl = 'https://maplibre.org/';
 </script>
 
 <style scoped>
