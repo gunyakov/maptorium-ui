@@ -153,7 +153,12 @@ class LayerManipulator implements maplibregl.IControl {
     return false;
   }
   private _updateMapStyle() {
-    if (this._map) {
+    // Guard against the layers watch's immediate:true firing before the
+    // initial setBaseMap()'s awaited getMapInfo()/_getStyle() chain has set
+    // _baseMap and _extendStyleID - without this, an early call here built a
+    // style with an empty _extendStyleID (malformed "json//sprite" URL) and
+    // no base-map source, which MapLibre rendered as a blank globe.
+    if (this._map && this._baseMap) {
       let anyVectorMap = false;
       //If style from server is
       const mainStyle: maplibregl.StyleSpecification = {
