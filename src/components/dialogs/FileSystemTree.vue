@@ -69,13 +69,17 @@ defineEmits([...useDialogPluginComponent.emits]);
 
 const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } = useDialogPluginComponent();
 
+// Synthetic root: the server lists it as available drives on Windows (no
+// single filesystem root there) or "/" on POSIX platforms.
+const ROOT_KEY = '';
+
 const selectedKey = ref('');
 const expandedKeys = ref<string[]>([]);
 const treeNodes = ref<FsTreeNode[]>([
   {
-    key: '/',
-    label: '/',
-    path: '/',
+    key: ROOT_KEY,
+    label: t('dialog.filesystem_tree.root'),
+    path: ROOT_KEY,
     isFolder: true,
     lazy: true,
     children: [],
@@ -84,16 +88,21 @@ const treeNodes = ref<FsTreeNode[]>([
 
 const selectedNode = computed(() => findNodeByKey(treeNodes.value, selectedKey.value));
 const okDisabled = computed(() => {
-  if (!selectedNode.value) return true;
+  if (!selectedNode.value || selectedNode.value.key === ROOT_KEY) return true;
   return !selectedNode.value.isFolder;
 });
 
+// Paths are kept exactly as the server returns them (native separators,
+// drive letters, etc.) — no POSIX-style normalization is applied, since the
+// server is the only side that knows the platform's real path format.
 function normalizePath(targetPath: string) {
-  if (!targetPath) return '/';
-  let value = targetPath.trim();
-  if (!value.startsWith('/')) value = `/${value}`;
-  value = value.replace(/\/+$/g, '');
-  return value || '/';
+  return (targetPath || ROOT_KEY).trim();
+}
+
+// Strip a trailing path separator so labels like "C:\" compare equal to a
+// bare path segment like "C:" when matching expandPath() segments.
+function stripTrailingSep(value: string) {
+  return value.replace(/[\\/]+$/, '');
 }
 
 function findNodeByKey(nodes: FsTreeNode[], key: string): FsTreeNode | null {
@@ -107,6 +116,18 @@ function findNodeByKey(nodes: FsTreeNode[], key: string): FsTreeNode | null {
   return null;
 }
 
+// Finds the node whose children contain `key`, walking from `node` down —
+// used instead of string-splitting a path, since the client can't safely
+// guess whether the server's path separators are POSIX or Windows.
+function findParentNode(node: FsTreeNode, key: string): FsTreeNode | null {
+  for (const child of node.children ?? []) {
+    if (child.key === key) return node;
+    const found = findParentNode(child, key);
+    if (found) return found;
+  }
+  return null;
+}
+
 async function loadFolder(folderPath: string): Promise<FsTreeNode[] | null> {
   const path = normalizePath(folderPath);
   const data = (await request<FsListItem[]>('fs.list', { path }, 'post')) as false | FsListItem[];
@@ -115,14 +136,18 @@ async function loadFolder(folderPath: string): Promise<FsTreeNode[] | null> {
     return null;
   }
 
-  return data.map((item) => ({
-    key: normalizePath(item.path),
-    label: item.name,
-    path: normalizePath(item.path),
-    isFolder: item.type === 'folder',
-    lazy: item.type === 'folder',
-    children: [],
-  }));
+  // This tree is only ever used to pick a storage folder — files aren't
+  // selectable, so drop them rather than show entries the user can't act on.
+  return data
+    .filter((item) => item.type === 'folder')
+    .map((item) => ({
+      key: normalizePath(item.path),
+      label: item.name,
+      path: normalizePath(item.path),
+      isFolder: true,
+      lazy: true,
+      children: [],
+    }));
 }
 
 async function reloadFolder(folderPath: string) {
@@ -143,20 +168,30 @@ async function onLazyLoad({ node, done, fail }: { node: FsTreeNode; done: (child
   done(children);
 }
 
-async function expandPath(fullPath: string) {
+// Walks down the tree to `fullPath` by matching path segments against the
+// children the server actually returns at each level, rather than
+// reconstructing paths client-side — the client doesn't know whether the
+// server's separators/drive-letter format is POSIX or Windows.
+async function expandPath(fullPath: string): Promise<FsTreeNode | null> {
   const normalizedPath = normalizePath(fullPath);
-  const segments = normalizedPath.split('/').filter(Boolean);
+  const segments = normalizedPath.split(/[\\/]+/).filter(Boolean);
 
-  let current = '/';
-  if (!expandedKeys.value.includes('/')) expandedKeys.value.push('/');
-  await reloadFolder('/');
+  if (!expandedKeys.value.includes(ROOT_KEY)) expandedKeys.value.push(ROOT_KEY);
+  await reloadFolder(ROOT_KEY);
 
+  let node = findNodeByKey(treeNodes.value, ROOT_KEY);
   for (const segment of segments) {
-    const next = current === '/' ? `/${segment}` : `${current}/${segment}`;
-    if (!expandedKeys.value.includes(next)) expandedKeys.value.push(next);
-    await reloadFolder(next);
-    current = next;
+    const child = node?.children?.find(
+      (item) => stripTrailingSep(item.label).toLowerCase() === segment.toLowerCase(),
+    );
+    if (!child) return null; // path doesn't fully exist on disk (anymore)
+
+    if (!expandedKeys.value.includes(child.key)) expandedKeys.value.push(child.key);
+    await reloadFolder(child.key);
+    node = findNodeByKey(treeNodes.value, child.key);
   }
+
+  return node ?? null;
 }
 
 async function handleCreateFolder(name: string, targetPath: string) {
@@ -169,7 +204,7 @@ async function handleCreateFolder(name: string, targetPath: string) {
 }
 
 function createFolder() {
-  const targetPath = selectedNode.value?.isFolder ? selectedNode.value.path : '/';
+  const targetPath = selectedNode.value?.isFolder ? selectedNode.value.path : ROOT_KEY;
 
   Dialog.create({
     title: t('dialog.filesystem_tree.create.title'),
@@ -186,19 +221,21 @@ function createFolder() {
 }
 
 async function handleRenameFolder(sourcePath: string, newName: string) {
+  const root = treeNodes.value[0];
+  const parentNode = root ? findParentNode(root, sourcePath) : null;
+
   const result = await request('fs.rename', { path: sourcePath, newName }, 'post');
   if (!result) {
     Alerts.error('dialog.filesystem_tree.errors.rename_folder');
     return;
   }
 
-  const parentPath = sourcePath.substring(0, sourcePath.lastIndexOf('/')) || '/';
-  await reloadFolder(parentPath);
+  await reloadFolder(parentNode ? parentNode.key : ROOT_KEY);
   selectedKey.value = '';
 }
 
 function renameFolder() {
-  if (!selectedNode.value || !selectedNode.value.isFolder || selectedNode.value.path === '/') {
+  if (!selectedNode.value || !selectedNode.value.isFolder || selectedNode.value.key === ROOT_KEY) {
     Alerts.warning('dialog.filesystem_tree.errors.select_folder_to_rename');
     return;
   }
@@ -234,18 +271,15 @@ onMounted(async () => {
     return;
   }
 
-  await expandPath(current.path);
-
   if (props.currentPath) {
-    await expandPath(props.currentPath);
-    const existingNode = findNodeByKey(treeNodes.value, normalizePath(props.currentPath));
-    if (existingNode) {
-      selectedKey.value = existingNode.key;
+    const currentNode = await expandPath(props.currentPath);
+    if (currentNode) {
+      selectedKey.value = currentNode.key;
       return;
     }
   }
 
-  const serverFolder = findNodeByKey(treeNodes.value, normalizePath(current.path));
-  if (serverFolder) selectedKey.value = serverFolder.key;
+  const homeNode = await expandPath(current.path);
+  if (homeNode) selectedKey.value = homeNode.key;
 });
 </script>

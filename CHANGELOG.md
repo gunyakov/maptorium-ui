@@ -1,5 +1,17 @@
 # maptorium-ui Changelog
 
+## 4.1.2 (2026-07-23)
+
+### 🔧 Bugs
+
+- Fixed the storage-folder picker (`FileSystemTree.vue`) on Windows: paths were being force-prefixed with a POSIX `/`, which corrupted every path built from a Windows drive letter and caused "Unable to read folder" on any click. Paths are now kept exactly as the server returns them, and folder auto-expansion matches real directory entries returned by the server instead of reconstructing path strings client-side.
+- The storage-folder picker now correctly pre-selects and expands to a map's actual current storage folder when opened from the gear icon, instead of failing to resolve it.
+- The storage-folder picker now only lists folders — files are filtered out, since they were never a valid selection for a storage location.
+
+### 🌐 i18n
+
+- Added a `root` label ("Computer" / "Компьютер") for the filesystem tree's synthetic root node in the `gb` and `ru` locales.
+
 ## 4.0.0 (2026-02-25)
 
 ### ✨ Features

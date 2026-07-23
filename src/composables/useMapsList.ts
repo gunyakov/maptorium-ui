@@ -8,6 +8,7 @@ import { type Ref, ref } from 'vue';
 import request from 'src/API/ajax';
 import type { iMapItem } from 'src/interface';
 import { eMapType } from 'src/enum';
+import Alerts from 'src/alerts';
 //--------------------------------------------------------------------------
 //Import stores and composables
 //--------------------------------------------------------------------------
@@ -84,6 +85,11 @@ export const useMapsList = () => {
   const setBaseMap = (mapID: string | undefined) => {
     if (!mapID) return;
     if (!checkMapExist(mapID)) return;
+    const mapInfo = rawMapsList.value.find((item) => item.id == mapID);
+    if (mapInfo && mapInfo.apiKey !== undefined && !mapInfo.apiKey) {
+      Alerts.warning('toast.api_key.required');
+      return;
+    }
     currentBaseMap.value = mapID;
     layersStore.setBaseLayer(mapID);
   };
@@ -100,6 +106,10 @@ export const useMapsList = () => {
     if (!layerID) return;
     const mapInfo = await getMapInfo(layerID);
     if (!mapInfo) return;
+    if (mapInfo.apiKey !== undefined && !mapInfo.apiKey) {
+      Alerts.warning('toast.api_key.required');
+      return;
+    }
     if (!isLayer(layerID)) {
       layers.value.push(mapInfo);
       layersStore.addOverlayLayer(layerID);

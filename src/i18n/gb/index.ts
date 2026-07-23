@@ -140,6 +140,7 @@ export default {
     api_key: {
       updated: 'API key updated.',
       save_failed: 'Unable to save API key.',
+      required: 'This map/layer requires an API key. Please click the key icon and add a valid API key before activating it.',
     },
     poi_backup: {
       export_done: 'POI backup was exported.',
@@ -240,6 +241,11 @@ export default {
       forceReload: 'Force reload map',
       quit: 'Quit',
     },
+    about: {
+      root: 'About',
+      help: 'Help',
+      about: 'About',
+    },
   },
   txt: {
     job: {
@@ -319,6 +325,7 @@ export default {
     actions: {
       ok: 'OK',
       cancel: 'Cancel',
+      close: 'Close',
     },
     cached_map: {
       main: {
@@ -386,6 +393,7 @@ export default {
     },
     filesystem_tree: {
       title: 'Storage folder: {name}',
+      root: 'Computer',
       create: {
         title: 'Create folder',
         message: 'Folder name',
@@ -429,6 +437,44 @@ export default {
       properties: {
         title: 'Category Properties',
       },
+    },
+    about: {
+      title: 'About Maptorium',
+      version: 'Version {version}',
+      description: 'Offline map tile browser, downloader and GPS route manager.',
+      author: 'Author: {author}',
+    },
+    help: {
+      title: 'How to use Maptorium',
+      intro:
+        'Maptorium lets you browse, download and manage offline map tiles from multiple providers, alongside GPS tracking and POI tools.',
+      sections: {
+        maps: {
+          title: 'Maps',
+          text: 'Use the Maps menu to switch the active base map. Providers marked with a key icon require an API key — click the key icon next to the map name and add a valid key before the map can be activated.',
+        },
+        layers: {
+          title: 'Layers',
+          text: 'Use the Layers menu to toggle overlay layers on top of the base map. Overlays can be freely combined with any base map, and some may also require an API key.',
+        },
+        draw: {
+          title: 'Drawing',
+          text: 'The Draw menu lets you place points, polylines, polygons or a tile-download square directly on the map for measuring, marking, or selecting an area to work with.',
+        },
+        gps: {
+          title: 'GPS',
+          text: 'The GPS menu connects to a GPS device, records and displays routes, and can center or follow the map on your current GPS position.',
+        },
+        view: {
+          title: 'View',
+          text: 'The View menu toggles dark mode, globe mode, the POI manager, the GPS info panel, the job manager, and the tile grid overlay.',
+        },
+        downloads: {
+          title: 'Downloading tiles',
+          text: 'Draw a tile square over the area you need, then choose "Download..." to queue a tile download job. Progress can be tracked in the Job Manager.',
+        },
+      },
+      question: 'Still have a question? Contact the developer at {email}.',
     },
   },
   distance: {
