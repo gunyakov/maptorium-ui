@@ -858,9 +858,6 @@ class Drawer implements maplibregl.IControl {
       this._createContextMenuItem(t('menu.draw.context.properties'), 'settings', () => {
         this._hideContextMenu();
         void (async () => {
-          const { useDialogs, ModalsList } = await import('src/composables/useDialogs');
-          const { usePOIStore } = await import('src/stores/poi');
-          const dialogs = useDialogs();
           const poiStore = usePOIStore();
           const storeFeature = this._getStoredFeatureById(featureId);
           const result = (await dialogs(ModalsList.POIConfig, {

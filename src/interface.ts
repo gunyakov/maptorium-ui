@@ -21,6 +21,8 @@ export interface iMapItem {
   submenu: string;
   storagePath?: string;
   apiKey?: string;
+  /** Vendored style folder (json/<style>/style.json) whose layers this map/layer contributes to the composited MapLibre style */
+  style?: string;
 }
 
 export interface GPSCoords {

@@ -7,24 +7,15 @@ import { watch } from 'vue';
 import { drawer } from 'src/map/Drawer';
 
 /**
- * ArcGIS World_Basemap_v2 vector tiles use Esri's own proprietary schema
- * (layers like "Road", "Land", "Urban area"...) which shares nothing with
- * the OpenMapTiles schema our other vector sources (maptorium, mapboxpbf)
- * use. The generic OpenMapTiles-based gallery styles (e.g. "bright") can't
- * render it - none of their layers match any source-layer in this data.
- * A converted style already lives at public_html/json/arcgis/style.json
- * (395 layers rewritten to reference the generic "openmaptiles" source,
- * with a matching sprite.json/sprite.png next to it) - it just needs to be
- * picked as the default extend-style for this map instead of "bright".
- */
-const ARCGIS_VECTOR_MAP_ID = 'arcgisvector';
-const VECTOR_MAP_DEFAULT_STYLE: Record<string, string> = {
-  [ARCGIS_VECTOR_MAP_ID]: 'arcgis',
-};
-
-/**
  * Layer Manipulator Plugin for MapLibre GL
  * Handles dynamic layer management without UI (can be extended later)
+ *
+ * Which vendored style layers apply to a given base map or overlay is data
+ * that comes from the server's own MapInfo (`style` field, a folder name
+ * under public_html/json/<style>/style.json) - not hardcoded here. E.g. the
+ * ArcGIS World_Basemap_v2 vector base map declares `style: "arcgis"` because
+ * its proprietary schema (layers like "Road", "Land", "Urban area"...) needs
+ * its own converted style instead of a generic OpenMapTiles gallery style.
  */
 class LayerManipulator implements maplibregl.IControl {
   private _map: maplibregl.Map | undefined = undefined;
@@ -33,6 +24,7 @@ class LayerManipulator implements maplibregl.IControl {
   private _baseMap: iMapItem | null = null;
   private _extendStyleID: string = '';
   private _extendStyle: maplibregl.StyleSpecification | null = null;
+  private _overlayStyles: Map<string, maplibregl.StyleSpecification> = new Map();
   private _ignoreWatchChange: boolean = false;
   private _stoppers: Array<() => void> = [];
 
@@ -69,7 +61,9 @@ class LayerManipulator implements maplibregl.IControl {
           return;
         }
         this._layers = [...newLayers];
-        this._updateMapStyle();
+        this._syncLayerStylesAndUpdate().catch((e) => {
+          console.error('Failed to load layer styles:', e);
+        });
       },
       { deep: true, immediate: true },
     );
@@ -111,18 +105,17 @@ class LayerManipulator implements maplibregl.IControl {
       this._baseMap = mapInfo;
       needUpdate = true;
     }
-    const effectiveStyle = style ?? VECTOR_MAP_DEFAULT_STYLE[mapInfo.id];
+    const effectiveStyle = style ?? mapInfo.style ?? 'bright';
     if (await this._getStyle(effectiveStyle)) needUpdate = true;
     if (needUpdate) this._updateMapStyle();
   }
 
-  public async AddLayer(layerID: string, style?: string) {
+  public async AddLayer(layerID: string) {
     this._ignoreWatchChange = true;
     const mapsList = useMapsList();
     await mapsList.addLayer(layerID);
     this._layers = [...mapsList.layers.value];
-    await this._getStyle(style);
-    this._updateMapStyle();
+    await this._syncLayerStylesAndUpdate();
   }
 
   public RemoveLayer(layerID: string) {
@@ -135,7 +128,26 @@ class LayerManipulator implements maplibregl.IControl {
     }
   }
 
-  private async _getStyle(style = 'bright'): Promise<boolean> {
+  /**
+   * Fetch (and cache) the vendored style.json for every active overlay
+   * layer that declares one, then rebuild the composited map style.
+   */
+  private async _syncLayerStylesAndUpdate(): Promise<void> {
+    await Promise.all(this._layers.map((item) => this._loadOverlayStyle(item)));
+    this._updateMapStyle();
+  }
+
+  private async _loadOverlayStyle(item: iMapItem): Promise<void> {
+    if (!item.style || this._overlayStyles.has(item.style)) return;
+    const jsonStyle = await requestPath<maplibregl.StyleSpecification>(
+      `json/${item.style}/style.json`,
+    );
+    if (jsonStyle && typeof jsonStyle === 'object') {
+      this._overlayStyles.set(item.style, jsonStyle);
+    }
+  }
+
+  private async _getStyle(style?: string): Promise<boolean> {
     if (style != undefined && style != this._extendStyleID) {
       this._extendStyleID = style;
       console.log(`Loading style ${style} from server...`);
@@ -159,7 +171,7 @@ class LayerManipulator implements maplibregl.IControl {
     // style with an empty _extendStyleID (malformed "json//sprite" URL) and
     // no base-map source, which MapLibre rendered as a blank globe.
     if (this._map && this._baseMap) {
-      let anyVectorMap = false;
+      let applyExtendStyle = false;
       //If style from server is
       const mainStyle: maplibregl.StyleSpecification = {
         version: 8,
@@ -182,7 +194,7 @@ class LayerManipulator implements maplibregl.IControl {
         pitch: 0,
         sources: {},
         sprite: `http://localhost/json/${this._extendStyleID}/sprite`,
-        glyphs: 'fonts/{fontstack}/{range}.pbf',
+        glyphs: 'json/fonts/{fontstack}/{range}.pbf',
         layers: [
           {
             id: 'background',
@@ -215,23 +227,73 @@ class LayerManipulator implements maplibregl.IControl {
           },
         });
       }
+      //Independently-authored vendored styles can (and do - e.g. OpenTopoMap's
+      //own style and the generic "bright" OpenMapTiles gallery style both use
+      //the layer id "railway") pick the same layer id. Since multiple style
+      //fragments now get merged into one style at once, a collision makes
+      //the whole style invalid (MapLibre rejects it, map goes blank, easy to
+      //miss in the console). Namespacing every layer id by the map/style it
+      //came from guarantees no collision regardless of which combination of
+      //maps/layers is active together.
+      const pushNamespacedLayers = (
+        layers: maplibregl.StyleSpecification['layers'],
+        namespace: string,
+      ) => {
+        for (const layer of layers) {
+          mainStyle.layers.push({ ...layer, id: `${namespace}__${layer.id}` });
+        }
+      };
+      //If base map is a raster-dem (e.g. hillshade/color-relief terrain maps) -
+      //source key comes from the vendored style itself (falls back to the
+      //map's own id if that style isn't loaded yet/has no layers).
+      if (this._baseMap?.format == eMapFormat.dem) {
+        const baseSourceKey = this._extendStyle?.layers[0]?.source || this._baseMap.id;
+        mainStyle.sources[baseSourceKey] = {
+          type: 'raster-dem',
+          encoding: 'terrarium',
+          tiles: [`tile/${this._baseMap.id}/{z}/{x}/{y}`],
+          minzoom: 0,
+          maxzoom: 15,
+          tileSize: this._baseMap.tileSize,
+        };
+        // DEM base maps (hillshade/color-relief) are an ambient terrain wash -
+        // push their own layers immediately (right after background) so any
+        // overlay (raster, vector, contour...) always renders on top of it.
+        // This is unlike a vector base map's own street/label layers, which
+        // should stay on top of overlays (handled below, at the end, via the
+        // shared extend-style push gated on applyExtendStyle).
+        if (this._extendStyle) {
+          pushNamespacedLayers(this._extendStyle.layers, this._baseMap.id);
+        }
+      }
       const mapLayersStore = useMapLayersStore();
       const hideWater = mapLayersStore.hideWaterPolygons;
-      this._layers.forEach((item) => {
-        if (item.format == eMapFormat.vector) {
-          anyVectorMap = true;
-
-          mainStyle.sources['openmaptiles'] = {
-            type: 'vector',
-            tiles: [`tile/${item.id}/{z}/{x}/{y}`],
-            minzoom: 0,
-            maxzoom: 14,
-            format: 'pbf',
-            pixel_scale: '512',
-          };
-        }
-        if (item.format == eMapFormat.rasted) {
-          //Set tile path for base raster layout
+      //Which source key an overlay's tiles should be registered under is
+      //data too: read from the first layer of its own vendored style.json
+      //(e.g. opentopomap's style references "opentopomapvector", while the
+      //shared OpenMapTiles gallery styles like "bright" all reference the
+      //long-standing generic "openmaptiles" key) - falls back to the map's
+      //own id if it has no style or the style hasn't loaded yet.
+      const overlaySourceKey = (item: iMapItem): string => {
+        const overlayStyle = item.style ? this._overlayStyles.get(item.style) : undefined;
+        return overlayStyle?.layers[0]?.source || item.id;
+      };
+      //Push each overlay layer's own vendored style layers (if any) on top of
+      //its own source. Which style applies is data from the server (item.style),
+      //not an id check here - this covers vector and dem overlays identically.
+      const pushOverlayStyleLayers = (item: iMapItem) => {
+        if (!item.style) return;
+        const overlayStyle = this._overlayStyles.get(item.style);
+        if (!overlayStyle) return;
+        pushNamespacedLayers(overlayStyle.layers, item.id);
+      };
+      //Process overlays in fixed passes by format (rather than toggle order)
+      //so terrain shading always sits below vector data/labels regardless of
+      //the order layers were turned on: raster bitmaps, then DEM shading,
+      //then vector data.
+      this._layers
+        .filter((item) => item.format == eMapFormat.rasted)
+        .forEach((item) => {
           mainStyle.sources[`raster-source-${item.id}`] = {
             type: 'raster',
             tiles: [`tile/${item.id}/{z}/{x}/{y}`],
@@ -239,7 +301,6 @@ class LayerManipulator implements maplibregl.IControl {
             maxzoom: 22,
             tileSize: item.tileSize,
           };
-          //Make base raster map visible
           mainStyle.layers.push({
             id: `raster-layer-${item.id}`,
             type: 'raster',
@@ -248,11 +309,37 @@ class LayerManipulator implements maplibregl.IControl {
               visibility: 'visible',
             },
           });
-        }
-      });
+        });
+      this._layers
+        .filter((item) => item.format == eMapFormat.dem)
+        .forEach((item) => {
+          mainStyle.sources[overlaySourceKey(item)] = {
+            type: 'raster-dem',
+            encoding: 'terrarium',
+            tiles: [`tile/${item.id}/{z}/{x}/{y}`],
+            minzoom: 0,
+            maxzoom: 15,
+            tileSize: item.tileSize,
+          };
+          pushOverlayStyleLayers(item);
+        });
+      this._layers
+        .filter((item) => item.format == eMapFormat.vector)
+        .forEach((item) => {
+          mainStyle.sources[overlaySourceKey(item)] = {
+            type: 'vector',
+            tiles: [`tile/${item.id}/{z}/{x}/{y}`],
+            minzoom: 0,
+            maxzoom: 14,
+            format: 'pbf',
+            pixel_scale: '512',
+          };
+          pushOverlayStyleLayers(item);
+        });
       //If map is vector
       if (this._baseMap?.format == eMapFormat.vector) {
-        mainStyle.sources['openmaptiles'] = {
+        const baseSourceKey = this._extendStyle?.layers[0]?.source || 'openmaptiles';
+        mainStyle.sources[baseSourceKey] = {
           type: 'vector',
           tiles: [`tile/${this._baseMap.id}/{z}/{x}/{y}.pbf`],
           minzoom: 0,
@@ -260,20 +347,12 @@ class LayerManipulator implements maplibregl.IControl {
           format: 'pbf',
           pixel_scale: '256',
         };
-        anyVectorMap = true;
+        applyExtendStyle = true;
       }
 
-      if (this._extendStyle && anyVectorMap) {
+      if (this._extendStyle && applyExtendStyle) {
         //Add extend style for vector tiles
-        for (let cL = 0; cL < this._extendStyle.layers.length; cL++) {
-          const item = this._extendStyle.layers[cL];
-          if (!item) continue;
-          mainStyle.layers.push(item);
-          //Set style for map
-          // this._map.setStyle(mainStyle)
-          // console.log(cL)
-          // await wait(200)
-        }
+        pushNamespacedLayers(this._extendStyle.layers, this._baseMap.id);
       }
       mainStyle.layers.forEach((value, index) => {
         if (value['source-layer'] == 'water' && hideWater == true) {
@@ -283,7 +362,14 @@ class LayerManipulator implements maplibregl.IControl {
       });
       //console.log(mainStyle);
       //Set style for map
-      this._map.setStyle(mainStyle);
+      // diff: false forces a full style replacement instead of MapLibre's
+      // incremental diff-update path. The diff path never resolves (no
+      // 'style.load', map appears stuck) whenever a raster-dem source
+      // feeding a hillshade/color-relief layer is involved on either side
+      // of the transition - reproduced in isolation with a minimal harness
+      // outside this app, in every direction (entering, leaving, between
+      // two dem styles), so this isn't specific to any one map/id.
+      this._map.setStyle(mainStyle, { diff: false });
       drawer.restoreSavedDrawings();
       console.log('Update map style', mainStyle);
     }

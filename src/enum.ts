@@ -11,6 +11,7 @@ export enum eMapType {
 export enum eMapFormat {
   rasted = 'rasted',
   vector = 'vector',
+  dem = 'dem',
 }
 
 export enum ResponseType {
