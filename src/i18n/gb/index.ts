@@ -460,6 +460,10 @@ export default {
           title: 'Layers',
           text: 'Use the Layers menu to toggle overlay layers on top of the base map. Overlays can be freely combined with any base map, and some may also require an API key.',
         },
+        formats: {
+          title: 'Map & layer types',
+          text: 'Each item in the Maps and Layers menus shows its format in parentheses: V for vector tiles, R for raster tiles, and DEM for elevation/terrain data.',
+        },
         draw: {
           title: 'Drawing',
           text: 'The Draw menu lets you place points, polylines, polygons or a tile-download square directly on the map for measuring, marking, or selecting an area to work with.',

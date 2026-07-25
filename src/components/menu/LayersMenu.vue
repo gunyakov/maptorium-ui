@@ -14,36 +14,38 @@
 
               <q-menu anchor="top end" self="top start">
                 <q-list>
-                  <q-item
-                    dense
-                    clickable
-                    v-for="(subItem, subKey) in item"
-                    :key="subKey"
-                    @click="maps.toggleLayer(subItem.id)"
-                  ><q-item-section side>
-                      <q-icon v-if="maps.isLayer(subItem.id)" name="check" />
-                    </q-item-section>
-                    <q-item-section>{{ subItem.name }}</q-item-section>
-                    <q-item-section side>
-                      <div class="row no-wrap items-center">
-                        <q-btn
-                          v-if="subItem.apiKey !== undefined"
-                          flat
-                          dense
-                          round
-                          icon="vpn_key"
-                          @click.stop="openApiKeySettings(subItem)"
-                        />
-                        <q-btn
-                          flat
-                          dense
-                          round
-                          icon="settings"
-                          @click.stop="openStorageSettings(subItem)"
-                        />
-                      </div>
-                    </q-item-section>
-                  </q-item>
+                  <template v-for="(subItem, subKey) in item" :key="subKey">
+                    <q-separator v-if="'isDivider' in subItem" />
+                    <q-item
+                      v-else
+                      dense
+                      clickable
+                      @click="maps.toggleLayer(subItem.id, subItem.style)"
+                    ><q-item-section side>
+                        <q-icon v-if="maps.isLayer(subItem.id, subItem.style)" name="check" />
+                      </q-item-section>
+                      <q-item-section>{{ subItem.name }} ({{ formatMapType(subItem.format) }})</q-item-section>
+                      <q-item-section side>
+                        <div class="row no-wrap items-center">
+                          <q-btn
+                            v-if="subItem.apiKey !== undefined"
+                            flat
+                            dense
+                            round
+                            icon="vpn_key"
+                            @click.stop="openApiKeySettings(subItem)"
+                          />
+                          <q-btn
+                            flat
+                            dense
+                            round
+                            icon="settings"
+                            @click.stop="openStorageSettings(subItem)"
+                          />
+                        </div>
+                      </q-item-section>
+                    </q-item>
+                  </template>
                 </q-list>
               </q-menu>
             </q-item>
@@ -52,14 +54,14 @@
             ><q-item
               clickable
               v-close-popup
-              @click="maps.toggleLayer(item.id)"
+              @click="maps.toggleLayer(item.id, item.style)"
             >
               <q-item-section
                 :class="{
-                  'bg-primary': maps.isLayer(item.id),
-                  'text-white': maps.isLayer(item.id),
+                  'bg-primary': maps.isLayer(item.id, item.style),
+                  'text-white': maps.isLayer(item.id, item.style),
                 }"
-              >{{ item.name }}</q-item-section>
+              >{{ item.name }} ({{ formatMapType(item.format) }})</q-item-section>
               <q-item-section side>
                 <div class="row no-wrap items-center">
                   <q-btn
@@ -92,12 +94,13 @@ import { useMapsList } from 'src/composables/useMapsList';
 import { ModalsList, useDialogs } from 'src/composables/useDialogs';
 import request from 'src/API/ajax';
 import Alerts from 'src/alerts';
-import type { iMapItem } from 'src/interface';
+import type { iMapMenuItem } from 'src/interface';
+import { formatMapType } from 'src/helpers/formaters';
 
 const maps = useMapsList();
 const dialogs = useDialogs();
 
-const openStorageSettings = async (map: iMapItem) => {
+const openStorageSettings = async (map: iMapMenuItem) => {
   const payload: { mapID: string; mapName: string; currentPath?: string } = {
     mapID: map.id,
     mapName: map.name,
@@ -123,7 +126,7 @@ const openStorageSettings = async (map: iMapItem) => {
   await maps.refresh();
 };
 
-const openApiKeySettings = async (map: iMapItem) => {
+const openApiKeySettings = async (map: iMapMenuItem) => {
   const key = await dialogs(ModalsList.ApiKey, {
     mapID: map.id,
     mapName: map.name,

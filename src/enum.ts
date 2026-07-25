@@ -9,7 +9,7 @@ export enum eMapType {
 }
 
 export enum eMapFormat {
-  rasted = 'rasted',
+  raster = 'raster',
   vector = 'vector',
   dem = 'dem',
 }

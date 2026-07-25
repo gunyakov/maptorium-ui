@@ -67,7 +67,24 @@ class LayerManipulator implements maplibregl.IControl {
       },
       { deep: true, immediate: true },
     );
-    this._stoppers.push(stopBaseMapWatch, stopLayersWatch);
+    //Watch for style choice changes (per map/layer id, see stores/layers.ts
+    //mapStyles) for an id that's already active - the id itself doesn't
+    //change here so the two watchers above won't fire on their own.
+    const stopStyleWatch = watch(
+      () => mapLayersStore.mapStyles,
+      () => {
+        if (this._baseMap) {
+          this.setBaseMap(this._baseMap.id).catch((e) => {
+            console.error('Failed to apply base map style change:', e);
+          });
+        }
+        this._syncLayerStylesAndUpdate().catch((e) => {
+          console.error('Failed to apply layer style change:', e);
+        });
+      },
+      { deep: true },
+    );
+    this._stoppers.push(stopBaseMapWatch, stopLayersWatch, stopStyleWatch);
     // Create a container for the control (can be used for UI elements if needed)
     this._container = document.createElement('div');
     // Empty div for now, can add UI elements later if needed
@@ -105,13 +122,16 @@ class LayerManipulator implements maplibregl.IControl {
       this._baseMap = mapInfo;
       needUpdate = true;
     }
-    const effectiveStyle = style ?? mapInfo.style ?? 'bright';
+    const mapLayersStore = useMapLayersStore();
+    const effectiveStyle = style ?? mapLayersStore.getMapStyle(mapID, mapInfo.style) ?? 'bright';
+    if (style) mapLayersStore.setMapStyle(mapID, style);
     if (await this._getStyle(effectiveStyle)) needUpdate = true;
     if (needUpdate) this._updateMapStyle();
   }
 
-  public async AddLayer(layerID: string) {
+  public async AddLayer(layerID: string, style?: string) {
     this._ignoreWatchChange = true;
+    if (style) useMapLayersStore().setMapStyle(layerID, style);
     const mapsList = useMapsList();
     await mapsList.addLayer(layerID);
     this._layers = [...mapsList.layers.value];
@@ -129,6 +149,24 @@ class LayerManipulator implements maplibregl.IControl {
   }
 
   /**
+   * Switch the active style variant for an id that's already the base map or
+   * an active overlay layer, without toggling it on/off. Use AddLayer/setBaseMap
+   * to activate an id that isn't active yet.
+   */
+  public async SetItemStyle(id: string, style: string) {
+    useMapLayersStore().setMapStyle(id, style);
+    if (this._baseMap?.id === id) {
+      await this.setBaseMap(id, style);
+      return;
+    }
+    const item = this._layers.find((layer) => layer.id === id);
+    if (item) {
+      await this._loadOverlayStyle(item);
+      this._updateMapStyle();
+    }
+  }
+
+  /**
    * Fetch (and cache) the vendored style.json for every active overlay
    * layer that declares one, then rebuild the composited map style.
    */
@@ -137,13 +175,18 @@ class LayerManipulator implements maplibregl.IControl {
     this._updateMapStyle();
   }
 
+  private _resolveItemStyle(item: iMapItem): string | undefined {
+    return useMapLayersStore().getMapStyle(item.id, item.style);
+  }
+
   private async _loadOverlayStyle(item: iMapItem): Promise<void> {
-    if (!item.style || this._overlayStyles.has(item.style)) return;
+    const styleID = this._resolveItemStyle(item);
+    if (!styleID || this._overlayStyles.has(styleID)) return;
     const jsonStyle = await requestPath<maplibregl.StyleSpecification>(
-      `json/${item.style}/style.json`,
+      `json/${styleID}/style.json`,
     );
     if (jsonStyle && typeof jsonStyle === 'object') {
-      this._overlayStyles.set(item.style, jsonStyle);
+      this._overlayStyles.set(styleID, jsonStyle);
     }
   }
 
@@ -208,7 +251,7 @@ class LayerManipulator implements maplibregl.IControl {
         //id: 'MAPTORIUM'
       };
       //If map is raster
-      if (this._baseMap?.format == eMapFormat.rasted) {
+      if (this._baseMap?.format == eMapFormat.raster) {
         //Set tile path for base raster layout
         mainStyle.sources['raster-source'] = {
           type: 'raster',
@@ -266,8 +309,6 @@ class LayerManipulator implements maplibregl.IControl {
           pushNamespacedLayers(this._extendStyle.layers, this._baseMap.id);
         }
       }
-      const mapLayersStore = useMapLayersStore();
-      const hideWater = mapLayersStore.hideWaterPolygons;
       //Which source key an overlay's tiles should be registered under is
       //data too: read from the first layer of its own vendored style.json
       //(e.g. opentopomap's style references "opentopomapvector", while the
@@ -275,15 +316,18 @@ class LayerManipulator implements maplibregl.IControl {
       //long-standing generic "openmaptiles" key) - falls back to the map's
       //own id if it has no style or the style hasn't loaded yet.
       const overlaySourceKey = (item: iMapItem): string => {
-        const overlayStyle = item.style ? this._overlayStyles.get(item.style) : undefined;
+        const styleID = this._resolveItemStyle(item);
+        const overlayStyle = styleID ? this._overlayStyles.get(styleID) : undefined;
         return overlayStyle?.layers[0]?.source || item.id;
       };
       //Push each overlay layer's own vendored style layers (if any) on top of
-      //its own source. Which style applies is data from the server (item.style),
-      //not an id check here - this covers vector and dem overlays identically.
+      //its own source. Which style applies is data from the server (item.style)
+      //plus the user's chosen variant (mapLayersStore), not an id check here -
+      //this covers vector and dem overlays identically.
       const pushOverlayStyleLayers = (item: iMapItem) => {
-        if (!item.style) return;
-        const overlayStyle = this._overlayStyles.get(item.style);
+        const styleID = this._resolveItemStyle(item);
+        if (!styleID) return;
+        const overlayStyle = this._overlayStyles.get(styleID);
         if (!overlayStyle) return;
         pushNamespacedLayers(overlayStyle.layers, item.id);
       };
@@ -292,7 +336,7 @@ class LayerManipulator implements maplibregl.IControl {
       //the order layers were turned on: raster bitmaps, then DEM shading,
       //then vector data.
       this._layers
-        .filter((item) => item.format == eMapFormat.rasted)
+        .filter((item) => item.format == eMapFormat.raster)
         .forEach((item) => {
           mainStyle.sources[`raster-source-${item.id}`] = {
             type: 'raster',
@@ -354,12 +398,6 @@ class LayerManipulator implements maplibregl.IControl {
         //Add extend style for vector tiles
         pushNamespacedLayers(this._extendStyle.layers, this._baseMap.id);
       }
-      mainStyle.layers.forEach((value, index) => {
-        if (value['source-layer'] == 'water' && hideWater == true) {
-          //@ts-expect-error no error mistmatc
-          mainStyle.layers[index].layout.visibility = 'none';
-        }
-      });
       //console.log(mainStyle);
       //Set style for map
       // diff: false forces a full style replacement instead of MapLibre's

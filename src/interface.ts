@@ -21,9 +21,21 @@ export interface iMapItem {
   submenu: string;
   storagePath?: string;
   apiKey?: string;
-  /** Vendored style folder (json/<style>/style.json) whose layers this map/layer contributes to the composited MapLibre style */
-  style?: string;
+  /** Vendored style folders (json/<style>/style.json) whose layers this map/layer can contribute to the composited MapLibre style; first entry is the default */
+  style?: string[];
+  /** Groups map entries that share one real underlying tile source (storage path, api key) across multiple UI-facing ids - e.g. a map/layer pair for the same provider */
+  innerID?: string;
 }
+
+/** A single, style-resolved menu row derived from an iMapItem (see useMapsList's menu builder) */
+export type iMapMenuItem = Omit<iMapItem, 'style'> & { style?: string | undefined };
+
+/** A visual separator between rows belonging to different map ids within the same submenu */
+export interface iMapMenuDivider {
+  isDivider: true;
+}
+
+export type iMapMenuEntry = iMapMenuItem | iMapMenuDivider;
 
 export interface GPSCoords {
   lat: number;

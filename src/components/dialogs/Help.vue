@@ -33,7 +33,7 @@ defineEmits([...useDialogPluginComponent.emits]);
 const { dialogRef, onDialogHide, onDialogOK } = useDialogPluginComponent();
 
 const authorEmail = 'web@gunyakov.pro';
-const sections = ['maps', 'layers', 'draw', 'gps', 'view', 'downloads'] as const;
+const sections = ['maps', 'layers', 'formats', 'draw', 'gps', 'view', 'downloads'] as const;
 </script>
 
 <style scoped>
