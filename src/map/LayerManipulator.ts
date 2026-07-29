@@ -6,6 +6,27 @@ import { useMapsList } from 'src/composables/useMapsList';
 import { watch } from 'vue';
 import { drawer } from 'src/map/Drawer';
 
+// Layer id prefixes for interactive "chrome" that Drawer.ts (POI rendering,
+// hover highlights, the measure tool, the tile-square-download preview) and
+// Map.ts (GPS route history) add on top of the real map style via addLayer()
+// after setStyle() - map.getStyle() reports them alongside real style layers,
+// but they aren't part of "the map style" a user would want to inspect/theme
+// or bake into a saved user style: they're always re-added by their own
+// owners (drawer.restoreSavedDrawings() etc.), never sourced from server
+// style JSON. Pro mode's Layer Inspector and getCurrentStyle() both need to
+// exclude these, so the filter lives here once instead of being duplicated.
+const CHROME_LAYER_PREFIXES = [
+  'poi-',
+  'measure-vertex-',
+  'tile-square-preview-',
+  'gl-draw-',
+  'gps-route-history-',
+];
+
+export function isChromeLayer(layerId: string): boolean {
+  return CHROME_LAYER_PREFIXES.some((prefix) => layerId.startsWith(prefix));
+}
+
 /**
  * Layer Manipulator Plugin for MapLibre GL
  * Handles dynamic layer management without UI (can be extended later)
@@ -27,6 +48,12 @@ class LayerManipulator implements maplibregl.IControl {
   private _overlayStyles: Map<string, maplibregl.StyleSpecification> = new Map();
   private _ignoreWatchChange: boolean = false;
   private _stoppers: Array<() => void> = [];
+  // True while a Pro-mode "user style" snapshot is applied as-is. Any path
+  // that would normally rebuild the dynamic composited style (see the top of
+  // _updateMapStyle) clears this - i.e. toggling any layer/base map, or
+  // switching a layer's style variant, silently exits user-style mode and
+  // resumes normal dynamic behavior for the new state.
+  private _userStyleActive: boolean = false;
 
   /**
    * IControl required method - called when control is added to map
@@ -207,7 +234,37 @@ class LayerManipulator implements maplibregl.IControl {
     }
     return false;
   }
+  /**
+   * Return the currently-rendered map style (base + active overlays + any
+   * live Layer Inspector edits), for saving as a Pro-mode "user style".
+   */
+  public getCurrentStyle(): maplibregl.StyleSpecification | null {
+    const style = this._map?.getStyle();
+    if (!style) return null;
+    return { ...style, layers: style.layers.filter((layer) => !isChromeLayer(layer.id)) };
+  }
+
+  /**
+   * Apply a saved "user style" snapshot as-is, replacing the map's style and
+   * pausing the normal dynamic base-map/overlay rebuild until the user
+   * toggles a layer/base map again (see _userStyleActive).
+   */
+  public applyUserStyle(style: maplibregl.StyleSpecification): void {
+    if (!this._map) return;
+    this._userStyleActive = true;
+    this._map.setStyle(style, { diff: false });
+    drawer.restoreSavedDrawings();
+  }
+
+  public isUserStyleActive(): boolean {
+    return this._userStyleActive;
+  }
+
   private _updateMapStyle() {
+    // Applying a user style is a one-shot snapshot, not part of the dynamic
+    // rebuild system - any real rebuild (base map/layer toggle, style
+    // variant change) means the user is back to normal dynamic mode.
+    this._userStyleActive = false;
     // Guard against the layers watch's immediate:true firing before the
     // initial setBaseMap()'s awaited getMapInfo()/_getStyle() chain has set
     // _baseMap and _extendStyleID - without this, an early call here built a

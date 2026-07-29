@@ -23,6 +23,26 @@
       <POIManager />
     </q-drawer>
 
+    <!--
+      No show-if-above here (unlike the drawers above): that prop forces the
+      drawer open on initial render whenever the viewport is above the
+      breakpoint, REGARDLESS of v-model - which is exactly why this kept
+      appearing on startup even with layerInspector excluded from persisted
+      state and the v-if below in place (show-if-above flips the v-model
+      itself, so the v-if child still mounted).
+    -->
+    <q-drawer v-model="layerInspectorOpen" side="right" bordered :width="340">
+      <!--
+        v-if (not just the drawer's own hidden/visible state) keeps this
+        component entirely unmounted until first opened - it reads the live
+        map style on mount, and mounting it unconditionally at app start (like
+        the other drawers' panels do) raced maplibregl.Map's own construction
+        in MapComponent.vue, throwing during boot even though the drawer was
+        visually closed.
+      -->
+      <LayerInspector v-if="layerInspectorOpen" />
+    </q-drawer>
+
     <q-page-container :style="{ height: `calc(100vh - 0px)` }">
       <MapComponent />
     </q-page-container>
@@ -33,6 +53,7 @@
 import { computed, nextTick, watch } from 'vue';
 import MapComponent from 'src/components/MapComponent.vue';
 import POIManager from 'src/components/POIManager.vue';
+import LayerInspector from 'src/components/LayerInspector.vue';
 import JobManager from 'src/components/JobManager.vue';
 import TopBarMenuComponent from 'src/components/TopBarMenuComponent.vue';
 import { useSettingsStore } from 'src/stores/settings';
@@ -63,6 +84,11 @@ const poiManagerOpen = computed({
   set: (value: boolean) => settingsStore.set_poiManager(value),
 });
 
+const layerInspectorOpen = computed({
+  get: () => settingsStore.layerInspector,
+  set: (value: boolean) => settingsStore.set_layerInspector(value),
+});
+
 function resizeMapAfterDrawerChange() {
   const resize = () => {
     try {
@@ -79,7 +105,7 @@ function resizeMapAfterDrawerChange() {
   });
 }
 
-watch([jobManagerOpen, poiManagerOpen], () => {
+watch([jobManagerOpen, poiManagerOpen, layerInspectorOpen], () => {
   resizeMapAfterDrawerChange();
 });
 </script>

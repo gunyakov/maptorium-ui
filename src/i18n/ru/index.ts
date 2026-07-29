@@ -140,6 +140,27 @@ export default {
         failed: 'Ошибка при добавлении метки в БД.',
       },
     },
+    userStyles: {
+      list: {
+        empty: 'Сохранённых стилей пока нет.',
+      },
+      get: {
+        id_invalid: 'Невозможно прочитать ID стиля. Пропуск.',
+        not_found: 'Сохранённый стиль не найден.',
+      },
+      save: {
+        name_invalid: 'Имя стиля пустое. Сохранение пропущено.',
+        style_invalid: 'Текущий стиль карты некорректен. Сохранение пропущено.',
+        success: 'Стиль сохранён.',
+        failed: 'Ошибка при сохранении стиля.',
+        exception: 'Непредвиденная ошибка при сохранении стиля.',
+      },
+      delete: {
+        id_invalid: 'Невозможно прочитать ID стиля. Пропуск.',
+        success: 'Стиль удалён.',
+        failed: 'Ошибка при удалении стиля.',
+      },
+    },
   },
   toast: {
     storage: {
@@ -169,6 +190,7 @@ export default {
       poi_manager: 'POI менеджер',
       gps_info: 'GPS инфо',
       job_manager: 'Менеджер задач',
+      pro_mode: 'Pro режим',
       poi_manager_actions: {
         create: 'Создать папку',
         rename: 'Переименовать папку',
@@ -257,6 +279,52 @@ export default {
       help: 'Помощь',
       about: 'О программе',
     },
+    pro: {
+      root: 'Pro',
+      inspect_map: 'Инспектор карты',
+      layer_inspector: 'Инспектор слоёв',
+      user_styles: {
+        root: 'Пользовательские стили',
+        empty: 'Нет сохранённых стилей',
+        save_title: 'Сохранить стиль',
+        save_prompt: 'Имя стиля:',
+        delete_title: 'Удалить стиль?',
+        delete_confirm: 'Удалить стиль "{name}"?',
+        applied: 'Стиль применён.',
+      },
+    },
+  },
+  layer_inspector: {
+    title: 'Инспектор слоёв',
+    filter_placeholder: 'Фильтр слоёв...',
+    empty: 'На карте пока нет слоёв.',
+    save: 'Сохранить как пользовательский стиль...',
+    visible: 'Видимость',
+    props: {
+      fill_color: 'Цвет заливки',
+      fill_opacity: 'Непрозрачность заливки',
+      fill_outline_color: 'Цвет контура',
+      line_color: 'Цвет линии',
+      line_width: 'Толщина линии',
+      line_opacity: 'Непрозрачность линии',
+      text_color: 'Цвет текста',
+      text_halo_color: 'Цвет обводки текста',
+      text_size: 'Размер текста',
+      circle_color: 'Цвет круга',
+      circle_radius: 'Радиус круга',
+      circle_opacity: 'Непрозрачность круга',
+      background_color: 'Цвет фона',
+      background_opacity: 'Непрозрачность фона',
+      raster_opacity: 'Непрозрачность растра',
+      hillshade_exaggeration: 'Преувеличение рельефа',
+      hillshade_shadow_color: 'Цвет тени',
+      hillshade_highlight_color: 'Цвет подсветки',
+      fill_extrusion_color: 'Цвет экструзии',
+      fill_extrusion_opacity: 'Непрозрачность экструзии',
+      fill_extrusion_height: 'Высота экструзии',
+      heatmap_opacity: 'Непрозрачность тепловой карты',
+      heatmap_intensity: 'Интенсивность тепловой карты',
+    },
   },
   txt: {
     job: {
@@ -331,6 +399,8 @@ export default {
     preLoader: 'Ожидание подключения к серверу...',
     initializing: 'Инициализация...',
     wait_exiting_app: 'Выход из приложения...',
+    confirm: 'Подтвердить',
+    cancel: 'Отмена',
   },
   dialog: {
     actions: {
@@ -486,6 +556,10 @@ export default {
         view: {
           title: 'Вид',
           text: 'Меню «Вид» переключает тёмный режим, режим глобуса, менеджер POI, панель GPS-информации, менеджер задач и сетку тайлов.',
+        },
+        pro: {
+          title: 'Pro',
+          text: 'Меню «Pro» добавляет продвинутые инструменты: инспектор карты (подсвечивает сырые векторные слои через MapLibre Inspect), инспектор слоёв (изменение свойств отрисовки любого слоя на карте в реальном времени) и пользовательские стили (сохранение текущего вида карты под именем с возможностью применить или удалить его позже).',
         },
         downloads: {
           title: 'Загрузка тайлов',

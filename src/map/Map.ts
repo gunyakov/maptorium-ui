@@ -15,6 +15,7 @@ import { layerManipulator } from 'src/map/LayerManipulator';
 import { drawer } from 'src/map/Drawer';
 import TileGrid from 'src/map/TileGrid';
 import CachedMap from 'src/map/CachedMap';
+import mapInspector from 'src/map/MapInspector';
 import { setInfoBarCoords, setInfoBarZoom } from 'src/composables/useInfoBar';
 
 const ROUTE_HISTORY_SOURCE_ID = 'gps-route-history-source';
@@ -96,6 +97,7 @@ class MaptoriumMap {
       this._map.addControl(drawer, 'top-right');
       this._map.addControl(TileGrid, 'top-right');
       this._map.addControl(CachedMap, 'top-right');
+      this._map.addControl(mapInspector.getControl(), 'top-right');
       drawer.restoreSavedDrawings();
 
       this._map.on('error', (e) => {
@@ -150,6 +152,7 @@ class MaptoriumMap {
       safeRemoveControl(drawer, 'drawer');
       safeRemoveControl(TileGrid, 'tile grid');
       safeRemoveControl(CachedMap, 'cached map');
+      safeRemoveControl(mapInspector.getControl(), 'map inspector');
       try {
         currentMap.remove();
       } catch (error) {

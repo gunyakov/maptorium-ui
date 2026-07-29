@@ -45,6 +45,9 @@ const urlList = {
   'gps.list': '/gps/list',
   'cached.poi': '/map/cached/poi',
   'poi:full_list': '/poi',
+  'userStyles.list': '/userStyles',
+  'userStyles.save': '/userStyles/save',
+  'userStyles.delete': '/userStyles/delete',
 };
 
 type UrlKey = keyof typeof urlList;

@@ -43,6 +43,19 @@ export interface GPSCoords {
   dir?: number;
 }
 
+/** Pro mode: saved map style list row (no style JSON payload) */
+export interface UserStyleListItem {
+  ID: number;
+  name: string;
+  created: number;
+  updated: number;
+}
+
+/** Pro mode: a saved map style with its full snapshot JSON */
+export interface UserStyleInfo extends UserStyleListItem {
+  style: string;
+}
+
 export interface Style {
   name?: string;
   color?: string;

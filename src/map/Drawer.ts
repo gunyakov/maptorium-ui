@@ -67,6 +67,14 @@ class Drawer implements maplibregl.IControl {
   private _modifyOriginalFeature: Feature<Geometry, GeoJsonProperties> | null = null;
   private _tileSquarePreview: Feature<Polygon, GeoJsonProperties> | null = null;
   private _tileSquareSize = 256;
+  // While true, the 'styledata'/'load' driven re-sync below is skipped
+  // entirely - used while Pro mode's Inspect Map control is transitioning
+  // the map to/from its synthesized coloring style (see MapInspector.ts).
+  // Re-adding poi-*/measure-vertex-*/tile-square-preview- circle layers
+  // during that transition raced MapLibre's internal painter (a layer got
+  // registered before its GeoJSON source's tile/bucket was ready), crashing
+  // the whole render loop with a blank/white map.
+  private _stylesSyncPaused = false;
 
   onAdd(map: maplibregl.Map): HTMLElement {
     this._map = map;
@@ -121,6 +129,7 @@ class Drawer implements maplibregl.IControl {
       this._setHoveredFeatureId(null);
 
       this._onStyleData = () => {
+        if (this._stylesSyncPaused) return;
         this._syncPOILayersAndData();
         this._ensureTileSquarePreviewLayers();
         this._refreshTileSquarePreview();
@@ -130,6 +139,7 @@ class Drawer implements maplibregl.IControl {
       this._map.on('styledata', this._onStyleData);
 
       this._onMapLoad = () => {
+        if (this._stylesSyncPaused) return;
         this._syncPOILayersAndData();
         this._ensureTileSquarePreviewLayers();
         this._refreshTileSquarePreview();
@@ -427,6 +437,24 @@ class Drawer implements maplibregl.IControl {
     this._draw?.deleteAll();
     this._draw?.changeMode('simple_select', { featureIds: [] });
     this._refreshMeasurementOverlay();
+  }
+
+  /**
+   * Pause (or resume) the styledata/load-driven POI/measure/tile-square-
+   * preview re-sync. Pausing is required around any style swap this class
+   * doesn't itself control (e.g. Pro mode's Inspect Map toggling MapLibre
+   * Inspect's own synthesized style) - resuming immediately re-runs the same
+   * sync the paused events skipped, so nothing needs to wait for the next
+   * natural styledata event.
+   */
+  public setStyleSyncPaused(paused: boolean): void {
+    this._stylesSyncPaused = paused;
+    if (!paused) {
+      this._syncPOILayersAndData();
+      this._ensureTileSquarePreviewLayers();
+      this._refreshTileSquarePreview();
+      this._refreshMeasurementOverlay();
+    }
   }
 
   private _setMenuStateByMode(mode: MapboxDrawMode) {
@@ -1032,6 +1060,11 @@ class Drawer implements maplibregl.IControl {
     fromPOILayers = false,
   ): DrawFeatureId | null {
     if (!this._map) return null;
+    // While paused (see setStyleSyncPaused), the poi-* layers are known to be
+    // absent from the current style (e.g. Pro mode's Inspect Map is active) -
+    // querying them by id would just log a harmless but noisy "layer does
+    // not exist" console message on every call.
+    if (fromPOILayers && this._stylesSyncPaused) return null;
     const queryPoint = fromPOILayers
       ? ([
           [point.x - 4, point.y - 4],
@@ -1078,6 +1111,7 @@ class Drawer implements maplibregl.IControl {
     fromPOILayers = false,
   ): DrawFeatureId | null {
     if (!this._map) return null;
+    if (fromPOILayers && this._stylesSyncPaused) return null;
     const hitBox: [[number, number], [number, number]] = [
       [point.x - 4, point.y - 4],
       [point.x + 4, point.y + 4],

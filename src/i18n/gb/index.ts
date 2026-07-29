@@ -131,6 +131,27 @@ export default {
         failed: 'Error adding Mark to DB.',
       },
     },
+    userStyles: {
+      list: {
+        empty: 'No saved styles yet.',
+      },
+      get: {
+        id_invalid: 'Can’t read style ID. Skip.',
+        not_found: 'Saved style was not found.',
+      },
+      save: {
+        name_invalid: 'Style name is empty. Skip save.',
+        style_invalid: 'Current map style is invalid. Skip save.',
+        success: 'Style was saved.',
+        failed: 'Error saving style.',
+        exception: 'Unexpected error while saving style.',
+      },
+      delete: {
+        id_invalid: 'Can’t read style ID. Skip.',
+        success: 'Style was deleted.',
+        failed: 'Error deleting style.',
+      },
+    },
   },
   toast: {
     storage: {
@@ -160,6 +181,7 @@ export default {
       poi_manager: 'POI Manager',
       gps_info: 'GPS info',
       job_manager: 'Job Manager',
+      pro_mode: 'Pro mode',
       poi_manager_actions: {
         create: 'Create folder',
         rename: 'Rename folder',
@@ -246,6 +268,52 @@ export default {
       help: 'Help',
       about: 'About',
     },
+    pro: {
+      root: 'Pro',
+      inspect_map: 'Inspect Map',
+      layer_inspector: 'Layer Inspector',
+      user_styles: {
+        root: 'User Styles',
+        empty: 'No saved styles',
+        save_title: 'Save style',
+        save_prompt: 'Style name:',
+        delete_title: 'Delete style?',
+        delete_confirm: 'Delete style "{name}"?',
+        applied: 'Style applied.',
+      },
+    },
+  },
+  layer_inspector: {
+    title: 'Layer Inspector',
+    filter_placeholder: 'Filter layers...',
+    empty: 'No layers on the map yet.',
+    save: 'Save as user style...',
+    visible: 'Visible',
+    props: {
+      fill_color: 'Fill color',
+      fill_opacity: 'Fill opacity',
+      fill_outline_color: 'Outline color',
+      line_color: 'Line color',
+      line_width: 'Line width',
+      line_opacity: 'Line opacity',
+      text_color: 'Text color',
+      text_halo_color: 'Text halo color',
+      text_size: 'Text size',
+      circle_color: 'Circle color',
+      circle_radius: 'Circle radius',
+      circle_opacity: 'Circle opacity',
+      background_color: 'Background color',
+      background_opacity: 'Background opacity',
+      raster_opacity: 'Raster opacity',
+      hillshade_exaggeration: 'Exaggeration',
+      hillshade_shadow_color: 'Shadow color',
+      hillshade_highlight_color: 'Highlight color',
+      fill_extrusion_color: 'Extrusion color',
+      fill_extrusion_opacity: 'Extrusion opacity',
+      fill_extrusion_height: 'Extrusion height',
+      heatmap_opacity: 'Heatmap opacity',
+      heatmap_intensity: 'Heatmap intensity',
+    },
   },
   txt: {
     job: {
@@ -320,6 +388,8 @@ export default {
     preLoader: 'Awaiting server connection...',
     initializing: 'Initializing...',
     wait_exiting_app: 'Please wait, exiting app...',
+    confirm: 'Confirm',
+    cancel: 'Cancel',
   },
   dialog: {
     actions: {
@@ -475,6 +545,10 @@ export default {
         view: {
           title: 'View',
           text: 'The View menu toggles dark mode, globe mode, the POI manager, the GPS info panel, the job manager, and the tile grid overlay.',
+        },
+        pro: {
+          title: 'Pro',
+          text: 'The Pro menu adds advanced tools: Inspect Map (highlights raw vector layers via MapLibre Inspect), the Layer Inspector (live-edit paint properties of every layer currently on the map), and User Styles (save the current map look under a name and reapply or delete it later).',
         },
         downloads: {
           title: 'Downloading tiles',

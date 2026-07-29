@@ -45,6 +45,18 @@
           </q-item-section>
         </q-item>
         <q-separator />
+        <q-item clickable @click="toggleProMode()">
+          <q-item-section>{{ $t('menu.view.pro_mode') }}</q-item-section>
+          <q-item-section side>
+            <q-toggle
+              :model-value="settings.proMode"
+              dense
+              @update:model-value="setProMode"
+              @click.stop
+            />
+          </q-item-section>
+        </q-item>
+        <q-separator />
         <q-item clickable>
           <q-item-section>{{ $t('menu.view.tile_grid') }}</q-item-section>
           <q-item-section side>
@@ -137,6 +149,14 @@ function toggleGPSInfo() {
 
 function toggleJobManager() {
   settings.set_jobManager(!settings.jobManager);
+}
+
+function toggleProMode() {
+  settings.set_proMode(!settings.proMode);
+}
+
+function setProMode(value: boolean) {
+  settings.set_proMode(value);
 }
 
 function toggleDarkMode() {

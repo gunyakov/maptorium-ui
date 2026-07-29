@@ -1,5 +1,14 @@
 # maptorium-ui Changelog
 
+## 4.2.0 (2026-7-29)
+
+### ✨ Features
+
+- Added a new "Pro" menu (`ProMenu.vue`) with advanced map tools:
+  - **Inspect Map** — highlights raw vector tile layers using MapLibre Inspect (`MapInspector.ts`).
+  - **Layer Inspector** (`LayerInspector.vue`) — live-edit paint properties of every layer currently on the map. Deliberately always starts closed on app launch regardless of its state when last closed.
+  - **User Styles** (`useUserStyles.ts`) — save the current map look under a name, then reapply or delete it later, backed by the server's new User Styles API.
+
 ## 4.1.2 (2026-07-23)
 
 ### 🔧 Bugs
