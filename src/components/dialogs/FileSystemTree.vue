@@ -259,9 +259,8 @@ function renameFolder() {
 
 function submit() {
   if (okDisabled.value || !selectedNode.value) return;
-  onDialogOK({
-    path: selectedNode.value.path,
-  });
+  // useDialogs() hands `data` back to the caller.
+  onDialogOK({ data: selectedNode.value.path });
 }
 
 onMounted(async () => {
