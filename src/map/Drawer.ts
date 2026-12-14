@@ -9,7 +9,7 @@ import type { Feature, GeoJsonProperties, Geometry, Polygon, Position } from 'ge
 import { DistanceUnits, SquareUnits } from 'src/enum';
 import JobManager from 'src/API/JobManager';
 import { ModalsList, useDialogs } from 'src/composables/useDialogs';
-import type { iJobConfig } from 'src/interface';
+import type { iGenJobConfig, iJobConfig } from 'src/interface';
 import * as turf from '@turf/turf';
 import { ref } from 'vue';
 import request from 'src/API/ajax';
@@ -876,6 +876,11 @@ class Drawer implements maplibregl.IControl {
             void this._startDownloadJob(featureId);
           }),
         );
+        this._contextMenu.appendChild(
+          this._createContextMenuItem(t('menu.draw.context.generate'), 'auto_awesome_mosaic', () => {
+            void this._startGenerateJob(featureId);
+          }),
+        );
       }
       this._contextMenu.appendChild(
         this._createContextMenuItem(t('menu.draw.context.cached_map'), 'layers', () => {
@@ -943,6 +948,19 @@ class Drawer implements maplibregl.IControl {
     }
 
     await JobManager.Add(data);
+  }
+
+  private async _startGenerateJob(featureId: DrawFeatureId) {
+    const polygonPoints = this._extractPolygonPoints(featureId);
+    if (!polygonPoints) return;
+
+    const data = (await dialogs(ModalsList.GenerateJob, {
+      polygonID: this._toNumericPoiID(featureId),
+      polygonPoints,
+    })) as false | iGenJobConfig;
+    if (!data) return;
+
+    await JobManager.AddGen(data);
   }
 
   private async _startCachedMap(featureId: DrawFeatureId) {

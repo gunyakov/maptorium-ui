@@ -142,14 +142,17 @@ export interface iJobList {
 }
 
 export interface iGenJobConfig {
-  ID: string;
   mapID: string;
   polygonID: number;
   polygon: Array<GPSCoords>;
-  zoom: Array<string>;
+  /** Zooms to make, each below fromZoom */
+  zoom: Array<number>;
   updateTiles: boolean;
+  /** Make a tile only when every tile it is drawn from is cached */
   completeTiles: boolean;
-  fromZoom: string;
+  /** The zoom the cached tiles are taken from */
+  fromZoom: number;
+  /** Draw each zoom from the one just above it */
   previousZoom: boolean;
 }
 

@@ -4,6 +4,7 @@ import DistanceToGO from 'src/components/dialogs/DistanceToGO.vue';
 import GPSRouteFromFile from 'src/components/dialogs/GPSRouteFromFile.vue';
 import POIMove from 'src/components/dialogs/POIMove.vue';
 import Job from 'src/components/dialogs/Job.vue';
+import GenerateJob from 'src/components/dialogs/GenerateJob.vue';
 import POIProperties from 'src/components/dialogs/POIProperties.vue';
 import FileSystemTree from 'src/components/dialogs/FileSystemTree.vue';
 import ApiKey from 'src/components/dialogs/ApiKey.vue';
@@ -25,6 +26,7 @@ export enum ModalsList {
   POIBackupImportFile = 'poi.backup.import',
   POIBackupConflict = 'poi.backup.conflict',
   Job = 'job.main',
+  GenerateJob = 'job.generate',
   FileTree = 'filesystem_tree',
   ApiKey = 'api_key',
   About = 'about',
@@ -48,6 +50,7 @@ const modalRegistry: Record<ModalsList, ModalConfig> = {
   [ModalsList.POIBackupImportFile]: { component: POIBackupImportFile },
   [ModalsList.POIBackupConflict]: { component: POIBackupConflict },
   [ModalsList.Job]: { component: Job },
+  [ModalsList.GenerateJob]: { component: GenerateJob },
   [ModalsList.FileTree]: { component: FileSystemTree },
   [ModalsList.ApiKey]: { component: ApiKey },
   [ModalsList.About]: { component: About },

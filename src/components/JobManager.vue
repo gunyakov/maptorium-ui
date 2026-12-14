@@ -12,7 +12,9 @@
       >
         <template #header>
           <q-item-section>
-            <div class="text-body2 ellipsis">{{ item.mapID }}</div>
+            <div class="text-body2 ellipsis">
+              <span v-if="item.type === JobType.generate">{{ $t('txt.job.generate') }}: </span>{{ item.mapID }}
+            </div>
             <q-linear-progress
               class="q-mt-xs"
               rounded
@@ -83,6 +85,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import JobManagerAPI from 'src/API/JobManager';
+import { JobType } from 'src/enum';
 import type { iJobStat } from 'src/interface';
 
 const jobs = JobManagerAPI.jobs;

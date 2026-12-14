@@ -49,6 +49,8 @@ export default {
         proxy_unsupported: 'A proxy for jobs is not supported yet. Turn it off in the job network settings.',
         too_many_tiles: 'Too many tiles for one job. Use a smaller polygon or fewer zooms.',
         generate_zoom_relation_invalid: 'Generated zooms must be less than base zoom.',
+        generate_format_invalid: 'Only image maps can be generated.',
+        generate_zoom_too_far: 'Base zoom is too far: a tile can be drawn from at most 8 zooms up. Turn on "Draw from the previous zoom".',
       },
     },
     core: {
@@ -272,6 +274,7 @@ export default {
         delete: 'Delete',
         download: 'Download...',
         cached_map: 'Cached map...',
+        generate: 'Generate zooms...',
       },
       measure: {
         title: 'Measure',
@@ -379,6 +382,7 @@ export default {
   txt: {
     job: {
       size: 'Size',
+      generate: 'Generate',
       tiles: 'Tiles',
       ese: 'E/S/E',
       time: 'Time',
@@ -514,6 +518,14 @@ export default {
         proxy_auth: 'Proxy auth required',
         proxy_user: 'Proxy username',
         proxy_password: 'Proxy password',
+      },
+      generate: {
+        title: 'Generate zooms',
+        from_zoom: 'Base zoom',
+        zooms: 'Zooms to make',
+        previous_zoom: 'Draw from the previous zoom',
+        update_tiles: 'Overwrite existing tiles',
+        complete_tiles: 'Complete tiles only',
       },
     },
     api_key: {
