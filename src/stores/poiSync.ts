@@ -151,11 +151,15 @@ export async function startPOISync() {
     Alerts.error('request.poi.list.failed');
     return;
   }
-  store.$reset();
-  store.setFolders(set.folders);
-  store.setDrawings(set.drawings);
-  if (set.counters) store.counters = { ...store.counters, ...set.counters };
-  if (set.style) store.style = { ...store.style, ...set.style };
+  // One patch: Pinia tells watchers (the map among them) about a patch, but
+  // not about plain changes made in the same tick as another patch ($reset).
+  store.$patch(() => {
+    store.$reset();
+    store.setFolders(set.folders);
+    store.setDrawings(set.drawings);
+    if (set.counters) store.counters = { ...store.counters, ...set.counters };
+    if (set.style) store.style = { ...store.style, ...set.style };
+  });
   known = snapshotOf(stateOf(store));
   unsubscribe = store.$subscribe(() => schedule(), { detached: true });
   window.addEventListener('pagehide', sendOnLeave);
@@ -198,12 +202,11 @@ function mergeLegacy(store: POIStore, set: POISet) {
   }
   // The store watcher sends these; the browser copy is dropped once they are saved.
   legacyToForget = true;
-  if (folders.length > 0) store.setFolders([...store.folders, ...folders]);
-  if (drawings.length > 0) store.addDrawings(drawings);
-  if (counters) store.counters = { ...store.counters, ...counters };
-  if (style) store.style = { ...store.style, ...style };
+  store.$patch(() => {
+    if (folders.length > 0) store.setFolders([...store.folders, ...folders]);
+    if (drawings.length > 0) store.addDrawings(drawings);
+    if (counters) store.counters = { ...store.counters, ...counters };
+    if (style) store.style = { ...store.style, ...style };
+  });
   if (folders.length + drawings.length > 0) Alerts.info('request.poi.legacy_imported');
-  // Pinia does not tell watchers about changes made in the same tick as the
-  // store reset in startPOISync, so send these explicitly.
-  schedule();
 }
