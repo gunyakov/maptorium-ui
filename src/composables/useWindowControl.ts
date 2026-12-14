@@ -17,6 +17,7 @@ export const useWindowControls = () => {
     if (isElectronApp()) window.appControls?.close();
   }
   return {
+    isElectronApp,
     minimize,
     toggleMaximize,
     closeApp,

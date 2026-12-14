@@ -111,8 +111,8 @@ export enum TileInCache {
   empty = 'empty',
 }
 
+// The server reads GPS only over TCP: serial ports and other sources are
+// shared over TCP by maptorium-gps-gate.
 export enum GPSType {
-  usb = 'usb',
   tcp = 'tcp',
-  httpFOS = 'httpFOS',
 }

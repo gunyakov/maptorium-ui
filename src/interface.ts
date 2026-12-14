@@ -96,7 +96,6 @@ export interface GPSConfig {
   host: string;
   port: number;
   type: GPSType;
-  device: string;
 }
 export interface RouteList {
   ID: number;
@@ -237,12 +236,6 @@ export interface CachedTilesInfo {
   map: string;
   zoom: number;
   tiles: { [id: number]: { [id: number]: TileInCache } };
-}
-
-export interface USBDevice {
-  path: string;
-  manufacturer?: string;
-  friendlyName?: string;
 }
 
 export interface FlyToOptions {

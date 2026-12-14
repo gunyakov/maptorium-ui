@@ -261,7 +261,7 @@ export const usePOIStore = defineStore('poi', {
       this.style = value;
     },
   },
-  persist: true,
+  // Not persisted: the POI set lives on the server, per user (see poiSync.ts).
 });
 
 export type POIStore = ReturnType<typeof usePOIStore>;

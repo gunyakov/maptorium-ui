@@ -91,6 +91,12 @@ export default {
       },
     },
     poi: {
+      sync: {
+        success: 'POI сохранены.',
+        failed: 'Сервер не сохранил POI.',
+        retry: 'POI не сохранены на сервере, повторяю попытку…',
+      },
+      legacy_imported: 'POI, хранившиеся в этом браузере, перенесены на сервер.',
       category: {
         list_empty: 'Список категорий пуст.',
         add: {
@@ -118,6 +124,7 @@ export default {
       },
       list: {
         category_empty: 'Категория пуста.',
+        failed: 'Не удалось загрузить POI с сервера.',
       },
       delete: {
         success: 'POI удалён с карты.',
@@ -138,6 +145,37 @@ export default {
         coords_invalid: 'Невозможно прочитать значения LNG или LAT. Добавление метки пропущено.',
         success: 'Метка добавлена в БД.',
         failed: 'Ошибка при добавлении метки в БД.',
+      },
+    },
+    auth: {
+      required: 'Нужно войти.',
+      admin_only: 'Доступно только администратору.',
+      failed: 'Ошибка сервера при работе с пользователями.',
+      name_invalid: 'Имя: от 1 до 64 символов.',
+      name_taken: 'Пользователь с таким именем уже есть.',
+      password_invalid: 'Пароль: не короче 4 символов.',
+      setup: {
+        success: 'Администратор создан.',
+        done: 'Первый пользователь уже создан. Войдите.',
+      },
+      login: {
+        success: 'Вход выполнен.',
+        wrong: 'Неверное имя или пароль.',
+      },
+      logout: {
+        success: 'Вы вышли.',
+      },
+      password: {
+        success: 'Пароль изменён.',
+        wrong: 'Текущий пароль неверен.',
+      },
+      users: {
+        add: { success: 'Пользователь добавлен.' },
+        delete: {
+          success: 'Пользователь удалён вместе с его POI.',
+          self: 'Нельзя удалить самого себя.',
+          not_found: 'Пользователь не найден.',
+        },
       },
     },
     userStyles: {
@@ -161,6 +199,25 @@ export default {
         failed: 'Ошибка при удалении стиля.',
       },
     },
+  },
+  auth: {
+    login_title: 'Вход в Maptorium',
+    setup_title: 'Первый запуск: создайте администратора',
+    setup_hint: 'Этот пользователь сможет добавлять других. У каждого пользователя свой набор POI.',
+    name: 'Имя',
+    password: 'Пароль',
+    login: 'Войти',
+    create: 'Создать',
+    logout: 'Выйти',
+    change_password: 'Сменить пароль',
+    current_password: 'Текущий пароль',
+    new_password: 'Новый пароль',
+    users: 'Пользователи',
+    add_user: 'Добавить пользователя',
+    admin: 'Администратор',
+    delete_user: 'Удалить',
+    delete_confirm: 'Удалить пользователя {name} и все его POI?',
+    you: 'вы',
   },
   toast: {
     storage: {
@@ -349,8 +406,6 @@ export default {
       type: {
         label: 'Тип GPS',
         tcp: 'TCP',
-        usb: 'USB',
-        httpFOS: 'HTTP FOS',
       },
       sample_time: 'Введите время выборки GPS, сек:',
       info: {
@@ -420,7 +475,7 @@ export default {
         title: 'Настройки GPS',
         host: 'Хост',
         port: 'Порт',
-        device: 'Устройство',
+        hint: 'GPS-данные берутся из Maptorium GPS Gate по TCP (по умолчанию 127.0.0.1:2947).',
       },
       route_from_file: {
         title: 'Маршрут из файла',

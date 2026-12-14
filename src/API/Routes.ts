@@ -29,12 +29,6 @@ class MAPTORIUMROUTES {
   public _callbacks: { [id: string]: CallableFunction } = {};
   public readonly onMap: Ref<boolean> = ref(false);
 
-  constructor() {
-    this.refresh().catch((e) => {
-      console.error(e?.message ?? e);
-    });
-  }
-
   /**
    * Get routes history list from server
    */

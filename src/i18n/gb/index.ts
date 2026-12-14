@@ -83,6 +83,12 @@ export default {
       },
     },
     poi: {
+      sync: {
+        success: 'POI saved.',
+        failed: 'The server did not save the POI.',
+        retry: 'POI were not saved on the server, trying again…',
+      },
+      legacy_imported: 'POI kept in this browser were moved to the server.',
       category: {
         list_empty: 'Category list is empty.',
         add: {
@@ -110,6 +116,7 @@ export default {
       },
       list: {
         category_empty: 'Category is empty.',
+        failed: 'Could not load POI from the server.',
       },
       delete: {
         success: 'POI was deleted from map.',
@@ -129,6 +136,37 @@ export default {
         coords_invalid: 'Can’t read LNG or LAT value. Skip Add Mark.',
         success: 'Mark was added to DB.',
         failed: 'Error adding Mark to DB.',
+      },
+    },
+    auth: {
+      required: 'Please log in.',
+      admin_only: 'Only an admin can do this.',
+      failed: 'Server error while handling users.',
+      name_invalid: 'Name: 1 to 64 characters.',
+      name_taken: 'A user with this name already exists.',
+      password_invalid: 'Password: at least 4 characters.',
+      setup: {
+        success: 'Admin created.',
+        done: 'The first user already exists. Please log in.',
+      },
+      login: {
+        success: 'Logged in.',
+        wrong: 'Wrong name or password.',
+      },
+      logout: {
+        success: 'Logged out.',
+      },
+      password: {
+        success: 'Password changed.',
+        wrong: 'The current password is wrong.',
+      },
+      users: {
+        add: { success: 'User added.' },
+        delete: {
+          success: 'User deleted with their POI.',
+          self: 'You cannot delete yourself.',
+          not_found: 'User not found.',
+        },
       },
     },
     userStyles: {
@@ -152,6 +190,25 @@ export default {
         failed: 'Error deleting style.',
       },
     },
+  },
+  auth: {
+    login_title: 'Log in to Maptorium',
+    setup_title: 'First start: create the admin',
+    setup_hint: 'This user can add others. Each user has their own POI set.',
+    name: 'Name',
+    password: 'Password',
+    login: 'Log in',
+    create: 'Create',
+    logout: 'Log out',
+    change_password: 'Change password',
+    current_password: 'Current password',
+    new_password: 'New password',
+    users: 'Users',
+    add_user: 'Add user',
+    admin: 'Admin',
+    delete_user: 'Delete',
+    delete_confirm: 'Delete user {name} and all their POI?',
+    you: 'you',
   },
   toast: {
     storage: {
@@ -338,8 +395,6 @@ export default {
       type: {
         label: 'GPS Type',
         tcp: 'TCP',
-        usb: 'USB',
-        httpFOS: 'HTTP FOS',
       },
       sample_time: 'Enter GPS sample time, sec:',
       info: {
@@ -409,7 +464,7 @@ export default {
         title: 'GPS Settings',
         host: 'Host',
         port: 'Port',
-        device: 'Device',
+        hint: 'GPS data comes from Maptorium GPS Gate over TCP (default 127.0.0.1:2947).',
       },
       route_from_file: {
         title: 'Route from file',
