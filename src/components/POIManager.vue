@@ -402,7 +402,7 @@ function flyToFeature(node: POITreeNode) {
   const feature = poiStore.drawings.find((item) => String(item.id) === String(node.featureID));
   if (!feature) return;
 
-  const map = getMap().init();
+  const map = getMap().current();
   if (!map) return;
 
   if (feature.geometry.type === 'Point') {

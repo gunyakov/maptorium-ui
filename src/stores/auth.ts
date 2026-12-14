@@ -5,6 +5,8 @@
 import { defineStore } from 'pinia';
 import request from 'src/API/ajax';
 import { flushPOISync, startPOISync, stopPOISync } from 'src/stores/poiSync';
+import socket from 'src/API/Socket';
+import CachedMap from 'src/map/CachedMap';
 
 export interface User {
   ID: number;
@@ -54,7 +56,11 @@ export const useAuthStore = defineStore('auth', {
     async enter(user: User | null) {
       if (this.user?.ID === user?.ID) return;
       stopPOISync();
+      CachedMap.clear();
       this.user = user;
+      // The server learns who is on a socket from the cookie of its handshake,
+      // and sends a user's own events (cached-map view) only there.
+      socket.disconnect().connect();
       if (user) await startPOISync();
     },
   },

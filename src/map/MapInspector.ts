@@ -71,7 +71,7 @@ class MapInspector {
       // Refresh right before entering - the active base map/overlays (and
       // therefore which sources exist and what their source-layers are
       // named) can have changed since this control was constructed.
-      control.sources = getSourceLayersFromStyle(getMap().init()?.getStyle());
+      control.sources = getSourceLayersFromStyle(getMap().current()?.getStyle());
     }
     control.toggleInspector();
     if (!active) drawer.setStyleSyncPaused(false);

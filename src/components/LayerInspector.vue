@@ -176,7 +176,7 @@ const filterText = ref('');
 const layers = ref<Array<maplibregl.LayerSpecification>>([]);
 
 function refreshLayers() {
-  const style = getMap().init()?.getStyle();
+  const style = getMap().current()?.getStyle();
   layers.value = style?.layers ? style.layers.filter((layer) => !isChromeLayer(layer.id)) : [];
 }
 
@@ -186,11 +186,11 @@ function onStyleData() {
 
 onMounted(() => {
   refreshLayers();
-  getMap().init()?.on('styledata', onStyleData);
+  getMap().current()?.on('styledata', onStyleData);
 });
 
 onBeforeUnmount(() => {
-  getMap().init()?.off('styledata', onStyleData);
+  getMap().current()?.off('styledata', onStyleData);
 });
 
 const filteredLayers = computed(() => {
@@ -202,13 +202,13 @@ const filteredLayers = computed(() => {
 });
 
 function isVisible(layer: maplibregl.LayerSpecification): boolean {
-  const map = getMap().init();
+  const map = getMap().current();
   const visibility = map?.getLayoutProperty(layer.id, 'visibility' as never);
   return visibility !== 'none';
 }
 
 function setVisibility(layer: maplibregl.LayerSpecification, value: boolean) {
-  const map = getMap().init();
+  const map = getMap().current();
   map?.setLayoutProperty(layer.id, 'visibility' as never, value ? 'visible' : 'none');
 }
 
@@ -222,7 +222,7 @@ function formatNumber(value: unknown): string {
 
 function propsForLayer(layer: maplibregl.LayerSpecification): Array<PropDef> {
   const defs = PROPS_BY_TYPE[layer.type] ?? [];
-  const map = getMap().init();
+  const map = getMap().current();
 
   return defs.map((def) => {
     const rawValue =
@@ -246,7 +246,7 @@ function propsForLayer(layer: maplibregl.LayerSpecification): Array<PropDef> {
 }
 
 function setProp(layer: maplibregl.LayerSpecification, prop: PropDef, value: string | number) {
-  const map = getMap().init();
+  const map = getMap().current();
   if (!map) return;
   if (prop.kind === 'paint') map.setPaintProperty(layer.id, prop.key as never, value);
   else map.setLayoutProperty(layer.id, prop.key as never, value);

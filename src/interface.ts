@@ -235,6 +235,8 @@ export interface CategoryItem {
 export interface CachedTilesInfo {
   map: string;
   zoom: number;
+  /** Pixels of the map's tiles; the tile numbers count in this size. */
+  tileSize?: number;
   tiles: { [id: number]: { [id: number]: TileInCache } };
 }
 

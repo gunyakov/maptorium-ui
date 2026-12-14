@@ -101,7 +101,7 @@ const layerInspectorOpen = computed({
 function resizeMapAfterDrawerChange() {
   const resize = () => {
     try {
-      const map = getMap().init();
+      const map = getMap().current();
       map?.resize();
     } catch {
       return;

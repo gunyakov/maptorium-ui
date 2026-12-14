@@ -46,6 +46,13 @@ class MaptoriumMap {
     this._routeHoverMeasure = useRouteHoverMeasure();
   }
   /**
+   * The map if MapComponent has made it (after login), without making it.
+   * Use this to reach the map; only MapComponent calls init().
+   */
+  public current(): maplibregl.Map | null {
+    return this._map;
+  }
+  /**
    * Map initialization
    */
   public init(): maplibregl.Map | null {
