@@ -2,6 +2,7 @@ import { t } from 'src/i18n';
 import { usePOIStore } from 'src/stores/poi';
 import { generateUUID } from 'src/helpers/uuid';
 import { useSettingsStore } from 'src/stores/settings';
+import { useAuthStore } from 'src/stores/auth';
 import { useDrawMeasure } from 'src/composables/useDrawMeasure';
 import EPSG3857 from 'src/helpers/EPSG3857';
 import type { Feature, GeoJsonProperties, Geometry, Polygon, Position } from 'geojson';
@@ -869,11 +870,13 @@ class Drawer implements maplibregl.IControl {
     );
 
     if (geometryType === 'Polygon') {
-      this._contextMenu.appendChild(
-        this._createContextMenuItem(t('menu.draw.context.download'), 'download', () => {
-          void this._startDownloadJob(featureId);
-        }),
-      );
+      if (useAuthStore().isAdmin) {
+        this._contextMenu.appendChild(
+          this._createContextMenuItem(t('menu.draw.context.download'), 'download', () => {
+            void this._startDownloadJob(featureId);
+          }),
+        );
+      }
       this._contextMenu.appendChild(
         this._createContextMenuItem(t('menu.draw.context.cached_map'), 'layers', () => {
           void this._startCachedMap(featureId);

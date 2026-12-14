@@ -18,6 +18,7 @@ import CachedMapBar from 'src/components/CachedMapBar.vue';
 import DrawMeasureOverlay from 'src/components/DrawMeasureOverlay.vue';
 import RouteHoverMeasureOverlay from 'src/components/RouteHoverMeasureOverlay.vue';
 import { useSettingsStore } from 'src/stores/settings';
+import { useAuthStore } from 'src/stores/auth';
 import Routes from 'src/API/Routes';
 import init from 'src/API/init';
 import Alerts from 'src/alerts';
@@ -38,13 +39,17 @@ onMounted(async () => {
   settingsStore.poiManager = false;
   settingsStore.jobManager = false;
   Alerts.showLoading('txt.preLoader');
-  console.log('Waiting for socket connection...');
   //Wait for the socket connection before initializing the map and fetching data
   while (noConnection) {
     await wait(1000);
     socket.emit('ping');
   }
-  console.log('Socket connected, initializing map and fetching data...');
+  // Maps and settings are for logged-in users: wait for the login dialog.
+  const auth = useAuthStore();
+  if (!auth.user) {
+    Alerts.hideLoading();
+    while (!auth.user) await wait(300);
+  }
   Alerts.showLoading('txt.initializing');
   await init();
   const maps = useMapsList();

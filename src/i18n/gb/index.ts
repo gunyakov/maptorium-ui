@@ -45,6 +45,8 @@ export default {
         zoom_invalid: 'Zooms list contains invalid values.',
         from_zoom_invalid: 'Invalid base zoom value.',
         generate_flags_invalid: 'Generate flags are invalid. Skip add job to queue.',
+        date_invalid: 'Pick a date for overwriting tiles.',
+        proxy_unsupported: 'A proxy for jobs is not supported yet. Turn it off in the job network settings.',
         generate_zoom_relation_invalid: 'Generated zooms must be less than base zoom.',
       },
     },

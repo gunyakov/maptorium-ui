@@ -25,6 +25,10 @@ export const useAuthStore = defineStore('auth', {
     setup: false,
     user: null as User | null,
   }),
+  getters: {
+    /** Admins change map settings, GPS, styles and download jobs; others switch maps. */
+    isAdmin: (state) => state.user?.admin === true,
+  },
   actions: {
     async refresh() {
       const state = await request<AuthState>('auth.state');

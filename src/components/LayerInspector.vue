@@ -16,7 +16,7 @@
       </q-input>
     </div>
 
-    <div class="row items-center q-gutter-xs q-px-sm q-pb-sm">
+    <div v-if="auth.isAdmin" class="row items-center q-gutter-xs q-px-sm q-pb-sm">
       <q-btn
         dense
         flat
@@ -102,6 +102,7 @@ import { getMap } from 'src/map/Map';
 import { isChromeLayer } from 'src/map/LayerManipulator';
 import { usePrompt } from 'src/composables/usePrompt';
 import { useUserStyles } from 'src/composables/useUserStyles';
+import { useAuthStore } from 'src/stores/auth';
 
 interface PropDef {
   key: string;
@@ -170,6 +171,7 @@ const HEX_COLOR_RE = /^#[0-9a-f]{6}$/i;
 
 const prompt = usePrompt();
 const userStyles = useUserStyles();
+const auth = useAuthStore();
 const filterText = ref('');
 const layers = ref<Array<maplibregl.LayerSpecification>>([]);
 

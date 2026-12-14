@@ -26,7 +26,7 @@
                       </q-item-section>
                       <q-item-section>{{ subItem.name }} ({{ formatMapType(subItem.format) }})</q-item-section>
                       <q-item-section side>
-                        <div class="row no-wrap items-center">
+                        <div v-if="auth.isAdmin" class="row no-wrap items-center">
                           <q-btn
                             v-if="subItem.apiKey !== undefined"
                             flat
@@ -63,7 +63,7 @@
                 }"
               >{{ item.name }} ({{ formatMapType(item.format) }})</q-item-section>
               <q-item-section side>
-                <div class="row no-wrap items-center">
+                <div v-if="auth.isAdmin" class="row no-wrap items-center">
                   <q-btn
                     v-if="item.apiKey !== undefined"
                     flat
@@ -90,6 +90,7 @@
   <!-- End Layers menu list -->
 </template>
 <script setup lang="ts">
+import { useAuthStore } from 'src/stores/auth';
 import { useMapsList } from 'src/composables/useMapsList';
 import { ModalsList, useDialogs } from 'src/composables/useDialogs';
 import request from 'src/API/ajax';
@@ -98,6 +99,7 @@ import type { iMapMenuItem } from 'src/interface';
 import { formatMapType } from 'src/helpers/formaters';
 
 const maps = useMapsList();
+const auth = useAuthStore();
 const dialogs = useDialogs();
 
 const openStorageSettings = async (map: iMapMenuItem) => {

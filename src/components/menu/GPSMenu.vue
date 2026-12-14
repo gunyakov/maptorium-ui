@@ -3,7 +3,7 @@
     {{ $t('menu.gps.root') }}
     <q-menu>
       <q-list dense style="min-width: 100px">
-        <q-item clickable>
+        <q-item v-if="auth.isAdmin" clickable>
           <q-item-section side>
             <q-icon name="mdi-satellite-variant" />
           </q-item-section>
@@ -44,6 +44,7 @@
           <q-menu anchor="top end" self="top start">
             <q-list dense>
               <q-item
+                v-if="auth.isAdmin"
                 clickable
                 v-close-popup
                 @click="GPS.toggleRecord()"
@@ -65,13 +66,15 @@
               >
                 <q-item-section>{{ $t('menu.gps.route.show') }}</q-item-section>
               </q-item>
-              <q-separator />
-              <q-item clickable v-close-popup @click="GPS.New()">
-                <q-item-section>{{ $t('menu.gps.route.new') }}</q-item-section>
-              </q-item>
-              <q-item clickable v-close-popup @click="GPS.SampleTime()">
-                <q-item-section>{{ $t('menu.gps.route.sample_time') }}...</q-item-section>
-              </q-item>
+              <template v-if="auth.isAdmin">
+                <q-separator />
+                <q-item clickable v-close-popup @click="GPS.New()">
+                  <q-item-section>{{ $t('menu.gps.route.new') }}</q-item-section>
+                </q-item>
+                <q-item clickable v-close-popup @click="GPS.SampleTime()">
+                  <q-item-section>{{ $t('menu.gps.route.sample_time') }}...</q-item-section>
+                </q-item>
+              </template>
               <q-item clickable v-close-popup @click="GPS.distanceToGoModal()">
                 <q-item-section>{{ $t('menu.gps.route.distance_go') }}</q-item-section>
               </q-item>
@@ -145,6 +148,8 @@ import { useGPS } from 'src/composables/useGPS';
 import GPS from 'src/API/GPS';
 import Routes from 'src/API/Routes';
 import { useRouteHistoryStore } from 'src/stores/routeHistory';
+import { useAuthStore } from 'src/stores/auth';
 const gps = useGPS();
+const auth = useAuthStore();
 const routeHistory = useRouteHistoryStore();
 </script>

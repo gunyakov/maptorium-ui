@@ -11,7 +11,7 @@
       </q-item>
       <!--End Language menu with sub menu-->
       <!--Start Network Mode menu with sub menu-->
-      <q-item clickable dense>
+      <q-item v-if="auth.isAdmin" clickable dense>
         <q-item-section>{{ $t('menu.file.preferences.network_mode.root') }}</q-item-section>
         <q-item-section side>
           <q-icon name="keyboard_arrow_right" />
@@ -51,8 +51,11 @@
 </template>
 <script setup lang="ts">
 import BackupMenu from './BackupMenu.vue';
+import { useAuthStore } from 'src/stores/auth';
 import LanguageMenu from './LanguageMenu.vue';
 import NetworkModeMenu from './NetworkModeMenu.vue';
 import SquareUnitsMenu from './SquareUnitsMenu.vue';
 import UnitsMenu from './UnitsMenu.vue';
+
+const auth = useAuthStore();
 </script>

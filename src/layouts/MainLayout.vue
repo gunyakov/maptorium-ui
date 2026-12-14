@@ -18,7 +18,7 @@
       <TopBarMenuComponent />
     </q-header>
 
-    <q-drawer v-model="jobManagerOpen" bordered show-if-above :width="320">
+    <q-drawer v-if="auth.isAdmin" v-model="jobManagerOpen" bordered show-if-above :width="320">
       <JobManager />
     </q-drawer>
 
@@ -64,6 +64,7 @@ import TopBarMenuComponent from 'src/components/TopBarMenuComponent.vue';
 import LoginDialog from 'src/components/LoginDialog.vue';
 import UserMenu from 'src/components/UserMenu.vue';
 import { useSettingsStore } from 'src/stores/settings';
+import { useAuthStore } from 'src/stores/auth';
 import { getMap } from 'src/map/Map';
 import { useWindowControls } from 'src/composables/useWindowControl';
 
@@ -80,6 +81,7 @@ declare global {
 }
 
 const settingsStore = useSettingsStore();
+const auth = useAuthStore();
 
 const jobManagerOpen = computed({
   get: () => settingsStore.jobManager,

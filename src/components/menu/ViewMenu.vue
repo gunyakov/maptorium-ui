@@ -38,7 +38,7 @@
             <q-icon v-if="settings.gpsInfo" name="check" />
           </q-item-section>
         </q-item>
-        <q-item clickable v-close-popup @click="toggleJobManager()">
+        <q-item v-if="auth.isAdmin" clickable v-close-popup @click="toggleJobManager()">
           <q-item-section>{{ $t('menu.view.job_manager') }}</q-item-section>
           <q-item-section side>
             <q-icon v-if="settings.jobManager" name="check" />
@@ -113,6 +113,7 @@ import { ref } from 'vue';
 import TileGrid from 'src/map/TileGrid';
 import { getMap } from 'src/map/Map';
 import { useSettingsStore } from 'src/stores/settings';
+import { useAuthStore } from 'src/stores/auth';
 
 const gridOffsets = ['0', ...Array.from({ length: 7 }, (_, index) => `+${index + 1}`)];
 const zoomLevels = Array.from({ length: 17 }, (_, index) => `Z${String(index + 4).padStart(2, '0')}`);
@@ -120,6 +121,7 @@ const zoomLevels = Array.from({ length: 17 }, (_, index) => `Z${String(index + 4
 const selectedOffset = ref('0');
 const selectedZoom = ref('Z04');
 const settings = useSettingsStore();
+const auth = useAuthStore();
 
 function selectOffset(value: string) {
   selectedOffset.value = value;

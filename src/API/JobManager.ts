@@ -20,6 +20,7 @@ import { formatBytes, secondsToHms } from 'src/helpers/formaters';
 //SOCKET.IO for realtime comunication
 //----------------------------------------------------------------------------------------------------------------------
 import socket from './Socket';
+import { useAuthStore } from 'src/stores/auth';
 //----------------------------------------------------------------------------------------------------------------------
 //MAPTORIUM class to handle JobManager events and rendering
 //----------------------------------------------------------------------------------------------------------------------
@@ -29,6 +30,9 @@ class MAPTORIUMJOBMANAGER {
   private _socket = socket;
   private _show: Ref<boolean> = ref(false);
   constructor() {
+    // The server starts the next job by itself and drops a job when it is done.
+    this._socket.on('job.start', () => void this.List());
+    this._socket.on('job.end', () => void this.List());
     //When need update job stat
     this._socket.on('stat.job', (data: { ID: string; stat: iJobStat }) => {
       if (this._jobsStat[data.ID]) {
@@ -96,10 +100,12 @@ class MAPTORIUMJOBMANAGER {
    * Update Jobs list
    */
   public async List() {
+    if (!useAuthStore().isAdmin) return;
     const jobsList = (await request('job.list', {}, 'get')) as Array<iJobList> | false;
-    console.log('Jobs list:', jobsList);
-    if (jobsList) {
+    if (Array.isArray(jobsList)) {
       jobsList.forEach((item) => {
+        // Keep the progress of jobs already shown until their next update.
+        if (this._jobsStat[item.ID]) return;
         this._jobsStat[item.ID] = ref({
           download: 0,
           error: 0,
@@ -121,7 +127,6 @@ class MAPTORIUMJOBMANAGER {
   }
 
   public async Add(data: iJobConfig): Promise<void> {
-    console.log(data);
     if (await request('job.download', data, 'post', true)) {
       await this.List();
     }

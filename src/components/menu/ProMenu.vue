@@ -42,6 +42,7 @@
                 <q-item-section>{{ item.name }}</q-item-section>
                 <q-item-section side>
                   <q-btn
+                    v-if="auth.isAdmin"
                     dense
                     flat
                     round
@@ -62,11 +63,13 @@
 <script setup lang="ts">
 import { useSettingsStore } from 'src/stores/settings';
 import { useUserStyles } from 'src/composables/useUserStyles';
+import { useAuthStore } from 'src/stores/auth';
 import mapInspector from 'src/map/MapInspector';
 import Alerts from 'src/alerts';
 
 const settings = useSettingsStore();
 const userStyles = useUserStyles();
+const auth = useAuthStore();
 
 function toggleInspectMode() {
   setInspectMode(!settings.inspectMode);
