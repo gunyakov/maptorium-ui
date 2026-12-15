@@ -167,8 +167,9 @@
 
             <div class="row q-col-gutter-md q-mt-xs">
               <div class="col-12 col-md-4">
-                <q-input
+                <q-select
                   v-model="network.proxy.server.protocol"
+                  :options="proxyProtocols"
                   outlined
                   dense
                   :disable="!customNetworkConfig || !network.proxy.enable"
@@ -293,7 +294,7 @@ const network = ref<iNetworkConfig>({
   proxy: {
     enable: false,
     server: {
-      protocol: '',
+      protocol: 'socks',
       host: '',
       port: 0,
     },
@@ -320,6 +321,9 @@ const zoomOptions = computed(() =>
     value: zoom,
   })),
 );
+
+// What the server can use; `socks` resolves names on the proxy (Tor needs it).
+const proxyProtocols = ['socks', 'socks5', 'socks4', 'http', 'https'];
 
 const userAgentOptions = ref<Array<{ label: string; value: string }>>([
   {
