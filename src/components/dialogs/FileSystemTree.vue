@@ -5,6 +5,7 @@
         <div class="text-h6">{{ t('dialog.filesystem_tree.title', { name: mapName }) }}</div>
         <div class="row q-gutter-sm">
           <q-btn dense flat icon="create_new_folder" @click="createFolder" />
+          <q-btn dense flat icon="note_add" :title="t('dialog.filesystem_tree.mbtiles.title')" @click="createMBTiles" />
           <q-btn dense flat icon="drive_file_rename_outline" @click="renameFolder" />
         </div>
       </q-card-section>
@@ -21,7 +22,7 @@
           >
             <template #default-header="prop">
               <div class="row items-center no-wrap full-width">
-                <q-icon :name="prop.node.isFolder ? 'folder' : 'description'" size="18px" class="q-mr-sm" />
+                <q-icon :name="prop.node.isFolder ? 'folder' : 'layers'" size="18px" class="q-mr-sm" />
                 <span class="ellipsis">{{ prop.node.label }}</span>
               </div>
             </template>
@@ -87,10 +88,8 @@ const treeNodes = ref<FsTreeNode[]>([
 ]);
 
 const selectedNode = computed(() => findNodeByKey(treeNodes.value, selectedKey.value));
-const okDisabled = computed(() => {
-  if (!selectedNode.value || selectedNode.value.key === ROOT_KEY) return true;
-  return !selectedNode.value.isFolder;
-});
+// A folder or an MBTiles file: the server lists nothing else.
+const okDisabled = computed(() => !selectedNode.value || selectedNode.value.key === ROOT_KEY);
 
 // Paths are kept exactly as the server returns them (native separators,
 // drive letters, etc.) — no POSIX-style normalization is applied, since the
@@ -136,18 +135,21 @@ async function loadFolder(folderPath: string): Promise<FsTreeNode[] | null> {
     return null;
   }
 
-  // This tree is only ever used to pick a storage folder — files aren't
-  // selectable, so drop them rather than show entries the user can't act on.
-  return data
-    .filter((item) => item.type === 'folder')
-    .map((item) => ({
+  // A map's storage is a folder or an MBTiles file; the server lists only those.
+  return data.map((item) => {
+    const isFolder = item.type === 'folder';
+    const node: FsTreeNode = {
       key: normalizePath(item.path),
       label: item.name,
       path: normalizePath(item.path),
-      isFolder: true,
-      lazy: true,
-      children: [],
-    }));
+      isFolder,
+    };
+    if (isFolder) {
+      node.lazy = true;
+      node.children = [];
+    }
+    return node;
+  });
 }
 
 async function reloadFolder(folderPath: string) {
@@ -217,6 +219,35 @@ function createFolder() {
     persistent: true,
   }).onOk((name: string) => {
     void handleCreateFolder(name, targetPath);
+  });
+}
+
+async function handleCreateMBTiles(name: string, targetPath: string) {
+  const result = (await request<{ path: string }>('fs.mbtiles', { path: targetPath, name }, 'post')) as
+    | false
+    | { path: string };
+  if (!result) {
+    Alerts.error('dialog.filesystem_tree.errors.create_mbtiles');
+    return;
+  }
+  await reloadFolder(targetPath);
+  selectedKey.value = normalizePath(result.path);
+}
+
+function createMBTiles() {
+  const targetPath = selectedNode.value?.isFolder ? selectedNode.value.path : ROOT_KEY;
+
+  Dialog.create({
+    title: t('dialog.filesystem_tree.mbtiles.title'),
+    message: t('dialog.filesystem_tree.mbtiles.message'),
+    prompt: {
+      model: props.mapID,
+      type: 'text',
+    },
+    cancel: true,
+    persistent: true,
+  }).onOk((name: string) => {
+    void handleCreateMBTiles(name, targetPath);
   });
 }
 

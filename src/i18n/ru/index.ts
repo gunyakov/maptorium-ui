@@ -86,7 +86,7 @@ export default {
       map_storage: {
         map_id_missing: 'Map ID отсутствует.',
         path_missing: 'Путь хранения не указан.',
-        path_invalid: 'Выбранный путь некорректен или не является папкой.',
+        path_invalid: 'Выбранный путь некорректен: нужна папка или файл .mbtiles в существующей папке.',
         update_failed: 'Не удалось обновить путь хранения карты.',
         updated: 'Путь хранения карты обновлён.',
       },
@@ -563,7 +563,7 @@ export default {
       label: 'API ключ',
     },
     filesystem_tree: {
-      title: 'Папка хранения: {name}',
+      title: 'Хранилище: {name}',
       root: 'Компьютер',
       create: {
         title: 'Создать папку',
@@ -573,11 +573,16 @@ export default {
         title: 'Переименовать папку',
         message: 'Новое имя папки',
       },
+      mbtiles: {
+        title: 'Создать файл MBTiles',
+        message: 'Имя файла',
+      },
       errors: {
         read_folder: 'Не удалось прочитать папку.',
         create_folder: 'Не удалось создать папку.',
         rename_folder: 'Не удалось переименовать папку.',
         read_server_folder: 'Не удалось прочитать папку сервера.',
+        create_mbtiles: 'Не удалось создать файл MBTiles.',
         select_folder_to_rename: 'Выберите папку для переименования.',
       },
     },

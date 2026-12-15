@@ -79,7 +79,7 @@ export default {
       map_storage: {
         map_id_missing: 'Map ID is missing.',
         path_missing: 'Storage path is missing.',
-        path_invalid: 'Selected path is invalid or not a folder.',
+        path_invalid: 'Selected path is invalid: pick a folder or an .mbtiles file in an existing folder.',
         update_failed: 'Unable to update map storage path.',
         updated: 'Map storage path was updated.',
       },
@@ -552,7 +552,7 @@ export default {
       label: 'API key',
     },
     filesystem_tree: {
-      title: 'Storage folder: {name}',
+      title: 'Storage: {name}',
       root: 'Computer',
       create: {
         title: 'Create folder',
@@ -562,11 +562,16 @@ export default {
         title: 'Rename folder',
         message: 'New folder name',
       },
+      mbtiles: {
+        title: 'Create MBTiles file',
+        message: 'File name',
+      },
       errors: {
         read_folder: 'Unable to read folder.',
         create_folder: 'Unable to create folder.',
         rename_folder: 'Unable to rename folder.',
         read_server_folder: 'Unable to read server folder.',
+        create_mbtiles: 'Unable to create MBTiles file.',
         select_folder_to_rename: 'Select folder to rename.',
       },
     },

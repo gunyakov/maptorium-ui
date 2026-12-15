@@ -26,6 +26,7 @@ const urlList = {
   'fs.list': '/fs/list',
   'fs.create': '/fs/create',
   'fs.rename': '/fs/rename',
+  'fs.mbtiles': '/fs/mbtiles',
   'job.start': '/job/start',
   'job.stop': '/job/stop',
   'job.list': '/job/list',
