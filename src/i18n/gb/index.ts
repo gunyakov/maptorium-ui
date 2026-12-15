@@ -54,6 +54,16 @@ export default {
       },
     },
     core: {
+      proxy: {
+        updated: 'Server proxy saved. Downloads use it from now on.',
+        body_invalid: 'Proxy settings could not be read.',
+        protocol_invalid: 'Pick the proxy protocol.',
+        host_invalid: 'Enter the proxy host (a name or an address, nothing else).',
+        port_invalid: 'Enter the proxy port.',
+        user_invalid: 'Enter the proxy login or turn authorization off.',
+        save_failed: 'The server could not save the proxy settings. Nothing was changed.',
+        load_failed: 'Could not read the server proxy settings.',
+      },
       default: {
         updated: 'Default config was updated.',
         updated_with_save_warning: 'Default config was updated, but saving finished with warnings.',
@@ -310,6 +320,7 @@ export default {
       preferences: {
         root: 'Preferences',
         language: 'Language',
+        proxy: 'Server proxy...',
         backup: {
           root: 'Bakup',
           export: 'Export',
@@ -527,6 +538,14 @@ export default {
         update_tiles: 'Overwrite existing tiles',
         complete_tiles: 'Complete tiles only',
       },
+    },
+    proxy: {
+      title: 'Server proxy',
+      hint: 'Every download goes through it: map browsing and jobs. A job may name its own proxy.',
+      enable: 'Use a proxy',
+      tor: 'The proxy is Tor: ask for a new exit when a source answers 403',
+      tor_password: 'Tor control password (not the hash)',
+      tor_port: 'Tor control port',
     },
     api_key: {
       title: 'API key: {name}',

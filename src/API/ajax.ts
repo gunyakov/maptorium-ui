@@ -21,6 +21,7 @@ const urlList = {
   'core.mapStorage': '/core/map-storage',
   'core.default': '/core/default',
   'core.mode': '/core/mode',
+  'core.proxy': '/core/proxy',
   'fs.current': '/fs/current',
   'fs.list': '/fs/list',
   'fs.create': '/fs/create',

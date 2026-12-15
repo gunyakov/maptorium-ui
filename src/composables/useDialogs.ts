@@ -8,6 +8,7 @@ import GenerateJob from 'src/components/dialogs/GenerateJob.vue';
 import POIProperties from 'src/components/dialogs/POIProperties.vue';
 import FileSystemTree from 'src/components/dialogs/FileSystemTree.vue';
 import ApiKey from 'src/components/dialogs/ApiKey.vue';
+import ServerProxy from 'src/components/dialogs/ServerProxy.vue';
 import CachedMap from 'src/components/dialogs/CachedMap.vue';
 import POIBackupImportFile from 'src/components/dialogs/POIBackupImportFile.vue';
 import POIBackupConflict from 'src/components/dialogs/POIBackupConflict.vue';
@@ -29,6 +30,7 @@ export enum ModalsList {
   GenerateJob = 'job.generate',
   FileTree = 'filesystem_tree',
   ApiKey = 'api_key',
+  ServerProxy = 'proxy',
   About = 'about',
   Help = 'help',
 }
@@ -53,6 +55,7 @@ const modalRegistry: Record<ModalsList, ModalConfig> = {
   [ModalsList.GenerateJob]: { component: GenerateJob },
   [ModalsList.FileTree]: { component: FileSystemTree },
   [ModalsList.ApiKey]: { component: ApiKey },
+  [ModalsList.ServerProxy]: { component: ServerProxy },
   [ModalsList.About]: { component: About },
   [ModalsList.Help]: { component: Help },
 };

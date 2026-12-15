@@ -19,6 +19,9 @@
         <NetworkModeMenu />
       </q-item>
       <!--End Network Mode menu with sub menu-->
+      <q-item v-if="auth.isAdmin" clickable dense v-close-popup @click="openServerProxy()">
+        <q-item-section>{{ $t('menu.file.preferences.proxy') }}</q-item-section>
+      </q-item>
       <!--Start Units menu with sub menu-->
       <q-item clickable dense>
         <q-item-section>{{ $t('dialog.gps.distance_to_go.units') }}</q-item-section>
@@ -56,6 +59,13 @@ import LanguageMenu from './LanguageMenu.vue';
 import NetworkModeMenu from './NetworkModeMenu.vue';
 import SquareUnitsMenu from './SquareUnitsMenu.vue';
 import UnitsMenu from './UnitsMenu.vue';
+import { ModalsList, useDialogs } from 'src/composables/useDialogs';
 
 const auth = useAuthStore();
+const runDialog = useDialogs();
+
+// The dialog saves on the server itself.
+function openServerProxy() {
+  void runDialog(ModalsList.ServerProxy);
+}
 </script>
