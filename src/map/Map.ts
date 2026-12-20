@@ -63,7 +63,13 @@ class MaptoriumMap {
       //Alerts.info(stylePath);
       this._map = new maplibregl.Map({
         container: 'map', // container id
-        style: 'json/style.json',
+        // An empty start: LayerManipulator sets the real style once the base map is known.
+        style: {
+          version: 8,
+          glyphs: 'json/fonts/{fontstack}/{range}.pbf',
+          sources: {},
+          layers: [],
+        },
         center: [this._config.lng, this._config.lat], // starting position [lng, lat]
         zoom: this._config.zoom, // starting zoom,
         attributionControl: false,
