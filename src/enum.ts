@@ -10,6 +10,8 @@ export enum eMapType {
 
 export enum eMapFormat {
   raster = 'raster',
+  // Elevation tiles: drawn by hillshade or color-relief layers of the map's style.
+  dem = 'dem',
   vector = 'vector',
 }
 

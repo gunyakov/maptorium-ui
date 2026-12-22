@@ -38,9 +38,7 @@ class GPSMarker implements maplibregl.IControl {
     this._map.on('styledata', this._styleDataBoundHandler);
     this._map.on('movestart', this._moveStartBoundHandler);
     this._map.on('moveend', this._moveEndBoundHandler);
-    if (this._isStyleReady()) {
-      this._ensureMarkerLayer();
-    }
+    this._ensureMarkerLayer();
 
     return this._container;
   }
@@ -159,23 +157,34 @@ class GPSMarker implements maplibregl.IControl {
     this._isMapMoveInterlocked = true;
   }
 
+  /**
+   * Add the marker source and layer if the current style lacks them. Returns null while the
+   * style itself is still loading; the next styledata event tries again. (isStyleLoaded() is
+   * no gate: it stays false until every tile is in, past the last styledata of a new style.)
+   */
   private _ensureMarkerLayer(): maplibregl.GeoJSONSource | null {
     if (!this._map) return null;
-    if (!this._isStyleReady()) return null;
+    try {
+      return this._addMarkerLayer(this._map);
+    } catch {
+      return null;
+    }
+  }
 
-    let source = this._map.getSource(GPS_MARKER_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
+  private _addMarkerLayer(map: maplibregl.Map): maplibregl.GeoJSONSource {
+    let source = map.getSource(GPS_MARKER_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
 
     if (!source) {
-      this._map.addSource(GPS_MARKER_SOURCE_ID, {
+      map.addSource(GPS_MARKER_SOURCE_ID, {
         type: 'geojson',
         data: this._emptyCollection(),
       });
-      source = this._map.getSource(GPS_MARKER_SOURCE_ID) as maplibregl.GeoJSONSource;
+      source = map.getSource(GPS_MARKER_SOURCE_ID) as maplibregl.GeoJSONSource;
     }
 
-    if (!this._map.getLayer(GPS_MARKER_LAYER_ID)) {
+    if (!map.getLayer(GPS_MARKER_LAYER_ID)) {
       // On top of everything: some styles (ArcGIS) draw water fills after their first labels.
-      this._map.addLayer({
+      map.addLayer({
         id: GPS_MARKER_LAYER_ID,
         type: 'circle',
         source: GPS_MARKER_SOURCE_ID,
@@ -190,15 +199,6 @@ class GPSMarker implements maplibregl.IControl {
     }
 
     return source;
-  }
-
-  private _isStyleReady(): boolean {
-    if (!this._map) return false;
-    const maybeMap = this._map as maplibregl.Map & { isStyleLoaded?: () => boolean };
-    if (typeof maybeMap.isStyleLoaded !== 'function') {
-      return true;
-    }
-    return maybeMap.isStyleLoaded();
   }
 
   private _removeMarkerLayer() {

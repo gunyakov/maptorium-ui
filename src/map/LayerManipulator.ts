@@ -7,7 +7,8 @@ import { watch } from 'vue';
 import { drawer } from 'src/map/Drawer';
 import Alerts from 'src/alerts';
 
-type VectorTarget = {
+/** A vector or DEM map/layer: drawn by the layers of its server style. */
+type StyledTarget = {
   key: string;
   item: iMapItem;
   styles: Array<string>;
@@ -28,7 +29,7 @@ class LayerManipulator implements maplibregl.IControl {
   private _stoppers: Array<() => void> = [];
   private _styleControl: HTMLDivElement | undefined = undefined;
   private _styleControlsKey: string = '';
-  private _vectorTargets: Array<VectorTarget> = [];
+  private _styledTargets: Array<StyledTarget> = [];
   private _selectedStylesByTarget: Record<string, string> = {};
   private _styleCache: Record<string, maplibregl.StyleSpecification> = {};
 
@@ -61,11 +62,6 @@ class LayerManipulator implements maplibregl.IControl {
     return `${item.type}:${item.id}:${styleID}`;
   }
 
-  private _stylePath(item: iMapItem, styleID: string): string {
-    if (item.type === eMapType.map) return `json/${styleID}/style_full.json`;
-    return `json/${styleID}/style.json`;
-  }
-
   private _sanitizeStyles(item: iMapItem): Array<string> {
     const nextStyles: Array<string> = [];
     if (!Array.isArray(item.style)) return nextStyles;
@@ -80,15 +76,17 @@ class LayerManipulator implements maplibregl.IControl {
     return nextStyles;
   }
 
-  private _collectVectorTargets(): Array<VectorTarget> {
-    const targets: Array<VectorTarget> = [];
+  private _collectStyledTargets(): Array<StyledTarget> {
+    const targets: Array<StyledTarget> = [];
     const knownKeys = new Set<string>();
     const addTarget = (item: iMapItem | null | undefined) => {
-      if (!item || item.format !== eMapFormat.vector) return;
+      if (!item) return;
+      const styles = this._sanitizeStyles(item);
+      const isDem = item.format === eMapFormat.dem;
+      if (!(item.format === eMapFormat.vector || (isDem && styles.length > 0))) return;
       const key = this._getTargetKey(item);
       if (knownKeys.has(key)) return;
       knownKeys.add(key);
-      const styles = this._sanitizeStyles(item);
       targets.push({
         key,
         item,
@@ -101,12 +99,14 @@ class LayerManipulator implements maplibregl.IControl {
     this._layers.forEach((layer) => {
       addTarget(layer);
     });
-    return targets;
+    // Terrain shading under vector data, whichever was turned on first.
+    const isDem = (target: StyledTarget) => target.item.format === eMapFormat.dem;
+    return [...targets.filter(isDem), ...targets.filter((target) => !isDem(target))];
   }
 
   private _resolveStyles(preferredBaseStyle?: string): void {
-    this._vectorTargets = this._collectVectorTargets();
-    const activeKeys = new Set(this._vectorTargets.map((target) => target.key));
+    this._styledTargets = this._collectStyledTargets();
+    const activeKeys = new Set(this._styledTargets.map((target) => target.key));
 
     Object.keys(this._selectedStylesByTarget).forEach((key) => {
       if (!activeKeys.has(key)) {
@@ -114,7 +114,7 @@ class LayerManipulator implements maplibregl.IControl {
       }
     });
 
-    this._vectorTargets.forEach((target) => {
+    this._styledTargets.forEach((target) => {
       const styles = target.styles.length > 0 ? target.styles : ['bright'];
       const existingStyle = this._selectedStylesByTarget[target.key];
       const isBaseTarget = this._baseMap && target.key === this._getTargetKey(this._baseMap);
@@ -133,12 +133,10 @@ class LayerManipulator implements maplibregl.IControl {
     });
   }
 
-  private _vectorSourceIDFromStyle(styleSpec: maplibregl.StyleSpecification): string | null {
-    const sourceEntries = Object.entries(styleSpec.sources ?? {});
-    for (const [sourceID, source] of sourceEntries) {
-      if (source && typeof source === 'object' && 'type' in source && source.type === 'vector') {
-        return sourceID;
-      }
+  /** Server styles declare no sources: their layers name the source they draw from. */
+  private _sourceIDFromStyle(styleSpec: maplibregl.StyleSpecification): string | null {
+    for (const layer of styleSpec.layers) {
+      if ('source' in layer && typeof layer.source === 'string') return layer.source;
     }
     return null;
   }
@@ -147,64 +145,44 @@ class LayerManipulator implements maplibregl.IControl {
     return `${targetKey.replace(/[^a-zA-Z0-9_-]/g, '_')}__`;
   }
 
+  /**
+   * The map has one sprite: take it from the first style that draws icons, base map first.
+   * Styles without icons (contours, hillshade) have no sprite on the server.
+   */
   private _selectedSpriteStyleID(): string {
-    if (this._baseMap && this._baseMap.format === eMapFormat.vector) {
-      const baseKey = this._getTargetKey(this._baseMap);
-      const selected = this._selectedStylesByTarget[baseKey];
-      if (selected) return selected;
-    }
-
-    const firstTarget = this._vectorTargets[0];
-    if (firstTarget) {
-      return this._selectedStylesByTarget[firstTarget.key] ?? 'bright';
+    const baseKey = this._baseMap ? this._getTargetKey(this._baseMap) : '';
+    const candidates = [...this._styledTargets].sort(
+      (a, b) => Number(b.key === baseKey) - Number(a.key === baseKey),
+    );
+    for (const target of candidates) {
+      const styleID = this._selectedStylesByTarget[target.key];
+      const style = styleID
+        ? this._styleCache[this._styleCacheKey(target.item, styleID)]
+        : undefined;
+      const drawsIcons = style?.layers.some(
+        (layer) => 'layout' in layer && layer.layout && 'icon-image' in layer.layout,
+      );
+      if (styleID && drawsIcons) return styleID;
     }
     return 'bright';
   }
 
   private async _loadStyleForTarget(
-    target: VectorTarget,
+    target: StyledTarget,
     styleID: string,
   ): Promise<maplibregl.StyleSpecification | null> {
-    const primaryPath = this._stylePath(target.item, styleID);
-    const cacheBustedPrimaryPath = `${primaryPath}?v=${Date.now()}`;
+    const path = `json/${styleID}/style.json`;
     try {
-      const primaryStyle = await requestPath<maplibregl.StyleSpecification>(cacheBustedPrimaryPath);
-      if (primaryStyle && typeof primaryStyle === 'object') {
-        return primaryStyle;
-      }
+      const style = await requestPath<maplibregl.StyleSpecification>(`${path}?v=${Date.now()}`);
+      if (style && typeof style === 'object') return style;
     } catch (error) {
-      if (target.item.type !== eMapType.map) {
-        console.error(
-          `Failed to load style ${styleID} for ${target.key} from ${primaryPath}`,
-          error,
-        );
-        return null;
-      }
-      // Keep map mode preference as style_full.json, but fallback to style.json for compatibility.
-      const fallbackPath = `json/${styleID}/style.json`;
-      const cacheBustedFallbackPath = `${fallbackPath}?v=${Date.now()}`;
-      console.warn(
-        `Failed to load map style from ${primaryPath}, trying fallback ${fallbackPath}`,
-        error,
-      );
-      try {
-        const fallbackStyle =
-          await requestPath<maplibregl.StyleSpecification>(cacheBustedFallbackPath);
-        if (fallbackStyle && typeof fallbackStyle === 'object') {
-          return fallbackStyle;
-        }
-      } catch (fallbackError) {
-        console.error(
-          `Failed to load fallback style ${styleID} for ${target.key} from ${fallbackPath}`,
-          fallbackError,
-        );
-      }
+      console.error(`Failed to load style ${styleID} for ${target.key} from ${path}`, error);
     }
     return null;
   }
 
   private async _loadStylesForTargets(): Promise<void> {
-    const requests = this._vectorTargets.map(async (target) => {
+    const requests = this._styledTargets.map(async (target) => {
       const styleID = this._selectedStylesByTarget[target.key] ?? 'bright';
       const cacheKey = this._styleCacheKey(target.item, styleID);
 
@@ -315,7 +293,7 @@ class LayerManipulator implements maplibregl.IControl {
     }
     this._styleControl = undefined;
     this._styleControlsKey = '';
-    this._vectorTargets = [];
+    this._styledTargets = [];
     this._selectedStylesByTarget = {};
     this._lastAppliedStyleKey = '';
     this._map = undefined;
@@ -389,7 +367,7 @@ class LayerManipulator implements maplibregl.IControl {
   private _syncStyleControls(): void {
     if (!this._styleControl) return;
 
-    const dropdownTargets = this._vectorTargets.filter((target) => target.styles.length > 1);
+    const dropdownTargets = this._styledTargets.filter((target) => target.styles.length > 1);
     const controlsKey = dropdownTargets
       .map((target) => {
         const selected = this._selectedStylesByTarget[target.key] ?? '';
@@ -437,7 +415,6 @@ class LayerManipulator implements maplibregl.IControl {
   private _updateMapStyle() {
     if (this._map) {
       if (!this._baseMap) return;
-      const anyVectorMap = this._vectorTargets.length > 0;
       const spriteStyleID = this._selectedSpriteStyleID();
       //If style from server is
       const mainStyle: maplibregl.StyleSpecification = {
@@ -518,8 +495,18 @@ class LayerManipulator implements maplibregl.IControl {
         }
       });
 
-      this._vectorTargets.forEach((target) => {
-        if (target.item.type === eMapType.map) {
+      this._styledTargets.forEach((target) => {
+        if (target.item.format === eMapFormat.dem) {
+          // Elevation tiles (mapterhorn): hillshade and color-relief layers read them.
+          mainStyle.sources[target.sourceID] = {
+            type: 'raster-dem',
+            encoding: 'terrarium',
+            tiles: [`tile/${target.item.id}/{z}/{x}/{y}`],
+            minzoom: 0,
+            maxzoom: 15,
+            tileSize: target.item.tileSize,
+          };
+        } else if (target.item.type === eMapType.map) {
           mainStyle.sources[target.sourceID] = {
             type: 'vector',
             tiles: [`tile/${target.item.id}/{z}/{x}/{y}.pbf`],
@@ -540,40 +527,38 @@ class LayerManipulator implements maplibregl.IControl {
         }
       });
 
-      if (anyVectorMap) {
-        this._vectorTargets.forEach((target) => {
-          const selectedStyle = this._selectedStylesByTarget[target.key] ?? 'bright';
-          const cacheKey = this._styleCacheKey(target.item, selectedStyle);
-          const styleSpec = this._styleCache[cacheKey];
-          if (!styleSpec) return;
+      this._styledTargets.forEach((target) => {
+        const selectedStyle = this._selectedStylesByTarget[target.key] ?? 'bright';
+        const cacheKey = this._styleCacheKey(target.item, selectedStyle);
+        const styleSpec = this._styleCache[cacheKey];
+        if (!styleSpec) return;
 
-          const sourceInStyle = this._vectorSourceIDFromStyle(styleSpec);
-          const layerPrefix = this._styleLayerPrefix(target.key);
+        const sourceInStyle = this._sourceIDFromStyle(styleSpec);
+        const layerPrefix = this._styleLayerPrefix(target.key);
 
-          for (let cL = 0; cL < styleSpec.layers.length; cL++) {
-            const layerItem = styleSpec.layers[cL];
-            if (!layerItem) continue;
-            const clonedLayer = {
-              ...layerItem,
-              id: `${layerPrefix}${layerItem.id}`,
-            } as maplibregl.LayerSpecification & { source?: string; ref?: string };
+        for (let cL = 0; cL < styleSpec.layers.length; cL++) {
+          const layerItem = styleSpec.layers[cL];
+          if (!layerItem) continue;
+          const clonedLayer = {
+            ...layerItem,
+            id: `${layerPrefix}${layerItem.id}`,
+          } as maplibregl.LayerSpecification & { source?: string; ref?: string };
 
-            if (typeof clonedLayer.ref === 'string') {
-              clonedLayer.ref = `${layerPrefix}${clonedLayer.ref}`;
-            }
-
-            if (
-              sourceInStyle &&
-              typeof clonedLayer.source === 'string' &&
-              clonedLayer.source === sourceInStyle
-            ) {
-              clonedLayer.source = target.sourceID;
-            }
-
-            mainStyle.layers.push(clonedLayer);
+          if (typeof clonedLayer.ref === 'string') {
+            clonedLayer.ref = `${layerPrefix}${clonedLayer.ref}`;
           }
-        });
-      }
+
+          if (
+            sourceInStyle &&
+            typeof clonedLayer.source === 'string' &&
+            clonedLayer.source === sourceInStyle
+          ) {
+            clonedLayer.source = target.sourceID;
+          }
+
+          mainStyle.layers.push(clonedLayer);
+        }
+      });
       // mainStyle.layers.forEach((value, index) => {
       //   if (value['source-layer'] == 'water' && hideWater == true) {
       //     //@ts-expect-error no error mistmatc
@@ -586,7 +571,8 @@ class LayerManipulator implements maplibregl.IControl {
       this._lastAppliedStyleKey = styleKey;
       Alerts.showLoading('txt.initializing', false, 2000);
       //Set style for map
-      this._map.setStyle(mainStyle);
+      // No diff: MapLibre's diff path never finishes when a raster-dem source is involved.
+      this._map.setStyle(mainStyle, { diff: false });
       this._restoreDrawingsAfterStyleChange();
       console.log('Update map style', mainStyle);
     }
