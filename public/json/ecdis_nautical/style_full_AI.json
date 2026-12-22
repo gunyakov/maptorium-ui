@@ -1,0 +1,7189 @@
+{
+  "layers": [
+    {
+      "id": "background",
+      "paint": {
+        "background-color": "#d4eaee",
+        "background-opacity": 1
+      },
+      "type": "background"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Polygon"]],
+      "id": "SEAARE_fill_merged_output",
+      "paint": {
+        "fill-color": "#ffffff"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SEAARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["all", ["==", "$type", "Polygon"], ["<=", "DRVAL1", 5]],
+      "id": "DEPARE_fill_2_merged_output",
+      "paint": {
+        "fill-color": "#e8f4ff"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["all", ["==", "$type", "Polygon"], ["<=", "DRVAL1", 2]],
+      "id": "DEPARE_fill_1_merged_output",
+      "paint": {
+        "fill-color": "#cfe6fb"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["all", ["==", "$type", "Polygon"], ["<=", "DRVAL1", 0]],
+      "id": "DEPARE_fill_0_merged_output",
+      "paint": {
+        "fill-color": "#b7d6f4"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "id": "DEPARE_line_merged_output",
+      "paint": {
+        "line-color": "#5c7180",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.25, 12, 0.6, 16, 1.1]
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "line",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "LineString"]],
+      "id": "DEPCNT_line_merged_output",
+      "paint": {
+        "line-color": "#5a7893",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.25, 12, 0.7, 16, 1.3]
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPCNT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "line",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "DEPCNT_label_merged_output",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPCNT",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "filter": ["all", ["==", "$type", "LineString"], ["has", "VALDCO"]],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 380,
+        "text-field": ["to-string", ["get", "VALDCO"]],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 11],
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "#4f6f88",
+        "text-halo-color": "#e2f0fb",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "filter": ["all"],
+      "id": "SLCONS_line_merged_output",
+      "paint": {
+        "line-color": "#525a5c",
+        "line-width": 1
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLCONS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "line",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Polygon"]],
+      "id": "PONTON_fill_merged_output",
+      "paint": {
+        "fill-color": "#b7911f"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PONTON",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["all"],
+      "id": "PONTON_line_merged_output",
+      "paint": {
+        "line-color": "#525a5c",
+        "line-width": 1
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PONTON",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "line",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["all", ["==", "$type", "Polygon"]],
+      "id": "BRIDGE_fill_merged_output",
+      "paint": {
+        "fill-color": "#B69D40"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BRIDGE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Polygon"], ["==", "$type", "LineString"]],
+      "id": "BRIDGE_line_merged_output",
+      "paint": {
+        "line-color": "#525a5c",
+        "line-width": 5
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BRIDGE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "line",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Polygon"]],
+      "id": "HULKES_fill_merged_output",
+      "paint": {
+        "fill-color": "#B7911F"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "HULKES",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Polygon"], ["==", "$type", "LineString"]],
+      "id": "HULKES_line_merged_output",
+      "paint": {
+        "line-color": "#525a5c",
+        "line-width": 1.5
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "HULKES",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "line",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Polygon"]],
+      "id": "LNDARE_fill_merged_output",
+      "paint": {
+        "fill-color": "#c9b97a"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Polygon"], ["==", "$type", "LineString"]],
+      "id": "LNDARE_line_merged_output",
+      "paint": {
+        "line-color": "#525a5c",
+        "line-width": 2
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "line",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Polygon"], ["==", "$type", "LineString"]],
+      "id": "COALNE_line_merged_output",
+      "paint": {
+        "line-color": "#525a5c",
+        "line-width": 2
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "COALNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "line",
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BUAARE_namemerged_output",
+      "layout": {
+        "symbol-placement": "point",
+        "text-allow-overlap": true,
+        "text-anchor": "center",
+        "text-field": ["get", "OBJNAM"],
+        "text-font": ["Roboto Bold"],
+        "text-ignore-placement": true,
+        "text-justify": "center",
+        "text-size": 9,
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#ffffff"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BUAARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "SOUNDG_merged_output",
+      "layout": {
+        "symbol-placement": "point",
+        "text-allow-overlap": false,
+        "text-anchor": "center",
+        "text-field": ["get", "DEPTH"],
+        "text-font": ["Roboto Bold"],
+        "text-ignore-placement": false,
+        "text-justify": "center",
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 8, 16, 11],
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": [
+          "case",
+          ["<=", ["coalesce", ["get", "DEPTH"], ["get", "VALSOU"], 99], 5],
+          "#20384e",
+          "#4c6780"
+        ],
+        "text-halo-color": "#edf7ff",
+        "text-halo-width": 1.1
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SOUNDG",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "id": "RESARE_merged_output",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RESARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "paint": {
+        "line-color": "#d631c9",
+        "line-opacity": 1,
+        "line-dasharray": [10, 4]
+      },
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "TSEZNE_merged_output",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSEZNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d631c9",
+        "fill-opacity": 0.5
+      },
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BOYCAR_base_merged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "bottom",
+        "icon-image": [
+          "match",
+          ["get", "BOYSHP"],
+          1,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYCON01",
+            "3",
+            "BOYCON60",
+            "4",
+            "BOYCON61",
+            "6",
+            "BOYCON62",
+            "6,3",
+            "BOYCON62",
+            "2,3,2",
+            "BOYCON63",
+            "2",
+            "BOYCON64",
+            "4,1,4,1,4",
+            "BOYCON65",
+            "3,4,3",
+            "BOYCON66",
+            "4,3,4",
+            "BOYCON67",
+            "4,3",
+            "BOYCON68",
+            "2,6",
+            "BOYCON69",
+            "6,2",
+            "BOYCON70",
+            "2,6,2",
+            "BOYCON71",
+            "6,2,6",
+            "BOYCON72",
+            "4,1",
+            "BOYCON73",
+            "1,11",
+            "BOYCON77",
+            "3,1",
+            "BOYCON78",
+            "3,4",
+            "BOYCON79",
+            "1,11,1",
+            "BOYCON80",
+            "5,3,1,5",
+            "BOYCON81",
+            "BOYCON01"
+          ],
+          2,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYCAN60",
+            "4",
+            "BOYCAN61",
+            "1",
+            "BOYCAN62",
+            "6",
+            "BOYCAN63",
+            "6,3",
+            "BOYCAN63",
+            "2",
+            "BOYCAN64",
+            "2,6",
+            "BOYCAN68",
+            "6,2",
+            "BOYCAN69",
+            "2,6,2",
+            "BOYCAN70",
+            "6,2,6",
+            "BOYCAN71",
+            "3,4,3",
+            "BOYCAN73",
+            "1,3",
+            "BOYCAN74",
+            "3,4",
+            "BOYCAN75",
+            "2,3,2",
+            "BOYCAN76",
+            "1,11",
+            "BOYCAN77",
+            "1,11,1",
+            "BOYCAN78",
+            "11",
+            "BOYCAN79",
+            "3,1",
+            "BOYCAN80",
+            "11,1",
+            "BOYCAN81",
+            "3,1,3,1,3",
+            "BOYCAN82",
+            "3,1,3,1",
+            "BOYCAN83",
+            "BOYCAN65"
+          ],
+          3,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYSPH05",
+            "3",
+            "BOYSPH60",
+            "4",
+            "BOYSPH61",
+            "6",
+            "BOYSPH62",
+            "6,3",
+            "BOYSPH62",
+            "1,3,1,3,1",
+            "BOYSPH65",
+            "3,4,3",
+            "BOYSPH66",
+            "4,3,4",
+            "BOYSPH67",
+            "2,6",
+            "BOYSPH68",
+            "6,2",
+            "BOYSPH69",
+            "2,6,2",
+            "BOYSPH70",
+            "6,2,6",
+            "BOYSPH71",
+            "3,4",
+            "BOYSPH74",
+            "4,3",
+            "BOYSPH75",
+            "1,11",
+            "BOYSPH76",
+            "3,1",
+            "BOYSPH78",
+            "BOYSPH01"
+          ],
+          4,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYPIL60",
+            "4",
+            "BOYPIL61",
+            "6",
+            "BOYPIL62",
+            "6,3",
+            "BOYPIL62",
+            "6,3,6",
+            "BOYPIL62",
+            "2",
+            "BOYPIL63",
+            "11",
+            "BOYPIL64",
+            "7",
+            "BOYPIL65",
+            "3,4,3",
+            "BOYPIL66",
+            "4,3,4",
+            "BOYPIL67",
+            "2,6",
+            "BOYPIL68",
+            "6,2",
+            "BOYPIL69",
+            "2,6,2",
+            "BOYPIL70",
+            "6,2,6",
+            "BOYPIL71",
+            "2,3,2",
+            "BOYPIL72",
+            "3,1",
+            ["match", ["get", "COLPAT"], "2", "BOYPIL73", "BOYPIL76"],
+            "3,4",
+            "BOYPIL74",
+            "4,3",
+            "BOYPIL75",
+            "4,1",
+            "BOYPIL77",
+            "3,1,3,1",
+            "BOYPIL78",
+            "4,1,3,1",
+            "BOYPIL79",
+            "3,6",
+            "BOYPIL80",
+            "1,11",
+            "BOYPIL81",
+            "BOYPIL01"
+          ],
+          5,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "11,1,11,1",
+            "BOYSPR04",
+            "1",
+            "BOYSPR05",
+            "3",
+            "BOYSPR60",
+            "4",
+            "BOYSPR61",
+            "6",
+            "BOYSPR62",
+            "6,3",
+            "BOYSPR62",
+            "6,3,6",
+            "BOYSPR62",
+            "3,1,3",
+            "BOYSPR65",
+            "2,6",
+            "BOYSPR68",
+            "6,2",
+            "BOYSPR69",
+            "2,6,2",
+            "BOYSPR70",
+            "6,2,6",
+            "BOYSPR71",
+            "2,3,2",
+            "BOYSPR72",
+            "BOYSPR01"
+          ],
+          6,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "2",
+            "BOYBAR60",
+            "4",
+            "BOYBAR61",
+            "6",
+            "BOYBAR62",
+            "6,3",
+            "BOYBAR62",
+            "BOYBAR01"
+          ],
+          7,
+          "BOYSUP01",
+          8,
+          "BOYSPR01",
+          ""
+        ],
+        "icon-keep-upright": true,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYCAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BOYINB_base_merged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "bottom",
+        "icon-image": [
+          "match",
+          ["get", "BOYSHP"],
+          1,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYCON01",
+            "3",
+            "BOYCON60",
+            "4",
+            "BOYCON61",
+            "6",
+            "BOYCON62",
+            "6,3",
+            "BOYCON62",
+            "2,3,2",
+            "BOYCON63",
+            "2",
+            "BOYCON64",
+            "4,1,4,1,4",
+            "BOYCON65",
+            "3,4,3",
+            "BOYCON66",
+            "4,3,4",
+            "BOYCON67",
+            "4,3",
+            "BOYCON68",
+            "2,6",
+            "BOYCON69",
+            "6,2",
+            "BOYCON70",
+            "2,6,2",
+            "BOYCON71",
+            "6,2,6",
+            "BOYCON72",
+            "4,1",
+            "BOYCON73",
+            "1,11",
+            "BOYCON77",
+            "3,1",
+            "BOYCON78",
+            "3,4",
+            "BOYCON79",
+            "1,11,1",
+            "BOYCON80",
+            "5,3,1,5",
+            "BOYCON81",
+            "BOYCON01"
+          ],
+          2,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYCAN60",
+            "4",
+            "BOYCAN61",
+            "1",
+            "BOYCAN62",
+            "6",
+            "BOYCAN63",
+            "6,3",
+            "BOYCAN63",
+            "2",
+            "BOYCAN64",
+            "2,6",
+            "BOYCAN68",
+            "6,2",
+            "BOYCAN69",
+            "2,6,2",
+            "BOYCAN70",
+            "6,2,6",
+            "BOYCAN71",
+            "3,4,3",
+            "BOYCAN73",
+            "1,3",
+            "BOYCAN74",
+            "3,4",
+            "BOYCAN75",
+            "2,3,2",
+            "BOYCAN76",
+            "1,11",
+            "BOYCAN77",
+            "1,11,1",
+            "BOYCAN78",
+            "11",
+            "BOYCAN79",
+            "3,1",
+            "BOYCAN80",
+            "11,1",
+            "BOYCAN81",
+            "3,1,3,1,3",
+            "BOYCAN82",
+            "3,1,3,1",
+            "BOYCAN83",
+            "BOYCAN65"
+          ],
+          3,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYSPH05",
+            "3",
+            "BOYSPH60",
+            "4",
+            "BOYSPH61",
+            "6",
+            "BOYSPH62",
+            "6,3",
+            "BOYSPH62",
+            "1,3,1,3,1",
+            "BOYSPH65",
+            "3,4,3",
+            "BOYSPH66",
+            "4,3,4",
+            "BOYSPH67",
+            "2,6",
+            "BOYSPH68",
+            "6,2",
+            "BOYSPH69",
+            "2,6,2",
+            "BOYSPH70",
+            "6,2,6",
+            "BOYSPH71",
+            "3,4",
+            "BOYSPH74",
+            "4,3",
+            "BOYSPH75",
+            "1,11",
+            "BOYSPH76",
+            "3,1",
+            "BOYSPH78",
+            "BOYSPH01"
+          ],
+          4,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYPIL60",
+            "4",
+            "BOYPIL61",
+            "6",
+            "BOYPIL62",
+            "6,3",
+            "BOYPIL62",
+            "6,3,6",
+            "BOYPIL62",
+            "2",
+            "BOYPIL63",
+            "11",
+            "BOYPIL64",
+            "7",
+            "BOYPIL65",
+            "3,4,3",
+            "BOYPIL66",
+            "4,3,4",
+            "BOYPIL67",
+            "2,6",
+            "BOYPIL68",
+            "6,2",
+            "BOYPIL69",
+            "2,6,2",
+            "BOYPIL70",
+            "6,2,6",
+            "BOYPIL71",
+            "2,3,2",
+            "BOYPIL72",
+            "3,1",
+            ["match", ["get", "COLPAT"], "2", "BOYPIL73", "BOYPIL76"],
+            "3,4",
+            "BOYPIL74",
+            "4,3",
+            "BOYPIL75",
+            "4,1",
+            "BOYPIL77",
+            "3,1,3,1",
+            "BOYPIL78",
+            "4,1,3,1",
+            "BOYPIL79",
+            "3,6",
+            "BOYPIL80",
+            "1,11",
+            "BOYPIL81",
+            "BOYPIL01"
+          ],
+          5,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "11,1,11,1",
+            "BOYSPR04",
+            "1",
+            "BOYSPR05",
+            "3",
+            "BOYSPR60",
+            "4",
+            "BOYSPR61",
+            "6",
+            "BOYSPR62",
+            "6,3",
+            "BOYSPR62",
+            "6,3,6",
+            "BOYSPR62",
+            "3,1,3",
+            "BOYSPR65",
+            "2,6",
+            "BOYSPR68",
+            "6,2",
+            "BOYSPR69",
+            "2,6,2",
+            "BOYSPR70",
+            "6,2,6",
+            "BOYSPR71",
+            "2,3,2",
+            "BOYSPR72",
+            "BOYSPR01"
+          ],
+          6,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "2",
+            "BOYBAR60",
+            "4",
+            "BOYBAR61",
+            "6",
+            "BOYBAR62",
+            "6,3",
+            "BOYBAR62",
+            "BOYBAR01"
+          ],
+          7,
+          "BOYSUP01",
+          8,
+          "BOYSPR01",
+          ""
+        ],
+        "icon-keep-upright": true,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYINB",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BOYISD_base_merged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "bottom",
+        "icon-image": [
+          "match",
+          ["get", "BOYSHP"],
+          1,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYCON01",
+            "3",
+            "BOYCON60",
+            "4",
+            "BOYCON61",
+            "6",
+            "BOYCON62",
+            "6,3",
+            "BOYCON62",
+            "2,3,2",
+            "BOYCON63",
+            "2",
+            "BOYCON64",
+            "4,1,4,1,4",
+            "BOYCON65",
+            "3,4,3",
+            "BOYCON66",
+            "4,3,4",
+            "BOYCON67",
+            "4,3",
+            "BOYCON68",
+            "2,6",
+            "BOYCON69",
+            "6,2",
+            "BOYCON70",
+            "2,6,2",
+            "BOYCON71",
+            "6,2,6",
+            "BOYCON72",
+            "4,1",
+            "BOYCON73",
+            "1,11",
+            "BOYCON77",
+            "3,1",
+            "BOYCON78",
+            "3,4",
+            "BOYCON79",
+            "1,11,1",
+            "BOYCON80",
+            "5,3,1,5",
+            "BOYCON81",
+            "BOYCON01"
+          ],
+          2,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYCAN60",
+            "4",
+            "BOYCAN61",
+            "1",
+            "BOYCAN62",
+            "6",
+            "BOYCAN63",
+            "6,3",
+            "BOYCAN63",
+            "2",
+            "BOYCAN64",
+            "2,6",
+            "BOYCAN68",
+            "6,2",
+            "BOYCAN69",
+            "2,6,2",
+            "BOYCAN70",
+            "6,2,6",
+            "BOYCAN71",
+            "3,4,3",
+            "BOYCAN73",
+            "1,3",
+            "BOYCAN74",
+            "3,4",
+            "BOYCAN75",
+            "2,3,2",
+            "BOYCAN76",
+            "1,11",
+            "BOYCAN77",
+            "1,11,1",
+            "BOYCAN78",
+            "11",
+            "BOYCAN79",
+            "3,1",
+            "BOYCAN80",
+            "11,1",
+            "BOYCAN81",
+            "3,1,3,1,3",
+            "BOYCAN82",
+            "3,1,3,1",
+            "BOYCAN83",
+            "BOYCAN65"
+          ],
+          3,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYSPH05",
+            "3",
+            "BOYSPH60",
+            "4",
+            "BOYSPH61",
+            "6",
+            "BOYSPH62",
+            "6,3",
+            "BOYSPH62",
+            "1,3,1,3,1",
+            "BOYSPH65",
+            "3,4,3",
+            "BOYSPH66",
+            "4,3,4",
+            "BOYSPH67",
+            "2,6",
+            "BOYSPH68",
+            "6,2",
+            "BOYSPH69",
+            "2,6,2",
+            "BOYSPH70",
+            "6,2,6",
+            "BOYSPH71",
+            "3,4",
+            "BOYSPH74",
+            "4,3",
+            "BOYSPH75",
+            "1,11",
+            "BOYSPH76",
+            "3,1",
+            "BOYSPH78",
+            "BOYSPH01"
+          ],
+          4,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYPIL60",
+            "4",
+            "BOYPIL61",
+            "6",
+            "BOYPIL62",
+            "6,3",
+            "BOYPIL62",
+            "6,3,6",
+            "BOYPIL62",
+            "2",
+            "BOYPIL63",
+            "11",
+            "BOYPIL64",
+            "7",
+            "BOYPIL65",
+            "3,4,3",
+            "BOYPIL66",
+            "4,3,4",
+            "BOYPIL67",
+            "2,6",
+            "BOYPIL68",
+            "6,2",
+            "BOYPIL69",
+            "2,6,2",
+            "BOYPIL70",
+            "6,2,6",
+            "BOYPIL71",
+            "2,3,2",
+            "BOYPIL72",
+            "3,1",
+            ["match", ["get", "COLPAT"], "2", "BOYPIL73", "BOYPIL76"],
+            "3,4",
+            "BOYPIL74",
+            "4,3",
+            "BOYPIL75",
+            "4,1",
+            "BOYPIL77",
+            "3,1,3,1",
+            "BOYPIL78",
+            "4,1,3,1",
+            "BOYPIL79",
+            "3,6",
+            "BOYPIL80",
+            "1,11",
+            "BOYPIL81",
+            "BOYPIL01"
+          ],
+          5,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "11,1,11,1",
+            "BOYSPR04",
+            "1",
+            "BOYSPR05",
+            "3",
+            "BOYSPR60",
+            "4",
+            "BOYSPR61",
+            "6",
+            "BOYSPR62",
+            "6,3",
+            "BOYSPR62",
+            "6,3,6",
+            "BOYSPR62",
+            "3,1,3",
+            "BOYSPR65",
+            "2,6",
+            "BOYSPR68",
+            "6,2",
+            "BOYSPR69",
+            "2,6,2",
+            "BOYSPR70",
+            "6,2,6",
+            "BOYSPR71",
+            "2,3,2",
+            "BOYSPR72",
+            "BOYSPR01"
+          ],
+          6,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "2",
+            "BOYBAR60",
+            "4",
+            "BOYBAR61",
+            "6",
+            "BOYBAR62",
+            "6,3",
+            "BOYBAR62",
+            "BOYBAR01"
+          ],
+          7,
+          "BOYSUP01",
+          8,
+          "BOYSPR01",
+          ""
+        ],
+        "icon-keep-upright": true,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYISD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BOYLAT_base_merged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "bottom",
+        "icon-image": [
+          "match",
+          ["get", "BOYSHP"],
+          1,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYCON01",
+            "3",
+            "BOYCON60",
+            "4",
+            "BOYCON61",
+            "6",
+            "BOYCON62",
+            "6,3",
+            "BOYCON62",
+            "2,3,2",
+            "BOYCON63",
+            "2",
+            "BOYCON64",
+            "4,1,4,1,4",
+            "BOYCON65",
+            "3,4,3",
+            "BOYCON66",
+            "4,3,4",
+            "BOYCON67",
+            "4,3",
+            "BOYCON68",
+            "2,6",
+            "BOYCON69",
+            "6,2",
+            "BOYCON70",
+            "2,6,2",
+            "BOYCON71",
+            "6,2,6",
+            "BOYCON72",
+            "4,1",
+            "BOYCON73",
+            "1,11",
+            "BOYCON77",
+            "3,1",
+            "BOYCON78",
+            "3,4",
+            "BOYCON79",
+            "1,11,1",
+            "BOYCON80",
+            "5,3,1,5",
+            "BOYCON81",
+            "BOYCON01"
+          ],
+          2,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYCAN60",
+            "4",
+            "BOYCAN61",
+            "1",
+            "BOYCAN62",
+            "6",
+            "BOYCAN63",
+            "6,3",
+            "BOYCAN63",
+            "2",
+            "BOYCAN64",
+            "2,6",
+            "BOYCAN68",
+            "6,2",
+            "BOYCAN69",
+            "2,6,2",
+            "BOYCAN70",
+            "6,2,6",
+            "BOYCAN71",
+            "3,4,3",
+            "BOYCAN73",
+            "1,3",
+            "BOYCAN74",
+            "3,4",
+            "BOYCAN75",
+            "2,3,2",
+            "BOYCAN76",
+            "1,11",
+            "BOYCAN77",
+            "1,11,1",
+            "BOYCAN78",
+            "11",
+            "BOYCAN79",
+            "3,1",
+            "BOYCAN80",
+            "11,1",
+            "BOYCAN81",
+            "3,1,3,1,3",
+            "BOYCAN82",
+            "3,1,3,1",
+            "BOYCAN83",
+            "BOYCAN65"
+          ],
+          3,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYSPH05",
+            "3",
+            "BOYSPH60",
+            "4",
+            "BOYSPH61",
+            "6",
+            "BOYSPH62",
+            "6,3",
+            "BOYSPH62",
+            "1,3,1,3,1",
+            "BOYSPH65",
+            "3,4,3",
+            "BOYSPH66",
+            "4,3,4",
+            "BOYSPH67",
+            "2,6",
+            "BOYSPH68",
+            "6,2",
+            "BOYSPH69",
+            "2,6,2",
+            "BOYSPH70",
+            "6,2,6",
+            "BOYSPH71",
+            "3,4",
+            "BOYSPH74",
+            "4,3",
+            "BOYSPH75",
+            "1,11",
+            "BOYSPH76",
+            "3,1",
+            "BOYSPH78",
+            "BOYSPH01"
+          ],
+          4,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYPIL60",
+            "4",
+            "BOYPIL61",
+            "6",
+            "BOYPIL62",
+            "6,3",
+            "BOYPIL62",
+            "6,3,6",
+            "BOYPIL62",
+            "2",
+            "BOYPIL63",
+            "11",
+            "BOYPIL64",
+            "7",
+            "BOYPIL65",
+            "3,4,3",
+            "BOYPIL66",
+            "4,3,4",
+            "BOYPIL67",
+            "2,6",
+            "BOYPIL68",
+            "6,2",
+            "BOYPIL69",
+            "2,6,2",
+            "BOYPIL70",
+            "6,2,6",
+            "BOYPIL71",
+            "2,3,2",
+            "BOYPIL72",
+            "3,1",
+            ["match", ["get", "COLPAT"], "2", "BOYPIL73", "BOYPIL76"],
+            "3,4",
+            "BOYPIL74",
+            "4,3",
+            "BOYPIL75",
+            "4,1",
+            "BOYPIL77",
+            "3,1,3,1",
+            "BOYPIL78",
+            "4,1,3,1",
+            "BOYPIL79",
+            "3,6",
+            "BOYPIL80",
+            "1,11",
+            "BOYPIL81",
+            "BOYPIL01"
+          ],
+          5,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "11,1,11,1",
+            "BOYSPR04",
+            "1",
+            "BOYSPR05",
+            "3",
+            "BOYSPR60",
+            "4",
+            "BOYSPR61",
+            "6",
+            "BOYSPR62",
+            "6,3",
+            "BOYSPR62",
+            "6,3,6",
+            "BOYSPR62",
+            "3,1,3",
+            "BOYSPR65",
+            "2,6",
+            "BOYSPR68",
+            "6,2",
+            "BOYSPR69",
+            "2,6,2",
+            "BOYSPR70",
+            "6,2,6",
+            "BOYSPR71",
+            "2,3,2",
+            "BOYSPR72",
+            "BOYSPR01"
+          ],
+          6,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "2",
+            "BOYBAR60",
+            "4",
+            "BOYBAR61",
+            "6",
+            "BOYBAR62",
+            "6,3",
+            "BOYBAR62",
+            "BOYBAR01"
+          ],
+          7,
+          "BOYSUP01",
+          8,
+          "BOYSPR01",
+          ""
+        ],
+        "icon-keep-upright": true,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYLAT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BOYSAW_base_merged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "bottom",
+        "icon-image": [
+          "match",
+          ["get", "BOYSHP"],
+          1,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYCON01",
+            "3",
+            "BOYCON60",
+            "4",
+            "BOYCON61",
+            "6",
+            "BOYCON62",
+            "6,3",
+            "BOYCON62",
+            "2,3,2",
+            "BOYCON63",
+            "2",
+            "BOYCON64",
+            "4,1,4,1,4",
+            "BOYCON65",
+            "3,4,3",
+            "BOYCON66",
+            "4,3,4",
+            "BOYCON67",
+            "4,3",
+            "BOYCON68",
+            "2,6",
+            "BOYCON69",
+            "6,2",
+            "BOYCON70",
+            "2,6,2",
+            "BOYCON71",
+            "6,2,6",
+            "BOYCON72",
+            "4,1",
+            "BOYCON73",
+            "1,11",
+            "BOYCON77",
+            "3,1",
+            "BOYCON78",
+            "3,4",
+            "BOYCON79",
+            "1,11,1",
+            "BOYCON80",
+            "5,3,1,5",
+            "BOYCON81",
+            "BOYCON01"
+          ],
+          2,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYCAN60",
+            "4",
+            "BOYCAN61",
+            "1",
+            "BOYCAN62",
+            "6",
+            "BOYCAN63",
+            "6,3",
+            "BOYCAN63",
+            "2",
+            "BOYCAN64",
+            "2,6",
+            "BOYCAN68",
+            "6,2",
+            "BOYCAN69",
+            "2,6,2",
+            "BOYCAN70",
+            "6,2,6",
+            "BOYCAN71",
+            "3,4,3",
+            "BOYCAN73",
+            "1,3",
+            "BOYCAN74",
+            "3,4",
+            "BOYCAN75",
+            "2,3,2",
+            "BOYCAN76",
+            "1,11",
+            "BOYCAN77",
+            "1,11,1",
+            "BOYCAN78",
+            "11",
+            "BOYCAN79",
+            "3,1",
+            "BOYCAN80",
+            "11,1",
+            "BOYCAN81",
+            "3,1,3,1,3",
+            "BOYCAN82",
+            "3,1,3,1",
+            "BOYCAN83",
+            "BOYCAN65"
+          ],
+          3,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYSPH05",
+            "3",
+            "BOYSPH60",
+            "4",
+            "BOYSPH61",
+            "6",
+            "BOYSPH62",
+            "6,3",
+            "BOYSPH62",
+            "1,3,1,3,1",
+            "BOYSPH65",
+            "3,4,3",
+            "BOYSPH66",
+            "4,3,4",
+            "BOYSPH67",
+            "2,6",
+            "BOYSPH68",
+            "6,2",
+            "BOYSPH69",
+            "2,6,2",
+            "BOYSPH70",
+            "6,2,6",
+            "BOYSPH71",
+            "3,4",
+            "BOYSPH74",
+            "4,3",
+            "BOYSPH75",
+            "1,11",
+            "BOYSPH76",
+            "3,1",
+            "BOYSPH78",
+            "BOYSPH01"
+          ],
+          4,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYPIL60",
+            "4",
+            "BOYPIL61",
+            "6",
+            "BOYPIL62",
+            "6,3",
+            "BOYPIL62",
+            "6,3,6",
+            "BOYPIL62",
+            "2",
+            "BOYPIL63",
+            "11",
+            "BOYPIL64",
+            "7",
+            "BOYPIL65",
+            "3,4,3",
+            "BOYPIL66",
+            "4,3,4",
+            "BOYPIL67",
+            "2,6",
+            "BOYPIL68",
+            "6,2",
+            "BOYPIL69",
+            "2,6,2",
+            "BOYPIL70",
+            "6,2,6",
+            "BOYPIL71",
+            "2,3,2",
+            "BOYPIL72",
+            "3,1",
+            ["match", ["get", "COLPAT"], "2", "BOYPIL73", "BOYPIL76"],
+            "3,4",
+            "BOYPIL74",
+            "4,3",
+            "BOYPIL75",
+            "4,1",
+            "BOYPIL77",
+            "3,1,3,1",
+            "BOYPIL78",
+            "4,1,3,1",
+            "BOYPIL79",
+            "3,6",
+            "BOYPIL80",
+            "1,11",
+            "BOYPIL81",
+            "BOYPIL01"
+          ],
+          5,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "11,1,11,1",
+            "BOYSPR04",
+            "1",
+            "BOYSPR05",
+            "3",
+            "BOYSPR60",
+            "4",
+            "BOYSPR61",
+            "6",
+            "BOYSPR62",
+            "6,3",
+            "BOYSPR62",
+            "6,3,6",
+            "BOYSPR62",
+            "3,1,3",
+            "BOYSPR65",
+            "2,6",
+            "BOYSPR68",
+            "6,2",
+            "BOYSPR69",
+            "2,6,2",
+            "BOYSPR70",
+            "6,2,6",
+            "BOYSPR71",
+            "2,3,2",
+            "BOYSPR72",
+            "BOYSPR01"
+          ],
+          6,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "2",
+            "BOYBAR60",
+            "4",
+            "BOYBAR61",
+            "6",
+            "BOYBAR62",
+            "6,3",
+            "BOYBAR62",
+            "BOYBAR01"
+          ],
+          7,
+          "BOYSUP01",
+          8,
+          "BOYSPR01",
+          ""
+        ],
+        "icon-keep-upright": true,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYSAW",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BOYSPP_base_merged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "bottom",
+        "icon-image": [
+          "match",
+          ["get", "BOYSHP"],
+          1,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYCON01",
+            "3",
+            "BOYCON60",
+            "4",
+            "BOYCON61",
+            "6",
+            "BOYCON62",
+            "6,3",
+            "BOYCON62",
+            "2,3,2",
+            "BOYCON63",
+            "2",
+            "BOYCON64",
+            "4,1,4,1,4",
+            "BOYCON65",
+            "3,4,3",
+            "BOYCON66",
+            "4,3,4",
+            "BOYCON67",
+            "4,3",
+            "BOYCON68",
+            "2,6",
+            "BOYCON69",
+            "6,2",
+            "BOYCON70",
+            "2,6,2",
+            "BOYCON71",
+            "6,2,6",
+            "BOYCON72",
+            "4,1",
+            "BOYCON73",
+            "1,11",
+            "BOYCON77",
+            "3,1",
+            "BOYCON78",
+            "3,4",
+            "BOYCON79",
+            "1,11,1",
+            "BOYCON80",
+            "5,3,1,5",
+            "BOYCON81",
+            "BOYCON01"
+          ],
+          2,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYCAN60",
+            "4",
+            "BOYCAN61",
+            "1",
+            "BOYCAN62",
+            "6",
+            "BOYCAN63",
+            "6,3",
+            "BOYCAN63",
+            "2",
+            "BOYCAN64",
+            "2,6",
+            "BOYCAN68",
+            "6,2",
+            "BOYCAN69",
+            "2,6,2",
+            "BOYCAN70",
+            "6,2,6",
+            "BOYCAN71",
+            "3,4,3",
+            "BOYCAN73",
+            "1,3",
+            "BOYCAN74",
+            "3,4",
+            "BOYCAN75",
+            "2,3,2",
+            "BOYCAN76",
+            "1,11",
+            "BOYCAN77",
+            "1,11,1",
+            "BOYCAN78",
+            "11",
+            "BOYCAN79",
+            "3,1",
+            "BOYCAN80",
+            "11,1",
+            "BOYCAN81",
+            "3,1,3,1,3",
+            "BOYCAN82",
+            "3,1,3,1",
+            "BOYCAN83",
+            "BOYCAN65"
+          ],
+          3,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "1",
+            "BOYSPH05",
+            "3",
+            "BOYSPH60",
+            "4",
+            "BOYSPH61",
+            "6",
+            "BOYSPH62",
+            "6,3",
+            "BOYSPH62",
+            "1,3,1,3,1",
+            "BOYSPH65",
+            "3,4,3",
+            "BOYSPH66",
+            "4,3,4",
+            "BOYSPH67",
+            "2,6",
+            "BOYSPH68",
+            "6,2",
+            "BOYSPH69",
+            "2,6,2",
+            "BOYSPH70",
+            "6,2,6",
+            "BOYSPH71",
+            "3,4",
+            "BOYSPH74",
+            "4,3",
+            "BOYSPH75",
+            "1,11",
+            "BOYSPH76",
+            "3,1",
+            "BOYSPH78",
+            "BOYSPH01"
+          ],
+          4,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "3",
+            "BOYPIL60",
+            "4",
+            "BOYPIL61",
+            "6",
+            "BOYPIL62",
+            "6,3",
+            "BOYPIL62",
+            "6,3,6",
+            "BOYPIL62",
+            "2",
+            "BOYPIL63",
+            "11",
+            "BOYPIL64",
+            "7",
+            "BOYPIL65",
+            "3,4,3",
+            "BOYPIL66",
+            "4,3,4",
+            "BOYPIL67",
+            "2,6",
+            "BOYPIL68",
+            "6,2",
+            "BOYPIL69",
+            "2,6,2",
+            "BOYPIL70",
+            "6,2,6",
+            "BOYPIL71",
+            "2,3,2",
+            "BOYPIL72",
+            "3,1",
+            ["match", ["get", "COLPAT"], "2", "BOYPIL73", "BOYPIL76"],
+            "3,4",
+            "BOYPIL74",
+            "4,3",
+            "BOYPIL75",
+            "4,1",
+            "BOYPIL77",
+            "3,1,3,1",
+            "BOYPIL78",
+            "4,1,3,1",
+            "BOYPIL79",
+            "3,6",
+            "BOYPIL80",
+            "1,11",
+            "BOYPIL81",
+            "BOYPIL01"
+          ],
+          5,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "11,1,11,1",
+            "BOYSPR04",
+            "1",
+            "BOYSPR05",
+            "3",
+            "BOYSPR60",
+            "4",
+            "BOYSPR61",
+            "6",
+            "BOYSPR62",
+            "6,3",
+            "BOYSPR62",
+            "6,3,6",
+            "BOYSPR62",
+            "3,1,3",
+            "BOYSPR65",
+            "2,6",
+            "BOYSPR68",
+            "6,2",
+            "BOYSPR69",
+            "2,6,2",
+            "BOYSPR70",
+            "6,2,6",
+            "BOYSPR71",
+            "2,3,2",
+            "BOYSPR72",
+            "BOYSPR01"
+          ],
+          6,
+          [
+            "match",
+            ["get", "COLOUR"],
+            "2",
+            "BOYBAR60",
+            "4",
+            "BOYBAR61",
+            "6",
+            "BOYBAR62",
+            "6,3",
+            "BOYBAR62",
+            "BOYBAR01"
+          ],
+          7,
+          "BOYSUP01",
+          8,
+          "BOYSPR01",
+          ""
+        ],
+        "icon-keep-upright": true,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYSPP",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BOYCAR_topmark_merged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "bottom",
+        "icon-offset": [6, -19],
+        "icon-image": [
+          "match",
+          ["get", "CATCAM"],
+          1,
+          "BOYCAR01",
+          2,
+          "BOYCAR02",
+          3,
+          "BOYCAR03",
+          4,
+          "BOYCAR04",
+          ""
+        ],
+        "icon-keep-upright": true,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYCAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "BOYLATmerged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "bottom",
+        "icon-offset": [4, -19],
+        "icon-image": ["match", ["get", "CATLAM"], 1, "BOYLAT24", 2, "BOYLAT13", ""],
+        "icon-keep-upright": true,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYLAT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "filter": ["any", ["==", "$type", "Point"]],
+      "id": "LIGHTS_merged_output",
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-anchor": "center",
+        "icon-image": "LIGHTS81",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.8, 14, 1.1],
+        "icon-keep-upright": false,
+        "symbol-placement": "point",
+        "visibility": "visible"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LIGHTS",
+      "minzoom": 8,
+      "maxzoom": 24,
+      "type": "symbol"
+    },
+    {
+      "id": "ecdis_WRECKS_symbol",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WRECKS",
+      "minzoom": 9,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "WRECKS01",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 9, 0.75, 15, 1],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "ecdis_UWTROC_symbol",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UWTROC",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "UWTROC03",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.7, 15, 0.95],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "ecdis_OBSTRN_symbol",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OBSTRN",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "OBSTRN01",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.75, 15, 1],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "ecdis_PILPNT_symbol",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PILPNT",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "PILPNT02",
+        "icon-size": 0.95,
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "ecdis_RTPBCN_symbol",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RTPBCN",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "RTPBCN02",
+        "icon-size": 0.95,
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "ecdis_FOGSIG_symbol",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FOGSIG",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "FOGSIG01",
+        "icon-size": 0.95,
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "ecdis_OFSPLF_symbol",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OFSPLF",
+      "minzoom": 8,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "OFSPLF01",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.85, 14, 1.1],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "ecdis_SISTAT_symbol",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SISTAT",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "SISTAT02",
+        "icon-size": 0.95,
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "auto_ACHARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "ACHARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_ACHARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "ACHARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_ACHARE_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "ACHARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "ACHARE02",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_ACHARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "ACHARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_ADMARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "ADMARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_ADMARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "ADMARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_ADMARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "ADMARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_ADMARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "ADMARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_BCNLAT_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BCNLAT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BCNLAT_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BCNLAT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BCNLAT_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BCNLAT",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "BCNLAT15",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BCNLAT_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BCNLAT",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_BCNSPP_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BCNSPP",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BCNSPP_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BCNSPP",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BCNSPP_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BCNSPP",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "BCNSPP13",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BCNSPP_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BCNSPP",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_BUISGL_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BUISGL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BUISGL_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BUISGL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BUISGL_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BUISGL",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "BUISGL01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_BUISGL_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BUISGL",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CANALS_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CANALS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#cfe8f5",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CANALS_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CANALS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CANALS_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CANALS",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CANALS_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CANALS",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CBLARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLARE_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "CBLARE51",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CBLOHD_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLOHD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLOHD_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLOHD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLOHD_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLOHD",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLOHD_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLOHD",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CBLSUB_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLSUB",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLSUB_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLSUB",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLSUB_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLSUB",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CBLSUB_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CBLSUB",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CGUSTA_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CGUSTA",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CGUSTA_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CGUSTA",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CGUSTA_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CGUSTA",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "CGUSTA02",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CGUSTA_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CGUSTA",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CONVYR_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CONVYR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CONVYR_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CONVYR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CONVYR_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CONVYR",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CONVYR_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CONVYR",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CONZNE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CONZNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#f0d3e6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CONZNE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CONZNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#a33b89",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CONZNE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CONZNE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CONZNE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CONZNE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CTNARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CTNARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#f0d3e6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CTNARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CTNARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#a33b89",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CTNARE_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CTNARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "CTNARE51",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CTNARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CTNARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CTSARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CTSARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CTSARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CTSARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CTSARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CTSARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CTSARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CTSARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_CURENT_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CURENT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CURENT_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CURENT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CURENT_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CURENT",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_CURENT_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "CURENT",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_DAYMAR_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DAYMAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DAYMAR_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DAYMAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DAYMAR_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DAYMAR",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DAYMAR_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DAYMAR",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_DISMAR_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DISMAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DISMAR_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DISMAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DISMAR_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DISMAR",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "DISMAR03",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DISMAR_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DISMAR",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_DMPGRD_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DMPGRD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DMPGRD_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DMPGRD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DMPGRD_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DMPGRD",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DMPGRD_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DMPGRD",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_DRGARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DRGARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#cfe8f5",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DRGARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DRGARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DRGARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DRGARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DRGARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DRGARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_DRYDOC_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DRYDOC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DRYDOC_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DRYDOC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DRYDOC_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DRYDOC",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DRYDOC_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DRYDOC",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_DYKCON_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DYKCON",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DYKCON_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DYKCON",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DYKCON_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DYKCON",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_DYKCON_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DYKCON",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_EXEZNE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "EXEZNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#f0d3e6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_EXEZNE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "EXEZNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#a33b89",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_EXEZNE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "EXEZNE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_EXEZNE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "EXEZNE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_FAIRWY_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FAIRWY",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#cfe8f5",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FAIRWY_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FAIRWY",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FAIRWY_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FAIRWY",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FAIRWY_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FAIRWY",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_FERYRT_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FERYRT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FERYRT_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FERYRT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FERYRT_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FERYRT",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FERYRT_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FERYRT",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_FNCLNE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FNCLNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FNCLNE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FNCLNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FNCLNE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FNCLNE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FNCLNE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FNCLNE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_FOGSIG_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FOGSIG",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FOGSIG_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FOGSIG",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FOGSIG_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FOGSIG",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "FOGSIG01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FOGSIG_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FOGSIG",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_FORSTC_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FORSTC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FORSTC_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FORSTC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FORSTC_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FORSTC",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "FORSTC01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_FORSTC_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "FORSTC",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_HRBFAC_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "HRBFAC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_HRBFAC_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "HRBFAC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_HRBFAC_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "HRBFAC",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "HRBFAC13",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_HRBFAC_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "HRBFAC",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_LAKARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LAKARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#cfe8f5",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LAKARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LAKARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LAKARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LAKARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LAKARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LAKARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_LNDELV_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDELV",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDELV_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDELV",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDELV_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDELV",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDELV_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDELV",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_LNDMRK_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDMRK",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDMRK_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDMRK",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDMRK_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDMRK",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDMRK_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDMRK",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_LNDRGN_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDRGN",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d9d2b6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDRGN_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDRGN",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDRGN_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDRGN",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_LNDRGN_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDRGN",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_MAGVAR_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MAGVAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MAGVAR_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MAGVAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MAGVAR_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MAGVAR",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "MAGVAR01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MAGVAR_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MAGVAR",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_MARCUL_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MARCUL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#cfe8f5",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MARCUL_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MARCUL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MARCUL_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MARCUL",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "MARCUL02",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MARCUL_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MARCUL",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_MIPARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MIPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#f0d3e6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MIPARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MIPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#a33b89",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MIPARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MIPARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MIPARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MIPARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_MORFAC_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MORFAC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MORFAC_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MORFAC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MORFAC_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MORFAC",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "MORFAC03",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_MORFAC_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "MORFAC",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_M_COVR_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_COVR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d7dde2",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_COVR_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_COVR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#697683",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_COVR_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_COVR",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_COVR_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_COVR",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_M_NPUB_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_NPUB",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d7dde2",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_NPUB_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_NPUB",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#697683",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_NPUB_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_NPUB",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_NPUB_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_NPUB",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_M_NSYS_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_NSYS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d7dde2",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_NSYS_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_NSYS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#697683",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_NSYS_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_NSYS",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_NSYS_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_NSYS",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_M_QUAL_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_QUAL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d7dde2",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_QUAL_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_QUAL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#697683",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_QUAL_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_QUAL",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_M_QUAL_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "M_QUAL",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_NAVLNE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "NAVLNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_NAVLNE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "NAVLNE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_NAVLNE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "NAVLNE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_NAVLNE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "NAVLNE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_OBSTRN_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OBSTRN",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_OBSTRN_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OBSTRN",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_OBSTRN_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OBSTRN",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "OBSTRN01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_OBSTRN_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OBSTRN",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_OFSPLF_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OFSPLF",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_OFSPLF_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OFSPLF",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_OFSPLF_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OFSPLF",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "OFSPLF01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_OFSPLF_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OFSPLF",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_PILPNT_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PILPNT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PILPNT_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PILPNT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PILPNT_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PILPNT",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "PILPNT02",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PILPNT_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PILPNT",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_PIPARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_PIPOHD_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPOHD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPOHD_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPOHD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPOHD_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPOHD",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPOHD_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPOHD",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_PIPSOL_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPSOL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPSOL_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPSOL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPSOL_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPSOL",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PIPSOL_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PIPSOL",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_PYLONS_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PYLONS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PYLONS_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PYLONS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PYLONS_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PYLONS",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_PYLONS_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "PYLONS",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_RDOSTA_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RDOSTA",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RDOSTA_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RDOSTA",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RDOSTA_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RDOSTA",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "RDOSTA02",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RDOSTA_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RDOSTA",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_RECTRC_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RECTRC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RECTRC_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RECTRC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RECTRC_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RECTRC",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RECTRC_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RECTRC",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_RETRFL_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RETRFL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RETRFL_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RETRFL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RETRFL_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RETRFL",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "RETRFL01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RETRFL_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RETRFL",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_RIVERS_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RIVERS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#cfe8f5",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RIVERS_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RIVERS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RIVERS_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RIVERS",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RIVERS_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RIVERS",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_RTPBCN_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RTPBCN",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RTPBCN_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RTPBCN",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RTPBCN_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RTPBCN",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "RTPBCN02",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RTPBCN_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RTPBCN",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_RUNWAY_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RUNWAY",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RUNWAY_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RUNWAY",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RUNWAY_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RUNWAY",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_RUNWAY_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "RUNWAY",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_SBDARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SBDARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SBDARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SBDARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SBDARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SBDARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SBDARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SBDARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_SILTNK_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SILTNK",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SILTNK_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SILTNK",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SILTNK_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SILTNK",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SILTNK_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SILTNK",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_SISTAW_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SISTAW",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SISTAW_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SISTAW",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SISTAW_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SISTAW",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SISTAW_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SISTAW",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_SLOGRD_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLOGRD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d9d2b6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SLOGRD_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLOGRD",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SLOGRD_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLOGRD",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SLOGRD_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLOGRD",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_SLOTOP_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLOTOP",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SLOTOP_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLOTOP",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SLOTOP_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLOTOP",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SLOTOP_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SLOTOP",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_SMCFAC_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SMCFAC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SMCFAC_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SMCFAC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SMCFAC_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SMCFAC",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "SMCFAC02",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_SMCFAC_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SMCFAC",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_TESARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TESARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#f0d3e6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TESARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TESARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#a33b89",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TESARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TESARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TESARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TESARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_TOPMAR_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TOPMAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TOPMAR_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TOPMAR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TOPMAR_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TOPMAR",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "TOPMAR01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TOPMAR_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TOPMAR",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_TSSBND_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSSBND",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#f0d3e6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TSSBND_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSSBND",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#a33b89",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TSSBND_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSSBND",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TSSBND_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSSBND",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_TSSLPT_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSSLPT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#f0d3e6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TSSLPT_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSSLPT",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#a33b89",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TSSLPT_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSSLPT",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TSSLPT_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TSSLPT",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_TUNNEL_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TUNNEL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TUNNEL_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TUNNEL",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TUNNEL_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TUNNEL",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_TUNNEL_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "TUNNEL",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_UNSARE_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UNSARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d9d2b6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_UNSARE_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UNSARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_UNSARE_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UNSARE",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_UNSARE_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UNSARE",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_UWTROC_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UWTROC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_UWTROC_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UWTROC",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_UWTROC_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UWTROC",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "UWTROC03",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_UWTROC_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "UWTROC",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_VEGATN_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "VEGATN",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#d9d2b6",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_VEGATN_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "VEGATN",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_VEGATN_point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "VEGATN",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.2],
+        "circle-color": "#4f5b66",
+        "circle-stroke-color": "#f8fbff",
+        "circle-stroke-width": 0.8
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_VEGATN_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "VEGATN",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_WATTUR_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WATTUR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WATTUR_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WATTUR",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WATTUR_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WATTUR",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "WATTUR02",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WATTUR_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WATTUR",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_WEDKLP_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WEDKLP",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WEDKLP_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WEDKLP",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WEDKLP_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WEDKLP",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "WEDKLP03",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WEDKLP_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WEDKLP",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "auto_WRECKS_fill",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WRECKS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "#ddd7c7",
+        "fill-opacity": 0.38
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WRECKS_line",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WRECKS",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["any", ["==", "$type", "LineString"], ["==", "$type", "Polygon"]],
+      "paint": {
+        "line-color": "#6f7780",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8, 16, 1.4],
+        "line-opacity": 0.85
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WRECKS_icon",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WRECKS",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": ["==", "$type", "Point"],
+      "layout": {
+        "icon-image": "WRECKS01",
+        "icon-size": 0.9,
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "auto_WRECKS_label",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WRECKS",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "NOBJNM"], ""],
+        "text-font": ["Roboto Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 16, 12],
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "visibility": "none"
+      },
+      "paint": {
+        "text-color": "#2d3a43",
+        "text-halo-color": "#f7fbff",
+        "text-halo-width": 1
+      }
+    }
+  ]
+}

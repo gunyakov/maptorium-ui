@@ -1,0 +1,129 @@
+{
+  "layers": [
+    {
+      "filter": ["any", ["==", "$type", "Polygon"]],
+      "id": "SEAARE_fill_merged_output",
+      "paint": {
+        "fill-color": "#ffffff"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "SEAARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill"
+    },
+    {
+      "id": "land-area",
+      "type": "fill",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "LNDARE",
+      "paint": { "fill-color": "#F3E3B6" }
+    },
+    {
+      "filter": ["all", ["==", "$type", "Polygon"], ["==", "DRVAL1", 0.0], ["==", "DRVAL2", 0.0]],
+      "id": "DEPARE_fill_0_merged_output",
+      "paint": {
+        "fill-color": "#83b295"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill"
+    },
+    {
+      "filter": ["all", ["==", "$type", "Polygon"], ["<=", "DRVAL1", 9.1]],
+      "id": "DEPARE_fill_1_merged_output",
+      "paint": {
+        "fill-color": "#5C96D8"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill"
+    },
+    {
+      "filter": ["all", ["==", "$type", "Polygon"], ["<=", "DRVAL1", 18.2]],
+      "id": "DEPARE_fill_2_merged_output",
+      "paint": {
+        "fill-color": "#78BBF6"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill"
+    },
+    {
+      "filter": ["all", ["==", "$type", "Polygon"], ["<=", "DRVAL1", 27.3]],
+      "id": "DEPARE_fill_3_merged_output",
+      "paint": {
+        "fill-color": "#BDDEFD"
+      },
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPARE",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "type": "fill"
+    },
+    {
+      "id": "hazards-wrecks",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "WRECKS",
+      "layout": {
+        "icon-image": "wreck-icon",
+        "icon-size": 0.8
+      }
+    },
+    {
+      "id": "hazards-obstructions-point",
+      "type": "circle",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OBSTRN",
+      "filter": ["==", "$type", "Point"],
+      "paint": {
+        "circle-radius": 4,
+        "circle-color": "#FF0000",
+        "circle-stroke-width": 1,
+        "circle-stroke-color": "#000000"
+      }
+    },
+    {
+      "id": "hazards-obstructions-polygon",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "OBSTRN",
+      "filter": ["all", ["==", "$type", "Polygon"], ["==", "OBJL", 86]],
+      "paint": {
+        "line-color": "#FF0000",
+        "line-opacity": 0.5,
+        "line-width": 1,
+        "line-dasharray": [2, 2]
+      }
+    },
+    {
+      "id": "depth-contours",
+      "type": "line",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "DEPCNT",
+      "paint": {
+        "line-color": "#000000",
+        "line-width": 0.5,
+        "line-opacity": 0.3
+      }
+    },
+    {
+      "id": "navigation-aids",
+      "type": "symbol",
+      "source": "openmaptiles_map_ecdis_nautical",
+      "source-layer": "BOYSPP",
+      "layout": {
+        "icon-image": "BOYSPP11",
+        "text-field": ["get", "OBJNAM"],
+        "text-size": 10
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
     <LayersMenu />
     <ViewMenu />
     <GPSMenu />
+    <SeaMenu />
     <HelpMenu />
   </div>
 </template>
@@ -16,5 +17,6 @@ import MapsMenu from './menu/MapsMenu.vue';
 import LayersMenu from './menu/LayersMenu.vue';
 import ViewMenu from './menu/ViewMenu.vue';
 import GPSMenu from './menu/GPSMenu.vue';
+import SeaMenu from './menu/SeaMenu.vue';
 import HelpMenu from './menu/HelpMenu.vue';
 </script>

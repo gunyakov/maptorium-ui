@@ -30,6 +30,8 @@ export const useMapsList = () => {
   const layersStore = useMapLayersStore();
   //Get from persistent storage current base map
   currentBaseMap.value = layersStore.baseLayer;
+  console.log('Current base map:', currentBaseMap.value);
+  console.log('Current overlay layers:', layersStore.overlayLayers);
   //------------------------------------------------------------------------
   //Get full maps list from server
   //------------------------------------------------------------------------
@@ -110,6 +112,7 @@ export const useMapsList = () => {
     if (index == -1) return false;
     layers.value.splice(index, 1);
     layersStore.removeOverlayLayer(layerID);
+    console.log('Current overlay layers:', layersStore.overlayLayers);
     return true;
   };
 
@@ -124,6 +127,7 @@ export const useMapsList = () => {
       layers.value.splice(index, 1);
       layersStore.removeOverlayLayer(layerID);
     }
+    console.log('Current overlay layers:', layersStore.overlayLayers);
   };
 
   const isLayer = (layerID: string | undefined) => {

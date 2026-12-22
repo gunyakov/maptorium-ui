@@ -11,6 +11,7 @@ import POIBackupImportFile from 'src/components/dialogs/POIBackupImportFile.vue'
 import POIBackupConflict from 'src/components/dialogs/POIBackupConflict.vue';
 import AboutDialog from 'src/components/dialogs/AboutDialog.vue';
 import HelpDialog from 'src/components/dialogs/HelpDialog.vue';
+import SeaRouteSearch from 'src/components/dialogs/SeaRouteSearch.vue';
 import type { Component } from 'vue';
 
 export enum ModalsList {
@@ -27,6 +28,7 @@ export enum ModalsList {
   FileTree = 'filesystem_tree',
   HelpAbout = 'help.about',
   HelpMain = 'help.main',
+  SeaRouteSearch = 'sea.route_search',
 }
 
 type DialogPayload = Record<string, unknown>;
@@ -49,6 +51,7 @@ const modalRegistry: Record<ModalsList, ModalConfig> = {
   [ModalsList.FileTree]: { component: FileSystemTree },
   [ModalsList.HelpAbout]: { component: AboutDialog },
   [ModalsList.HelpMain]: { component: HelpDialog },
+  [ModalsList.SeaRouteSearch]: { component: SeaRouteSearch },
 };
 
 export const useDialogs = () => {

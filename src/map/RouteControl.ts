@@ -5,6 +5,7 @@ import { usePOIStore } from 'src/stores/poi';
 import { useSettingsStore } from 'src/stores/settings';
 import { useRouteHoverMeasure } from 'src/composables/useRouteHoverMeasure';
 import Routes from 'src/API/Routes';
+import socket from 'src/API/Socket';
 import { DistanceUnits } from 'src/enum';
 import { ref } from 'vue';
 import type { GPSCoords } from 'src/interface';
@@ -147,10 +148,20 @@ class RouteControl implements maplibregl.IControl {
   private _parseStoredBoolean(value: string | null): boolean | null {
     if (value == null) return null;
     const normalized = value.trim().toLowerCase();
-    if (normalized === '1' || normalized === 'true' || normalized === 'yes' || normalized === 'on') {
+    if (
+      normalized === '1' ||
+      normalized === 'true' ||
+      normalized === 'yes' ||
+      normalized === 'on'
+    ) {
       return true;
     }
-    if (normalized === '0' || normalized === 'false' || normalized === 'no' || normalized === 'off') {
+    if (
+      normalized === '0' ||
+      normalized === 'false' ||
+      normalized === 'no' ||
+      normalized === 'off'
+    ) {
       return false;
     }
     return null;
@@ -191,6 +202,14 @@ class RouteControl implements maplibregl.IControl {
     this._activeRoutePoints = points;
     this._refreshActiveRouteData();
     this._fitToRoute(points);
+  }
+
+  public addActiveRoutePoint(lat: number, lng: number) {
+    if (!this.onMap.value) return;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+    this._activeRoutePoints.push({ lat, lng });
+    this._refreshActiveRouteData();
   }
 
   public hide() {
@@ -297,64 +316,68 @@ class RouteControl implements maplibregl.IControl {
     }
 
     if (!this._map.getLayer(ROUTE_HISTORY_LAYER_MAIN_ID)) {
-      this._map.addLayer({
-        id: ROUTE_HISTORY_LAYER_MAIN_ID,
-        type: 'line',
-        source: ROUTE_HISTORY_SOURCE_ID,
-        paint: {
-          'line-color': [
-            'case',
-            ['==', ['get', 'routeID'], 0],
-            '#ff3b30',
-            this._poiStore?.style.polygonColor || '#3bb2d0',
-          ],
-          'line-width': [
-            'case',
-            ['==', ['get', 'routeID'], 0],
-            4,
-            2,
-          ],
-          'line-opacity': 1,
+      this._map.addLayer(
+        {
+          id: ROUTE_HISTORY_LAYER_MAIN_ID,
+          type: 'line',
+          source: ROUTE_HISTORY_SOURCE_ID,
+          paint: {
+            'line-color': [
+              'case',
+              ['==', ['get', 'routeID'], 0],
+              '#ff3b30',
+              this._poiStore?.style.polygonColor || '#3bb2d0',
+            ],
+            'line-width': ['case', ['==', ['get', 'routeID'], 0], 4, 2],
+            'line-opacity': 1,
+          },
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round',
+          },
         },
-        layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
-        },
-      }, beforeId);
+        beforeId,
+      );
     }
 
     if (!this._map.getLayer(ROUTE_HISTORY_LAYER_HOVER_OUTLINE_ID)) {
-      this._map.addLayer({
-        id: ROUTE_HISTORY_LAYER_HOVER_OUTLINE_ID,
-        type: 'line',
-        source: ROUTE_HISTORY_SOURCE_ID,
-        filter: ['==', 'routeID', NO_HOVER_ROUTE_ID],
-        paint: {
-          'line-color': '#ffffff',
-          'line-width': 6,
+      this._map.addLayer(
+        {
+          id: ROUTE_HISTORY_LAYER_HOVER_OUTLINE_ID,
+          type: 'line',
+          source: ROUTE_HISTORY_SOURCE_ID,
+          filter: ['==', 'routeID', NO_HOVER_ROUTE_ID],
+          paint: {
+            'line-color': '#ffffff',
+            'line-width': 6,
+          },
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round',
+          },
         },
-        layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
-        },
-      }, beforeId);
+        beforeId,
+      );
     }
 
     if (!this._map.getLayer(ROUTE_HISTORY_LAYER_HOVER_MAIN_ID)) {
-      this._map.addLayer({
-        id: ROUTE_HISTORY_LAYER_HOVER_MAIN_ID,
-        type: 'line',
-        source: ROUTE_HISTORY_SOURCE_ID,
-        filter: ['==', 'routeID', NO_HOVER_ROUTE_ID],
-        paint: {
-          'line-color': this._poiStore?.style.polygonColor || '#3bb2d0',
-          'line-width': 4,
+      this._map.addLayer(
+        {
+          id: ROUTE_HISTORY_LAYER_HOVER_MAIN_ID,
+          type: 'line',
+          source: ROUTE_HISTORY_SOURCE_ID,
+          filter: ['==', 'routeID', NO_HOVER_ROUTE_ID],
+          paint: {
+            'line-color': this._poiStore?.style.polygonColor || '#3bb2d0',
+            'line-width': 4,
+          },
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round',
+          },
         },
-        layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
-        },
-      }, beforeId);
+        beforeId,
+      );
     }
 
     this._setRouteHoverFilters(this._hoveredRouteID);
@@ -372,37 +395,43 @@ class RouteControl implements maplibregl.IControl {
     }
 
     if (!this._map.getLayer(ACTIVE_ROUTE_LAYER_OUTLINE_ID)) {
-      this._map.addLayer({
-        id: ACTIVE_ROUTE_LAYER_OUTLINE_ID,
-        type: 'line',
-        source: ACTIVE_ROUTE_SOURCE_ID,
-        paint: {
-          'line-color': '#ffffff',
-          'line-width': 8,
-          'line-opacity': 0.95,
+      this._map.addLayer(
+        {
+          id: ACTIVE_ROUTE_LAYER_OUTLINE_ID,
+          type: 'line',
+          source: ACTIVE_ROUTE_SOURCE_ID,
+          paint: {
+            'line-color': '#ffffff',
+            'line-width': 8,
+            'line-opacity': 0.95,
+          },
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round',
+          },
         },
-        layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
-        },
-      }, beforeId);
+        beforeId,
+      );
     }
 
     if (!this._map.getLayer(ACTIVE_ROUTE_LAYER_MAIN_ID)) {
-      this._map.addLayer({
-        id: ACTIVE_ROUTE_LAYER_MAIN_ID,
-        type: 'line',
-        source: ACTIVE_ROUTE_SOURCE_ID,
-        paint: {
-          'line-color': '#ff3b30',
-          'line-width': 4,
-          'line-opacity': 1,
+      this._map.addLayer(
+        {
+          id: ACTIVE_ROUTE_LAYER_MAIN_ID,
+          type: 'line',
+          source: ACTIVE_ROUTE_SOURCE_ID,
+          paint: {
+            'line-color': '#ff3b30',
+            'line-width': 4,
+            'line-opacity': 1,
+          },
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round',
+          },
         },
-        layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
-        },
-      }, beforeId);
+        beforeId,
+      );
     }
   }
 
@@ -522,5 +551,9 @@ class RouteControl implements maplibregl.IControl {
 }
 
 const routeControl = new RouteControl();
+
+socket.on('gps.routepoint', (data: { lat: number; lng: number }) => {
+  routeControl.addActiveRoutePoint(data.lat, data.lng);
+});
 
 export default routeControl;

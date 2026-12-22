@@ -3,6 +3,7 @@
     <div id="map" class="map-container"></div>
     <DrawMeasureOverlay />
     <RouteHoverMeasureOverlay />
+    <SeaRouteHoverOverlay />
     <GPSinfo />
     <CachedMapBar />
     <InfoBar />
@@ -17,6 +18,7 @@ import GPSinfo from 'src/components/GPSinfo.vue';
 import CachedMapBar from 'src/components/CachedMapBar.vue';
 import DrawMeasureOverlay from 'src/components/DrawMeasureOverlay.vue';
 import RouteHoverMeasureOverlay from 'src/components/RouteHoverMeasureOverlay.vue';
+import SeaRouteHoverOverlay from 'src/components/SeaRouteHoverOverlay.vue';
 import { useSettingsStore } from 'src/stores/settings';
 import Routes from 'src/API/Routes';
 import init from 'src/API/init';

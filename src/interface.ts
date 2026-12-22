@@ -19,6 +19,7 @@ export interface iMapItem {
   content: string;
   format: eMapFormat;
   submenu: string;
+  style?: Array<string>;
   storagePath?: string;
 }
 

@@ -155,6 +155,19 @@ export default {
   menu: {
     maps: 'Карты',
     layers: 'Слои',
+    sea: {
+      root: 'Море',
+      show_ports: 'Показать порты',
+      show_raw_route_mesh: 'Показать сырую сетку маршрутов',
+      search_route: 'Поиск маршрута',
+      clear: 'Очистить',
+      hover: {
+        from: 'Откуда',
+        to: 'Куда',
+        distance: 'Дистанция',
+        distance_nm: 'Дистанция (морские мили)',
+      },
+    },
     view: {
       root: 'Вид',
       dark_mode: 'Тёмный режим',
@@ -425,6 +438,31 @@ export default {
       poi_new_name: {
         title: 'Имя новой точки',
         descr: 'Введите имя точки в текущей GPS позиции.',
+      },
+    },
+    sea: {
+      route_search: {
+        title: 'Поиск морского маршрута',
+        from: 'Порт отправления',
+        via: 'Через',
+        channel_1: 'Ограничение канала 1',
+        channel_2: 'Ограничение канала 2',
+        to: 'Порт назначения',
+        via_options: {
+          none: 'Без промежуточной точки',
+          cape_town: 'Через Кейптаун',
+          panama_canal: 'Через Панамский канал',
+          suez_canal: 'Через Суэцкий канал',
+          magellan_channel: 'Через Магелланов пролив',
+          malaka_strait: 'Через Малаккский пролив',
+        },
+        channel_mode: {
+          force_use: 'Принудительно использовать',
+          force_except: 'Принудительно исключить',
+        },
+        errors: {
+          not_found: 'Морской маршрут для выбранных портов не найден.',
+        },
       },
     },
     poi_manager: {

@@ -38,7 +38,9 @@ class GPSMarker implements maplibregl.IControl {
     this._map.on('styledata', this._styleDataBoundHandler);
     this._map.on('movestart', this._moveStartBoundHandler);
     this._map.on('moveend', this._moveEndBoundHandler);
-    this._ensureMarkerLayer();
+    if (this._isStyleReady()) {
+      this._ensureMarkerLayer();
+    }
 
     return this._container;
   }
@@ -159,6 +161,7 @@ class GPSMarker implements maplibregl.IControl {
 
   private _ensureMarkerLayer(): maplibregl.GeoJSONSource | null {
     if (!this._map) return null;
+    if (!this._isStyleReady()) return null;
 
     let source = this._map.getSource(GPS_MARKER_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
 
@@ -189,6 +192,15 @@ class GPSMarker implements maplibregl.IControl {
     }
 
     return source;
+  }
+
+  private _isStyleReady(): boolean {
+    if (!this._map) return false;
+    const maybeMap = this._map as maplibregl.Map & { isStyleLoaded?: () => boolean };
+    if (typeof maybeMap.isStyleLoaded !== 'function') {
+      return true;
+    }
+    return maybeMap.isStyleLoaded();
   }
 
   private _getFirstSymbolLayerId(): string | undefined {

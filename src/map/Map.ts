@@ -1,7 +1,7 @@
 //--------------------------------------------------------------------------
 //Import stores and composables
 //--------------------------------------------------------------------------
-import { type SettingsStore, useSettingsStore } from 'src/stores/settings';
+import { useSettingsStore } from 'src/stores/settings';
 
 import { layerManipulator } from 'src/map/LayerManipulator';
 import { drawer } from 'src/map/Drawer';
@@ -9,6 +9,7 @@ import TileGrid from 'src/map/TileGrid';
 import CachedMap from 'src/map/CachedMap';
 import GPSMarker from 'src/map/GPSMarker';
 import RouteControl from 'src/map/RouteControl';
+import Searoute from 'src/map/Searoute';
 import { setInfoBarCoords, setInfoBarZoom } from 'src/composables/useInfoBar';
 //--------------------------------------------------------------------------
 //Map class to handle all nessesary functions
@@ -16,11 +17,9 @@ import { setInfoBarCoords, setInfoBarZoom } from 'src/composables/useInfoBar';
 class MaptoriumMap {
   private _map: maplibregl.Map | null = null;
   private _mapMoveCount: number = 0;
-  private _config: SettingsStore;
+  private _controlsAdded: boolean = false;
 
-  constructor() {
-    this._config = useSettingsStore();
-  }
+  constructor() {}
   /**
    * Map initialization
    */
@@ -29,12 +28,13 @@ class MaptoriumMap {
     // Initialize the map
     //------------------------------------------------------------------------
     if (!this._map) {
+      const config = useSettingsStore();
       //Alerts.info(stylePath);
       this._map = new maplibregl.Map({
         container: 'map', // container id
         style: 'json/style.json',
-        center: [this._config.lng, this._config.lat], // starting position [lng, lat]
-        zoom: this._config.zoom, // starting zoom,
+        center: [config.lng, config.lat], // starting position [lng, lat]
+        zoom: config.zoom, // starting zoom,
         attributionControl: false,
 
         transformRequest: (url: string, resourceType: string) => {
@@ -63,14 +63,44 @@ class MaptoriumMap {
         },
       });
 
+      this._map.addControl(layerManipulator, 'top-right');
       //---------------------------------------------------------------------------
       //Add layer manipulator control
       //---------------------------------------------------------------------------
-      setInfoBarCoords(this._config.lat, this._config.lng);
-      setInfoBarZoom(this._config.zoom);
+      setInfoBarCoords(config.lat, config.lng);
+      setInfoBarZoom(config.zoom);
 
       const syncProjection = () => {
         this.updateProjection();
+      };
+
+      const ensureControlsAdded = () => {
+        if (!this._map || this._controlsAdded) return;
+        const maybeMap = this._map as maplibregl.Map & { isStyleLoaded?: () => boolean };
+        if (typeof maybeMap.isStyleLoaded === 'function' && !maybeMap.isStyleLoaded()) {
+          return;
+        }
+
+        this._map.addControl(drawer, 'top-right');
+        this._map.addControl(TileGrid, 'top-right');
+        this._map.addControl(CachedMap, 'top-right');
+        this._map.addControl(RouteControl, 'top-right');
+        this._map.addControl(GPSMarker, 'top-right');
+        this._map.addControl(Searoute, 'top-right');
+        this._map.addControl(
+          new MaplibreInspect({
+            showMapPopup: true,
+            showMapPopupOnHover: false,
+            showInspectMapPopupOnHover: false,
+            popup: new maplibregl.Popup({
+              closeButton: false,
+              closeOnClick: false,
+            }),
+          }),
+        );
+        drawer.restoreSavedDrawings();
+
+        this._controlsAdded = true;
       };
 
       // Register projection sync before adding controls because some controls
@@ -78,22 +108,8 @@ class MaptoriumMap {
       this._map.on('style.load', syncProjection);
       this._map.on('styledata', syncProjection);
       this._map.on('load', syncProjection);
-      const maybeMap = this._map as maplibregl.Map & {
-        isStyleLoaded?: () => boolean;
-      };
-      if (typeof maybeMap.isStyleLoaded === 'function' && maybeMap.isStyleLoaded()) {
-        syncProjection();
-      }
-
-      this._map.addControl(layerManipulator, 'top-right');
-      this._map.addControl(drawer, 'top-right');
-      this._map.addControl(TileGrid, 'top-right');
-      this._map.addControl(CachedMap, 'top-right');
-      this._map.addControl(RouteControl, 'top-right');
-      this._map.addControl(GPSMarker, 'top-right');
-
-      drawer.restoreSavedDrawings();
-
+      this._map.on('style.load', ensureControlsAdded);
+      this._map.on('load', ensureControlsAdded);
       this._map.on('error', (e) => {
         console.log(e);
       });
@@ -105,18 +121,54 @@ class MaptoriumMap {
         this._mapMoveCount++;
         if (this._mapMoveCount > 2) {
           const coords = this._map?.getCenter();
-          this._config.lat = coords?.lat as number;
-          this._config.lng = coords?.lng as number;
-          this._config.zoom = this._map?.getZoom() as number;
-          setInfoBarZoom(this._config.zoom);
+          config.lat = coords?.lat as number;
+          config.lng = coords?.lng as number;
+          config.zoom = this._map?.getZoom() as number;
+          setInfoBarZoom(config.zoom);
         }
       });
+
+      const updateZoomInfo = () => {
+        if (!this._map) return;
+        setInfoBarZoom(this._map.getZoom());
+      };
+
+      const updateCoordsInfo = (lat: number, lng: number) => {
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+        setInfoBarCoords(lat, lng);
+      };
+
       this._map.on('mousemove', (e) => {
-        setInfoBarCoords(e.lngLat.lat, e.lngLat.lng);
+        // In globe/projection edge cases lngLat can be missing, so keep a fallback.
+        if (e.lngLat) {
+          updateCoordsInfo(e.lngLat.lat, e.lngLat.lng);
+          return;
+        }
+        if (!this._map) return;
+        const lngLat = this._map.unproject(e.point);
+        updateCoordsInfo(lngLat.lat, lngLat.lng);
       });
 
-      this._map.on('zoom', () => {
-        setInfoBarZoom(this._map?.getZoom() as number);
+      // Keep zoom indicator in sync for all interaction types.
+      this._map.on('zoom', updateZoomInfo);
+      this._map.on('zoomend', updateZoomInfo);
+      this._map.on('move', updateZoomInfo);
+      const maybeMap = this._map as maplibregl.Map & {
+        isStyleLoaded?: () => boolean;
+      };
+      if (typeof maybeMap.isStyleLoaded === 'function' && maybeMap.isStyleLoaded()) {
+        syncProjection();
+        ensureControlsAdded();
+      }
+
+      // Fallback for environments where map mouse events are not emitted reliably.
+      const canvas = this._map.getCanvas();
+      canvas.addEventListener('mousemove', (event: MouseEvent) => {
+        if (!this._map) return;
+        const rect = canvas.getBoundingClientRect();
+        const point = [event.clientX - rect.left, event.clientY - rect.top] as [number, number];
+        const lngLat = this._map.unproject(point);
+        updateCoordsInfo(lngLat.lat, lngLat.lng);
       });
 
       //
@@ -144,6 +196,7 @@ class MaptoriumMap {
       safeRemoveControl(CachedMap, 'cached map');
       safeRemoveControl(GPSMarker, 'gps marker');
       safeRemoveControl(RouteControl, 'route');
+      safeRemoveControl(Searoute, 'sea route');
       try {
         currentMap.remove();
       } catch (error) {
@@ -156,6 +209,7 @@ class MaptoriumMap {
       } finally {
         this._map = null;
         this._mapMoveCount = 0;
+        this._controlsAdded = false;
       }
     }
     this.init();

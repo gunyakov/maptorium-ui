@@ -146,6 +146,19 @@ export default {
   menu: {
     maps: 'Maps',
     layers: 'Layers',
+    sea: {
+      root: 'Sea',
+      show_ports: 'Show ports',
+      show_raw_route_mesh: 'Show raw route mesh',
+      search_route: 'Search route',
+      clear: 'Clear',
+      hover: {
+        from: 'From',
+        to: 'To',
+        distance: 'Distance',
+        distance_nm: 'Distance (nautical miles)',
+      },
+    },
     view: {
       root: 'View',
       dark_mode: 'Dark mode',
@@ -412,6 +425,31 @@ export default {
       poi_new_name: {
         title: 'New point name',
         descr: 'Enter name for point at current GPS position.',
+      },
+    },
+    sea: {
+      route_search: {
+        title: 'Sea Route Search',
+        from: 'Port from',
+        via: 'Via',
+        channel_1: 'Channel constraint 1',
+        channel_2: 'Channel constraint 2',
+        to: 'Destination port',
+        via_options: {
+          none: 'None',
+          cape_town: 'By Cape Town',
+          panama_canal: 'By Panama Canal',
+          suez_canal: 'By Suez Canal',
+          magellan_channel: 'By Magellan Strait',
+          malaka_strait: 'By Malaka Strait',
+        },
+        channel_mode: {
+          force_use: 'Force use',
+          force_except: 'Force except',
+        },
+        errors: {
+          not_found: 'No sea route found for selected ports.',
+        },
       },
     },
     poi_manager: {
