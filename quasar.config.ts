@@ -3,6 +3,11 @@
 
 import { defineConfig } from '#q-app/wrappers';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+
+// One version for server and UI: the server's Cargo.toml (this UI builds into ../maptorium).
+const serverCargo = readFileSync(new URL('../maptorium/Cargo.toml', import.meta.url), 'utf8');
+const appVersion = /^version = "([^"]+)"/m.exec(serverCargo)?.[1] ?? 'dev';
 
 export default defineConfig((ctx) => {
   return {
@@ -55,7 +60,7 @@ export default defineConfig((ctx) => {
 
       // publicPath: '/',
       // analyze: true,
-      // env: {},
+      env: { APP_VERSION: appVersion },
       // rawDefine: {}
       // ignorePublicFolder: true,
       // minify: false,

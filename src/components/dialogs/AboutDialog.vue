@@ -14,6 +14,12 @@
           </q-item>
           <q-item>
             <q-item-section>
+              <q-item-label caption>{{ t('dialog.help.about.version_label') }}</q-item-label>
+              <q-item-label>{{ appVersion }}</q-item-label>
+            </q-item-section>
+          </q-item>
+          <q-item>
+            <q-item-section>
               <q-item-label caption>{{ t('dialog.help.about.years_label') }}</q-item-label>
               <q-item-label>{{ t('dialog.help.about.years') }}</q-item-label>
             </q-item-section>
@@ -47,6 +53,7 @@ import { useI18n } from 'vue-i18n';
 import type { ModalsList } from 'src/composables/useDialogs';
 
 const { t } = useI18n();
+const appVersion = process.env.APP_VERSION;
 
 const props = defineProps<{
   modalName: ModalsList;

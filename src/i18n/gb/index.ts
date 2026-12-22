@@ -360,6 +360,7 @@ export default {
         description: 'Offline/online map application for working with maps, layers, POI and GPS.',
         app_name_label: 'Application',
         app_name: 'Maptorium',
+        version_label: 'Version',
         years_label: 'Years',
         years: '2020-2026',
         author_label: 'Author',

@@ -372,6 +372,7 @@ export default {
           'Оффлайн/онлайн картографическое приложение для работы с картами, слоями, POI и GPS.',
         app_name_label: 'Приложение',
         app_name: 'Maptorium',
+        version_label: 'Версия',
         years_label: 'Годы',
         years: '2020-2026',
         author_label: 'Автор',
