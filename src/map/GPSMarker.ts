@@ -84,13 +84,13 @@ class GPSMarker implements maplibregl.IControl {
    * @param dir - Direction to rotate marker
    */
   public update(lat: number, lng: number, dir?: number) {
+    // Keep the point even while the style loads: the styledata handler draws it then.
+    this._lastPoint = [lng, lat];
+    this._lastDirection = dir ?? 0;
     if (!this._map) return;
 
     const source = this._ensureMarkerLayer();
     if (!source) return;
-
-    this._lastPoint = [lng, lat];
-    this._lastDirection = dir ?? 0;
 
     source.setData(this._buildMarkerData(this._lastPoint, this._lastDirection));
   }
@@ -174,21 +174,19 @@ class GPSMarker implements maplibregl.IControl {
     }
 
     if (!this._map.getLayer(GPS_MARKER_LAYER_ID)) {
-      this._map.addLayer(
-        {
-          id: GPS_MARKER_LAYER_ID,
-          type: 'circle',
-          source: GPS_MARKER_SOURCE_ID,
-          paint: {
-            'circle-radius': 7,
-            'circle-color': '#007cbf',
-            'circle-stroke-width': 3,
-            'circle-stroke-color': '#FFFFFF',
-            'circle-opacity': 1,
-          },
+      // On top of everything: some styles (ArcGIS) draw water fills after their first labels.
+      this._map.addLayer({
+        id: GPS_MARKER_LAYER_ID,
+        type: 'circle',
+        source: GPS_MARKER_SOURCE_ID,
+        paint: {
+          'circle-radius': 7,
+          'circle-color': '#007cbf',
+          'circle-stroke-width': 3,
+          'circle-stroke-color': '#FFFFFF',
+          'circle-opacity': 1,
         },
-        this._getFirstSymbolLayerId(),
-      );
+      });
     }
 
     return source;
@@ -201,13 +199,6 @@ class GPSMarker implements maplibregl.IControl {
       return true;
     }
     return maybeMap.isStyleLoaded();
-  }
-
-  private _getFirstSymbolLayerId(): string | undefined {
-    if (!this._map) return undefined;
-    const layers = this._map.getStyle()?.layers;
-    if (!layers) return undefined;
-    return layers.find((layer) => layer.type === 'symbol')?.id;
   }
 
   private _removeMarkerLayer() {

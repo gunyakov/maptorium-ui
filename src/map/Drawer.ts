@@ -2059,18 +2059,11 @@ class Drawer implements maplibregl.IControl {
     }
   }
 
-  private _getFirstSymbolLayerId(): string | undefined {
-    if (!this._map) return undefined;
-    const layers = this._map.getStyle()?.layers;
-    if (!layers) return undefined;
-    return layers.find((layer) => layer.type === 'symbol')?.id;
-  }
-
   private _getPOIBeforeLayerId(): string | undefined {
     if (!this._map) return undefined;
     const routeAnchor = ROUTE_LAYER_ORDER_ANCHORS.find((layerId) => this._map?.getLayer(layerId));
     if (routeAnchor) return routeAnchor;
-    return this._getFirstSymbolLayerId();
+    return undefined;
   }
 
   private _syncPOILayersAndDataWithRetry(attempt = 0) {

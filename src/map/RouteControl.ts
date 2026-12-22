@@ -435,19 +435,12 @@ class RouteControl implements maplibregl.IControl {
     }
   }
 
-  private _getFirstSymbolLayerId(): string | undefined {
-    if (!this._map) return undefined;
-    const layers = this._map.getStyle()?.layers;
-    if (!layers) return undefined;
-    return layers.find((layer) => layer.type === 'symbol')?.id;
-  }
-
   private _getRouteBeforeLayerId(): string | undefined {
     if (!this._map) return undefined;
     if (this._map.getLayer(GPS_MARKER_LAYER_ID)) {
       return GPS_MARKER_LAYER_ID;
     }
-    return this._getFirstSymbolLayerId();
+    return undefined;
   }
 
   private _refreshRouteHistoryData() {
