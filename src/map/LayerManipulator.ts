@@ -461,7 +461,7 @@ class LayerManipulator implements maplibregl.IControl {
         pitch: 0,
         sources: {},
         sprite: `http://localhost/json/${spriteStyleID}/sprite`,
-        glyphs: 'fonts/{fontstack}/{range}.pbf',
+        glyphs: 'json/fonts/{fontstack}/{range}.pbf',
         layers: [
           {
             id: 'background',
@@ -475,7 +475,7 @@ class LayerManipulator implements maplibregl.IControl {
         //id: 'MAPTORIUM'
       };
       //If map is raster
-      if (this._baseMap?.format == eMapFormat.rasted) {
+      if (this._baseMap?.format == eMapFormat.raster) {
         //Set tile path for base raster layout
         mainStyle.sources['raster-source'] = {
           type: 'raster',
@@ -497,7 +497,7 @@ class LayerManipulator implements maplibregl.IControl {
       //const mapLayersStore = useMapLayersStore();
       //const hideWater = mapLayersStore.hideWaterPolygons;
       this._layers.forEach((item) => {
-        if (item.format == eMapFormat.rasted) {
+        if (item.format == eMapFormat.raster) {
           //Set tile path for base raster layout
           mainStyle.sources[`raster-source-${item.id}`] = {
             type: 'raster',

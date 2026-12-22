@@ -42,9 +42,17 @@ const urlList = {
   'gps.routelist': '/gps/routelist',
   'gps.routenew': '/gps/routenew',
   'gps.route': '/gps/route',
-  'gps.list': '/gps/list',
   'cached.poi': '/map/cached/poi',
-  'poi:full_list': '/poi',
+  'poi.list': '/poi',
+  'poi.sync': '/poi/sync',
+  'auth.state': '/auth/state',
+  'auth.setup': '/auth/setup',
+  'auth.login': '/auth/login',
+  'auth.logout': '/auth/logout',
+  'auth.password': '/auth/password',
+  'auth.users': '/auth/users',
+  'auth.users.add': '/auth/users/add',
+  'auth.users.delete': '/auth/users/delete',
 };
 
 type UrlKey = keyof typeof urlList;

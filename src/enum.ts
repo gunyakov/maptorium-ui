@@ -9,7 +9,7 @@ export enum eMapType {
 }
 
 export enum eMapFormat {
-  rasted = 'rasted',
+  raster = 'raster',
   vector = 'vector',
 }
 
@@ -112,7 +112,5 @@ export enum TileInCache {
 }
 
 export enum GPSType {
-  usb = 'usb',
   tcp = 'tcp',
-  httpFOS = 'httpFOS',
 }

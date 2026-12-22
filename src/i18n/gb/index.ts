@@ -83,6 +83,16 @@ export default {
       },
     },
     poi: {
+      sync: {
+        success: 'POI saved.',
+        failed: 'The server did not save the POI.',
+        retry: 'POI were not saved on the server, trying again…',
+      },
+      legacy_imported: 'POI kept in this browser were moved to the server.',
+      list: {
+        category_empty: 'Category is empty.',
+        failed: 'Could not load POI from the server.',
+      },
       category: {
         list_empty: 'Category list is empty.',
         add: {
@@ -108,9 +118,6 @@ export default {
         exception: 'Unexpected error while updating POI.',
         exception_unknown: 'Unknown error while updating POI.',
       },
-      list: {
-        category_empty: 'Category is empty.',
-      },
       delete: {
         success: 'POI was deleted from map.',
         failed: 'Error deleting POI from DB.',
@@ -131,6 +138,25 @@ export default {
         failed: 'Error adding Mark to DB.',
       },
     },
+  },
+  auth: {
+    login_title: 'Log in to Maptorium',
+    setup_title: 'First start: create the admin',
+    setup_hint: 'This user can add others. Each user has their own POI set.',
+    name: 'Name',
+    password: 'Password',
+    login: 'Log in',
+    create: 'Create',
+    logout: 'Log out',
+    change_password: 'Change password',
+    current_password: 'Current password',
+    new_password: 'New password',
+    users: 'Users',
+    add_user: 'Add user',
+    admin: 'Admin',
+    delete_user: 'Delete',
+    delete_confirm: 'Delete user {name} and all their POI?',
+    you: 'you',
   },
   toast: {
     storage: {
@@ -275,12 +301,6 @@ export default {
       hide: 'Hide',
     },
     gps: {
-      type: {
-        label: 'GPS Type',
-        tcp: 'TCP',
-        usb: 'USB',
-        httpFOS: 'HTTP FOS',
-      },
       sample_time: 'Enter GPS sample time, sec:',
       info: {
         distance_run: 'Distance run',
@@ -404,7 +424,7 @@ export default {
         title: 'GPS Settings',
         host: 'Host',
         port: 'Port',
-        device: 'Device',
+        hint: 'GPS data comes from Maptorium GPS Gate over TCP (default 127.0.0.1:2947).',
       },
       route_from_file: {
         title: 'Route from file',

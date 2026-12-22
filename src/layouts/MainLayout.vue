@@ -8,9 +8,12 @@
 
         <q-space />
 
-        <q-btn dense flat icon="minimize" @click="minimize()" />
-        <q-btn dense flat icon="crop_square" @click="toggleMaximize()" />
-        <q-btn dense flat icon="close" @click="closeApp()" />
+        <UserMenu />
+        <template v-if="isElectronApp()">
+          <q-btn dense flat icon="minimize" @click="minimize()" />
+          <q-btn dense flat icon="crop_square" @click="toggleMaximize()" />
+          <q-btn dense flat icon="close" @click="closeApp()" />
+        </template>
       </q-bar>
       <TopBarMenuComponent />
     </q-header>
@@ -26,6 +29,8 @@
     <q-page-container :style="{ height: `calc(100vh - 0px)` }">
       <MapComponent />
     </q-page-container>
+
+    <LoginDialog />
   </q-layout>
 </template>
 
@@ -35,11 +40,13 @@ import MapComponent from 'src/components/MapComponent.vue';
 import POIManager from 'src/components/POIManager.vue';
 import JobManager from 'src/components/JobManager.vue';
 import TopBarMenuComponent from 'src/components/TopBarMenuComponent.vue';
+import LoginDialog from 'src/components/LoginDialog.vue';
+import UserMenu from 'src/components/UserMenu.vue';
 import { useSettingsStore } from 'src/stores/settings';
 import { getMap } from 'src/map/Map';
 import { useWindowControls } from 'src/composables/useWindowControl';
 
-const { minimize, toggleMaximize, closeApp } = useWindowControls();
+const { isElectronApp, minimize, toggleMaximize, closeApp } = useWindowControls();
 
 declare global {
   interface Window {

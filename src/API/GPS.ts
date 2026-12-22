@@ -1,7 +1,7 @@
 //----------------------------------------------------------------------------------------------------------------------
 //MAPTORIUM GPSCoords interface
 //----------------------------------------------------------------------------------------------------------------------
-import type { GPSCoords } from 'src/interface';
+import type { GPSConfig, GPSCoords } from 'src/interface';
 import type { Feature, GeoJsonProperties, LineString } from 'geojson';
 //----------------------------------------------------------------------------------------------------------------------
 //List of GPS events
@@ -336,14 +336,7 @@ class MAPTORIUMGPS {
   }
 
   public async GPSConfigModal() {
-    const data = (await dialogs(ModalsList.GPSConfig)) as
-      | false
-      | {
-          host: string;
-          port: number;
-          type: string;
-          device: string;
-        };
+    const data = (await dialogs(ModalsList.GPSConfig)) as false | GPSConfig;
     if (data && data.host && data.port) {
       await request<boolean>('core.default', { gpsServer: data }, 'post', true);
     }
@@ -392,8 +385,6 @@ class MAPTORIUMGPS {
   public get lastCoords() {
     return this._lastCoords;
   }
-
-  public async deviceList() {}
 
   public on(event: GPSEvents, callback: CallableFunction) {
     if (callback) {

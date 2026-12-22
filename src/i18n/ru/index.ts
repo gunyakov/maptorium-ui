@@ -91,6 +91,16 @@ export default {
       },
     },
     poi: {
+      sync: {
+        success: 'POI сохранены.',
+        failed: 'Сервер не сохранил POI.',
+        retry: 'POI не сохранены на сервере, повторяю попытку…',
+      },
+      legacy_imported: 'POI, хранившиеся в этом браузере, перенесены на сервер.',
+      list: {
+        category_empty: 'Категория пуста.',
+        failed: 'Не удалось загрузить POI с сервера.',
+      },
       category: {
         list_empty: 'Список категорий пуст.',
         add: {
@@ -116,9 +126,6 @@ export default {
         exception: 'Непредвиденная ошибка при обновлении POI.',
         exception_unknown: 'Неизвестная ошибка при обновлении POI.',
       },
-      list: {
-        category_empty: 'Категория пуста.',
-      },
       delete: {
         success: 'POI удалён с карты.',
         failed: 'Ошибка при удалении POI из БД.',
@@ -140,6 +147,25 @@ export default {
         failed: 'Ошибка при добавлении метки в БД.',
       },
     },
+  },
+  auth: {
+    login_title: 'Вход в Maptorium',
+    setup_title: 'Первый запуск: создайте администратора',
+    setup_hint: 'Этот пользователь сможет добавлять других. У каждого пользователя свой набор POI.',
+    name: 'Имя',
+    password: 'Пароль',
+    login: 'Войти',
+    create: 'Создать',
+    logout: 'Выйти',
+    change_password: 'Сменить пароль',
+    current_password: 'Текущий пароль',
+    new_password: 'Новый пароль',
+    users: 'Пользователи',
+    add_user: 'Добавить пользователя',
+    admin: 'Администратор',
+    delete_user: 'Удалить',
+    delete_confirm: 'Удалить пользователя {name} и все его POI?',
+    you: 'вы',
   },
   toast: {
     storage: {
@@ -286,12 +312,6 @@ export default {
       hide: 'Скрыть',
     },
     gps: {
-      type: {
-        label: 'Тип GPS',
-        tcp: 'TCP',
-        usb: 'USB',
-        httpFOS: 'HTTP FOS',
-      },
       sample_time: 'Введите время выборки GPS, сек:',
       info: {
         distance_run: 'Пройдено',
@@ -417,7 +437,7 @@ export default {
         title: 'Настройки GPS',
         host: 'Хост',
         port: 'Порт',
-        device: 'Устройство',
+        hint: 'GPS-данные берутся из Maptorium GPS Gate по TCP (по умолчанию 127.0.0.1:2947).',
       },
       route_from_file: {
         title: 'Маршрут из файла',

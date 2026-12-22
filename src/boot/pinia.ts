@@ -7,6 +7,7 @@ import GPS from 'src/API/GPS';
 import { createMap } from 'src/map/Map';
 import { getI18nInstance } from 'src/i18n';
 import { useSettingsStore } from 'src/stores/settings';
+import { useAuthStore } from 'src/stores/auth';
 // "async" is optional;
 // more info on params: https://v2.quasar.dev/quasar-cli-vite/boot-files
 export default defineBoot(({ app } /* { app, router, ... } */) => {
@@ -38,4 +39,7 @@ export default defineBoot(({ app } /* { app, router, ... } */) => {
   GPS.setUnits(settings.units);
 
   createMap();
+
+  // The server answers maps, GPS and settings only to a logged-in user.
+  void useAuthStore().refresh();
 });

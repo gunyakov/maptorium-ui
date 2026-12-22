@@ -10,6 +10,7 @@ import CachedMap from 'src/map/CachedMap';
 import GPSMarker from 'src/map/GPSMarker';
 import RouteControl from 'src/map/RouteControl';
 import Searoute from 'src/map/Searoute';
+import GPS from 'src/API/GPS';
 import { setInfoBarCoords, setInfoBarZoom } from 'src/composables/useInfoBar';
 //--------------------------------------------------------------------------
 //Map class to handle all nessesary functions
@@ -32,7 +33,13 @@ class MaptoriumMap {
       //Alerts.info(stylePath);
       this._map = new maplibregl.Map({
         container: 'map', // container id
-        style: 'json/style.json',
+        // An empty start: LayerManipulator sets the real style once the base map is known.
+        style: {
+          version: 8,
+          glyphs: 'json/fonts/{fontstack}/{range}.pbf',
+          sources: {},
+          layers: [],
+        },
         center: [config.lng, config.lat], // starting position [lng, lat]
         zoom: config.zoom, // starting zoom,
         attributionControl: false,
@@ -43,14 +50,13 @@ class MaptoriumMap {
           } else if (
             resourceType == 'Source' ||
             resourceType == 'Glyphs' ||
-            resourceType == 'SpriteJSON'
+            resourceType == 'SpriteJSON' ||
+            resourceType == 'SpriteImage'
           ) {
             url =
               `${window.location.protocol}//${window.location.host}/` +
               url.replace('http://localhost/', '');
-          } else if (resourceType == 'SpriteImage')
-            url = `${window.location.protocol}//${window.location.host}/json/sprite/sprite.png`;
-          else if (resourceType == 'Style') {
+          } else if (resourceType == 'Style') {
             url = `${window.location.protocol}//${window.location.host}/${url}`;
           } else {
             console.log(resourceType, url);
@@ -99,6 +105,8 @@ class MaptoriumMap {
           }),
         );
         drawer.restoreSavedDrawings();
+        // The server sends the GPS position only when it moves: ask for the current one.
+        void GPS.now();
 
         this._controlsAdded = true;
       };
