@@ -1,1 +1,11 @@
 // app global css in SCSS form
+
+// GPS position on the map (Map.showGPSPosition)
+.gps-marker {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #007cbf;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}

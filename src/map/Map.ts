@@ -9,7 +9,8 @@ import {
   type RouteHoverMeasureStore,
 } from 'src/composables/useRouteHoverMeasure';
 import Routes from 'src/API/Routes';
-import { DistanceUnits } from 'src/enum';
+import { DistanceUnits, GPSEvents } from 'src/enum';
+import GPS from 'src/API/GPS';
 
 import { layerManipulator } from 'src/map/LayerManipulator';
 import { drawer } from 'src/map/Drawer';
@@ -38,6 +39,7 @@ class MaptoriumMap {
   private _styleDataHandler: (() => void) | null = null;
   private _mouseMoveHandler: ((event: maplibregl.MapMouseEvent) => void) | null = null;
   private _mouseOutHandler: (() => void) | null = null;
+  private _gpsMarker: maplibregl.Marker | null = null;
 
   constructor() {
     this._config = useSettingsStore();
@@ -140,10 +142,33 @@ class MaptoriumMap {
       this._map.on('zoom', () => {
         setInfoBarZoom(this._map?.getZoom() as number);
       });
+      //------------------------------------------------------------------------
+      //GPS position: a dot that follows the fix, the map follows it on request
+      //------------------------------------------------------------------------
+      GPS.on(GPSEvents.update, (lat: number, lng: number) => this.showGPSPosition(lat, lng));
+      GPS.on(GPSEvents.center, (lat: number, lng: number) => this._map?.setCenter([lng, lat]));
+      // The server sends the position only when it moves: ask for the current one.
+      void GPS.now();
 
       //
     }
     return this._map;
+  }
+
+  /**
+   * Shows the GPS position as a dot. A DOM marker, so a style change keeps it.
+   */
+  private showGPSPosition(lat: number, lng: number) {
+    if (!this._map) return;
+    if (!this._gpsMarker) {
+      const dot = document.createElement('div');
+      dot.className = 'gps-marker';
+      this._gpsMarker = new maplibregl.Marker({ element: dot })
+        .setLngLat([lng, lat])
+        .addTo(this._map);
+      return;
+    }
+    this._gpsMarker.setLngLat([lng, lat]);
   }
 
   /**
@@ -178,6 +203,7 @@ class MaptoriumMap {
       } finally {
         this._map = null;
         this._mapMoveCount = 0;
+        this._gpsMarker = null;
       }
     }
     this.init();
