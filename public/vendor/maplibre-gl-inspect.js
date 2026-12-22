@@ -2829,7 +2829,14 @@
         render() {
             if (this._showInspectMap) {
                 if (this.options.useInspectStyle) {
-                    this._map.setStyle(markInspectStyle(this._inspectStyle()));
+                    // diff:false - this app's own dynamic style rebuild (see
+                    // LayerManipulator.ts) hit the same class of bug with
+                    // MapLibre's default diff-based setStyle: certain layer/
+                    // source combinations (there: raster-dem/hillshade; here:
+                    // circle layers added by Drawer/MapboxDraw racing this
+                    // transition) crash the painter or never resolve when
+                    // diffed instead of fully replaced.
+                    this._map.setStyle(markInspectStyle(this._inspectStyle()), { diff: false });
                 }
                 this._toggle.setMapIcon();
             }
@@ -2837,7 +2844,7 @@
                 if (this._popup)
                     this._popup.remove();
                 if (this.options.useInspectStyle) {
-                    this._map.setStyle(this._originalStyle);
+                    this._map.setStyle(this._originalStyle, { diff: false });
                 }
                 this._toggle.setInspectIcon();
             }

@@ -10,6 +10,9 @@ export const useSettingsStore = defineStore('settings', {
     jobManager: false,
     poiManager: false,
     gpsInfo: false,
+    proMode: false,
+    inspectMode: false,
+    layerInspector: false,
     units: 'nmile' as keyof typeof DistanceUnits,
     square: ['hectare'] as Array<keyof typeof SquareUnits>,
     logsLength: 10,
@@ -41,6 +44,15 @@ export const useSettingsStore = defineStore('settings', {
     set_gpsInfo(value: boolean) {
       this.gpsInfo = value;
     },
+    set_proMode(value: boolean) {
+      this.proMode = value;
+    },
+    set_inspectMode(value: boolean) {
+      this.inspectMode = value;
+    },
+    set_layerInspector(value: boolean) {
+      this.layerInspector = value;
+    },
     set_units(units: keyof typeof DistanceUnits) {
       this.units = units;
     },
@@ -57,14 +69,17 @@ export const useSettingsStore = defineStore('settings', {
       this.zoom = 12;
     },
     getBaseURL() {
-      //return 'http://127.0.0.1:9009';
       return window.location.origin;
     },
     getVersion() {
       return '2.1.0';
     },
   },
-  persist: true,
+  // layerInspector deliberately excluded: Layer Inspector must always start
+  // closed on app launch, regardless of whether it was left open last time.
+  persist: {
+    omit: ['layerInspector'],
+  },
 });
 
 // Export the type of the store instance

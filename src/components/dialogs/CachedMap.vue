@@ -43,7 +43,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useDialogPluginComponent } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import type { ModalsList } from 'src/composables/useDialogs';
-import { useMapsList } from 'src/composables/useMapsList';
+import { useMapsList, dedupeMapsByInnerID } from 'src/composables/useMapsList';
 
 const props = defineProps<{
   modalName: ModalsList;
@@ -69,7 +69,7 @@ onMounted(async () => {
 });
 
 const mapOptions = computed(() =>
-  mapsList.rawMapsList.value.map((item) => ({
+  dedupeMapsByInnerID(mapsList.rawMapsList.value).map((item) => ({
     label: item.title || item.name,
     value: item.id,
   })),

@@ -19,14 +19,31 @@ export interface iMapItem {
   content: string;
   format: eMapFormat;
   submenu: string;
-  style?: Array<string>;
   storagePath?: string;
+  apiKey?: string;
+  /** Vendored style folders (json/<style>/style.json) whose layers this map/layer can contribute to the composited MapLibre style; first entry is the default */
+  style?: string[];
+  /** Groups map entries that share one real underlying tile source (storage path, api key) across multiple UI-facing ids - e.g. a map/layer pair for the same provider */
+  innerID?: string;
 }
 
 export interface GPSCoords {
   lat: number;
   lng: number;
   dir?: number;
+}
+
+/** Pro mode: saved map style list row (no style JSON payload) */
+export interface UserStyleListItem {
+  ID: number;
+  name: string;
+  created: number;
+  updated: number;
+}
+
+/** Pro mode: a saved map style with its full snapshot JSON */
+export interface UserStyleInfo extends UserStyleListItem {
+  style: string;
 }
 
 export interface Style {
@@ -110,14 +127,17 @@ export interface iJobList {
 }
 
 export interface iGenJobConfig {
-  ID: string;
   mapID: string;
   polygonID: number;
   polygon: Array<GPSCoords>;
-  zoom: Array<string>;
+  /** Zooms to make, each below fromZoom */
+  zoom: Array<number>;
   updateTiles: boolean;
+  /** Make a tile only when every tile it is drawn from is cached */
   completeTiles: boolean;
-  fromZoom: string;
+  /** The zoom the cached tiles are taken from */
+  fromZoom: number;
+  /** Draw each zoom from the one just above it */
   previousZoom: boolean;
 }
 
@@ -203,6 +223,8 @@ export interface CategoryItem {
 export interface CachedTilesInfo {
   map: string;
   zoom: number;
+  /** Pixels of the map's tiles; the tile numbers count in this size. */
+  tileSize?: number;
   tiles: { [id: number]: { [id: number]: TileInCache } };
 }
 

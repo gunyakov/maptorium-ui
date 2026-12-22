@@ -50,10 +50,25 @@ export default {
         zoom_invalid: 'Список зумов содержит некорректные значения.',
         from_zoom_invalid: 'Некорректное базовое значение зума.',
         generate_flags_invalid: 'Некорректные флаги генерации. Задача не добавлена в очередь.',
+        date_invalid: 'Укажите дату для перезаписи тайлов.',
+        proxy_invalid: 'Проверьте прокси задачи: протокол, хост, порт и логин, если включена авторизация.',
+        too_many_tiles: 'Слишком много тайлов для задачи. Уменьшите полигон или зумы.',
         generate_zoom_relation_invalid: 'Генерируемые зумы должны быть меньше базового зума.',
+        generate_format_invalid: 'Генерировать можно только карты из картинок.',
+        generate_zoom_too_far: 'Базовый зум слишком далеко: тайл можно собрать не больше чем из 8 зумов выше. Включите «Строить из предыдущего зума».',
       },
     },
     core: {
+      proxy: {
+        updated: 'Прокси сервера сохранён. Загрузки идут через него.',
+        body_invalid: 'Не удалось прочитать настройки прокси.',
+        protocol_invalid: 'Выберите протокол прокси.',
+        host_invalid: 'Укажите хост прокси (имя или адрес, без лишнего).',
+        port_invalid: 'Укажите порт прокси.',
+        user_invalid: 'Укажите логин прокси или выключите авторизацию.',
+        save_failed: 'Сервер не смог сохранить настройки прокси. Ничего не изменено.',
+        load_failed: 'Не удалось получить настройки прокси сервера.',
+      },
       default: {
         updated: 'Конфигурация по умолчанию обновлена.',
         updated_with_save_warning:
@@ -71,7 +86,7 @@ export default {
       map_storage: {
         map_id_missing: 'Map ID отсутствует.',
         path_missing: 'Путь хранения не указан.',
-        path_invalid: 'Выбранный путь некорректен или не является папкой.',
+        path_invalid: 'Выбранный путь некорректен: нужна папка или файл .mbtiles в существующей папке.',
         update_failed: 'Не удалось обновить путь хранения карты.',
         updated: 'Путь хранения карты обновлён.',
       },
@@ -87,6 +102,7 @@ export default {
         poi_not_polygon: 'Отмена расчёта тайлов. Тип POI не Polygon.',
         build_started: 'Построение карты кеша запущено. Дождитесь результата.',
         build_canceled: 'Построение карты кеша отменено.',
+        too_many_tiles: 'Слишком много тайлов для карты кеша. Уменьшите полигон или зум.',
         cleaned: 'Карта кешированных тайлов очищена из памяти.',
       },
     },
@@ -147,6 +163,58 @@ export default {
         failed: 'Ошибка при добавлении метки в БД.',
       },
     },
+    auth: {
+      required: 'Нужно войти.',
+      admin_only: 'Доступно только администратору.',
+      failed: 'Ошибка сервера при работе с пользователями.',
+      name_invalid: 'Имя: от 1 до 64 символов.',
+      name_taken: 'Пользователь с таким именем уже есть.',
+      password_invalid: 'Пароль: не короче 4 символов.',
+      setup: {
+        success: 'Администратор создан.',
+        done: 'Первый пользователь уже создан. Войдите.',
+      },
+      login: {
+        success: 'Вход выполнен.',
+        wrong: 'Неверное имя или пароль.',
+      },
+      logout: {
+        success: 'Вы вышли.',
+      },
+      password: {
+        success: 'Пароль изменён.',
+        wrong: 'Текущий пароль неверен.',
+      },
+      users: {
+        add: { success: 'Пользователь добавлен.' },
+        delete: {
+          success: 'Пользователь удалён вместе с его POI.',
+          self: 'Нельзя удалить самого себя.',
+          not_found: 'Пользователь не найден.',
+        },
+      },
+    },
+    userStyles: {
+      list: {
+        empty: 'Сохранённых стилей пока нет.',
+      },
+      get: {
+        id_invalid: 'Невозможно прочитать ID стиля. Пропуск.',
+        not_found: 'Сохранённый стиль не найден.',
+      },
+      save: {
+        name_invalid: 'Имя стиля пустое. Сохранение пропущено.',
+        style_invalid: 'Текущий стиль карты некорректен. Сохранение пропущено.',
+        success: 'Стиль сохранён.',
+        failed: 'Ошибка при сохранении стиля.',
+        exception: 'Непредвиденная ошибка при сохранении стиля.',
+      },
+      delete: {
+        id_invalid: 'Невозможно прочитать ID стиля. Пропуск.',
+        success: 'Стиль удалён.',
+        failed: 'Ошибка при удалении стиля.',
+      },
+    },
   },
   auth: {
     login_title: 'Вход в Maptorium',
@@ -172,6 +240,11 @@ export default {
       updated: 'Путь хранения обновлён.',
       save_failed: 'Не удалось сохранить путь хранения карты.',
     },
+    api_key: {
+      updated: 'API ключ обновлён.',
+      save_failed: 'Не удалось сохранить API ключ.',
+      required: 'Для этой карты/слоя требуется API ключ. Нажмите на значок ключа и добавьте корректный API ключ перед активацией.',
+    },
     poi_backup: {
       export_done: 'Резервная копия POI экспортирована.',
       import_done: 'Резервная копия POI импортирована.',
@@ -181,6 +254,7 @@ export default {
   menu: {
     maps: 'Карты',
     layers: 'Слои',
+    styles: 'Стили',
     sea: {
       root: 'Море',
       show_ports: 'Показать порты',
@@ -203,6 +277,7 @@ export default {
       poi_manager: 'POI менеджер',
       gps_info: 'GPS инфо',
       job_manager: 'Менеджер задач',
+      pro_mode: 'Pro режим',
       poi_manager_actions: {
         create: 'Создать папку',
         rename: 'Переименовать',
@@ -233,6 +308,7 @@ export default {
         delete: 'Удалить',
         download: 'Скачать...',
         cached_map: 'Карта кеша...',
+        generate: 'Сгенерировать зумы...',
       },
       measure: {
         title: 'Измерения',
@@ -274,6 +350,7 @@ export default {
       preferences: {
         root: 'Настройки',
         language: 'Язык',
+        proxy: 'Прокси сервера...',
         backup: {
           root: 'Резервная копия POI',
           export: 'Экспорт',
@@ -291,10 +368,57 @@ export default {
       forceReload: 'Перезагрузить карту',
       quit: 'Выйти',
     },
+    pro: {
+      root: 'Pro',
+      inspect_map: 'Инспектор карты',
+      layer_inspector: 'Инспектор слоёв',
+      user_styles: {
+        root: 'Пользовательские стили',
+        empty: 'Нет сохранённых стилей',
+        save_title: 'Сохранить стиль',
+        save_prompt: 'Имя стиля:',
+        delete_title: 'Удалить стиль?',
+        delete_confirm: 'Удалить стиль "{name}"?',
+        applied: 'Стиль применён.',
+      },
+    },
+  },
+  layer_inspector: {
+    title: 'Инспектор слоёв',
+    filter_placeholder: 'Фильтр слоёв...',
+    empty: 'На карте пока нет слоёв.',
+    save: 'Сохранить как пользовательский стиль...',
+    visible: 'Видимость',
+    props: {
+      fill_color: 'Цвет заливки',
+      fill_opacity: 'Непрозрачность заливки',
+      fill_outline_color: 'Цвет контура',
+      line_color: 'Цвет линии',
+      line_width: 'Толщина линии',
+      line_opacity: 'Непрозрачность линии',
+      text_color: 'Цвет текста',
+      text_halo_color: 'Цвет обводки текста',
+      text_size: 'Размер текста',
+      circle_color: 'Цвет круга',
+      circle_radius: 'Радиус круга',
+      circle_opacity: 'Непрозрачность круга',
+      background_color: 'Цвет фона',
+      background_opacity: 'Непрозрачность фона',
+      raster_opacity: 'Непрозрачность растра',
+      hillshade_exaggeration: 'Преувеличение рельефа',
+      hillshade_shadow_color: 'Цвет тени',
+      hillshade_highlight_color: 'Цвет подсветки',
+      fill_extrusion_color: 'Цвет экструзии',
+      fill_extrusion_opacity: 'Непрозрачность экструзии',
+      fill_extrusion_height: 'Высота экструзии',
+      heatmap_opacity: 'Непрозрачность тепловой карты',
+      heatmap_intensity: 'Интенсивность тепловой карты',
+    },
   },
   txt: {
     job: {
       size: 'Размер',
+      generate: 'Генерация',
       tiles: 'Тайлы',
       ese: 'П/П/О',
       time: 'Время',
@@ -359,11 +483,14 @@ export default {
     preLoader: 'Ожидание подключения к серверу...',
     initializing: 'Инициализация...',
     wait_exiting_app: 'Выход из приложения...',
+    confirm: 'Подтвердить',
+    cancel: 'Отмена',
   },
   dialog: {
     actions: {
       ok: 'ОК',
       cancel: 'Отмена',
+      close: 'Закрыть',
     },
     help: {
       about: {
@@ -520,7 +647,7 @@ export default {
         timeout: 'Таймаут (мс)',
         agent: 'User-Agent',
         ban_time_mode: 'Режим бана по времени',
-        proxy_custom: 'Использовать прокси',
+        proxy_custom: 'Свой прокси для задачи (иначе прокси сервера)',
         proxy_protocol: 'Протокол прокси',
         proxy_host: 'Хост прокси',
         proxy_port: 'Порт прокси',
@@ -528,9 +655,30 @@ export default {
         proxy_user: 'Логин прокси',
         proxy_password: 'Пароль прокси',
       },
+      generate: {
+        title: 'Генерация зумов',
+        from_zoom: 'Базовый зум',
+        zooms: 'Сделать зумы',
+        previous_zoom: 'Строить из предыдущего зума',
+        update_tiles: 'Перезаписывать готовые тайлы',
+        complete_tiles: 'Только полные тайлы',
+      },
+    },
+    proxy: {
+      title: 'Прокси сервера',
+      hint: 'Через него идут все загрузки: просмотр карты и задачи. У задачи может быть свой прокси.',
+      enable: 'Использовать прокси',
+      tor: 'Это Tor: менять выходной узел, когда источник отвечает 403',
+      tor_password: 'Пароль управления Tor (не хэш)',
+      tor_port: 'Порт управления Tor',
+    },
+    api_key: {
+      title: 'API ключ: {name}',
+      label: 'API ключ',
     },
     filesystem_tree: {
-      title: 'Папка хранения: {name}',
+      title: 'Хранилище: {name}',
+      root: 'Компьютер',
       create: {
         title: 'Создать папку',
         message: 'Имя папки',
@@ -539,11 +687,16 @@ export default {
         title: 'Переименовать папку',
         message: 'Новое имя папки',
       },
+      mbtiles: {
+        title: 'Создать файл MBTiles',
+        message: 'Имя файла',
+      },
       errors: {
         read_folder: 'Не удалось прочитать папку.',
         create_folder: 'Не удалось создать папку.',
         rename_folder: 'Не удалось переименовать папку.',
         read_server_folder: 'Не удалось прочитать папку сервера.',
+        create_mbtiles: 'Не удалось создать файл MBTiles.',
         select_folder_to_rename: 'Выберите папку для переименования.',
       },
     },

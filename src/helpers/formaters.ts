@@ -1,3 +1,5 @@
+import { eMapFormat } from 'src/enum'
+
 //----------------------------------------------------------------------------------------------------------------------
 //Format bytes into kB, MB, GB
 //----------------------------------------------------------------------------------------------------------------------
@@ -49,6 +51,33 @@ export function secondsToHms(t: number): string {
   }
 
   return `${dDisplay}${hDisplay}${mDisplay}${sDisplay}`
+}
+//----------------------------------------------------------------------------------------------------------------------
+//Format map format enum into a short menu label (V/R/DEM)
+//----------------------------------------------------------------------------------------------------------------------
+export function formatMapType(format: eMapFormat): string {
+  switch (format) {
+    case eMapFormat.vector:
+      return 'V'
+    case eMapFormat.raster:
+      return 'R'
+    case eMapFormat.dem:
+      return 'DEM'
+    default:
+      return ''
+  }
+}
+//----------------------------------------------------------------------------------------------------------------------
+//Format a vendored style folder id into a human-friendly menu label
+//(e.g. "bright_overlay" -> "Bright", "opentopomap-colorrelief" -> "Opentopomap Colorrelief")
+//----------------------------------------------------------------------------------------------------------------------
+export function formatStyleLabel(styleId: string): string {
+  return styleId
+    .replace(/_overlay$/, '')
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
 }
 //----------------------------------------------------------------------------------------------------------------------
 //Format decimal coordinates into nautical style

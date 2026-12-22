@@ -14,29 +14,39 @@
 
               <q-menu anchor="top end" self="top start">
                 <q-list>
-                  <q-item
-                    dense
-                    clickable
-                    v-close-popup
-                    v-for="(subItem, subKey) in item"
-                    :key="subKey"
-                    @click="maps.setBaseMap(subItem.id)"
-                  >
-                    <q-item-section side>
-                      <q-icon v-if="maps.currentBaseMap.value == subItem.id" name="check" />
-                    </q-item-section>
-                    <q-item-section
-                    >{{ subItem.name }}</q-item-section>
-                    <q-item-section side>
-                      <q-btn
-                        flat
-                        dense
-                        round
-                        icon="settings"
-                        @click.stop="openStorageSettings(subItem)"
-                      />
-                    </q-item-section>
-                  </q-item>
+                  <template v-for="(subItem, subKey) in item" :key="subKey">
+                    <q-item
+                      dense
+                      clickable
+                      v-close-popup
+                      @click="maps.setBaseMap(subItem.id)"
+                    >
+                      <q-item-section side>
+                        <q-icon v-if="isActive(subItem)" name="check" />
+                      </q-item-section>
+                      <q-item-section
+                      >{{ subItem.name }} ({{ formatMapType(subItem.format) }})</q-item-section>
+                      <q-item-section side>
+                        <div v-if="auth.isAdmin" class="row no-wrap items-center">
+                          <q-btn
+                            v-if="subItem.apiKey !== undefined"
+                            flat
+                            dense
+                            round
+                            icon="vpn_key"
+                            @click.stop="openApiKeySettings(subItem)"
+                          />
+                          <q-btn
+                            flat
+                            dense
+                            round
+                            icon="settings"
+                            @click.stop="openStorageSettings(subItem)"
+                          />
+                        </div>
+                      </q-item-section>
+                    </q-item>
+                  </template>
                 </q-list>
               </q-menu>
             </q-item>
@@ -48,22 +58,32 @@
               @click="maps.setBaseMap(item.id)"
             >
               <q-item-section side>
-                <q-icon v-if="maps.currentBaseMap.value == item.id" name="check" />
+                <q-icon v-if="isActive(item)" name="check" />
               </q-item-section>
               <q-item-section
                 :class="{
-                  'bg-primary': maps.currentBaseMap.value == item.id,
-                  'text-white': maps.currentBaseMap.value == item.id,
+                  'bg-primary': isActive(item),
+                  'text-white': isActive(item),
                 }"
-              >{{ item.name }}</q-item-section>
+              >{{ item.name }} ({{ formatMapType(item.format) }})</q-item-section>
               <q-item-section side>
-                <q-btn
-                  flat
-                  dense
-                  round
-                  icon="settings"
-                  @click.stop="openStorageSettings(item)"
-                />
+                <div v-if="auth.isAdmin" class="row no-wrap items-center">
+                  <q-btn
+                    v-if="item.apiKey !== undefined"
+                    flat
+                    dense
+                    round
+                    icon="vpn_key"
+                    @click.stop="openApiKeySettings(item)"
+                  />
+                  <q-btn
+                    flat
+                    dense
+                    round
+                    icon="settings"
+                    @click.stop="openStorageSettings(item)"
+                  />
+                </div>
               </q-item-section>
             </q-item></template
           >
@@ -74,14 +94,19 @@
   <!-- End Main Layer menu list -->
 </template>
 <script setup lang="ts">
+import { useAuthStore } from 'src/stores/auth';
 import { useMapsList } from 'src/composables/useMapsList';
 import { ModalsList, useDialogs } from 'src/composables/useDialogs';
 import request from 'src/API/ajax';
 import Alerts from 'src/alerts';
 import type { iMapItem } from 'src/interface';
+import { formatMapType } from 'src/helpers/formaters';
 
 const maps = useMapsList();
+const auth = useAuthStore();
 const dialogs = useDialogs();
+
+const isActive = (item: iMapItem) => maps.currentBaseMap.value == item.id;
 
 const openStorageSettings = async (map: iMapItem) => {
   const payload: { mapID: string; mapName: string; currentPath?: string } = {
@@ -106,6 +131,28 @@ const openStorageSettings = async (map: iMapItem) => {
   }
 
   Alerts.success('toast.storage.updated');
+  await maps.refresh();
+};
+
+const openApiKeySettings = async (map: iMapItem) => {
+  const key = await dialogs(ModalsList.ApiKey, {
+    mapID: map.id,
+    mapName: map.name,
+    currentKey: map.apiKey,
+  });
+
+  if (key === false) return;
+
+  const isUpdated = await request('core.default', {
+    apiKeys: { [map.id]: key },
+  }, 'post');
+
+  if (!isUpdated) {
+    Alerts.error('toast.api_key.save_failed');
+    return;
+  }
+
+  Alerts.success('toast.api_key.updated');
   await maps.refresh();
 };
 </script>

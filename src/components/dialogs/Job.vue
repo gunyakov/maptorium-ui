@@ -167,8 +167,9 @@
 
             <div class="row q-col-gutter-md q-mt-xs">
               <div class="col-12 col-md-4">
-                <q-input
+                <q-select
                   v-model="network.proxy.server.protocol"
+                  :options="proxyProtocols"
                   outlined
                   dense
                   :disable="!customNetworkConfig || !network.proxy.enable"
@@ -247,7 +248,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useDialogPluginComponent } from 'quasar';
 import type { ModalsList } from 'src/composables/useDialogs';
 import { useI18n } from 'vue-i18n';
-import { useMapsList } from 'src/composables/useMapsList';
+import { useMapsList, dedupeMapsByInnerID } from 'src/composables/useMapsList';
 import type { iJobInfo, iNetworkConfig } from 'src/interface';
 import { DownloadMode } from 'src/enum';
 
@@ -293,7 +294,7 @@ const network = ref<iNetworkConfig>({
   proxy: {
     enable: false,
     server: {
-      protocol: '',
+      protocol: 'socks',
       host: '',
       port: 0,
     },
@@ -308,7 +309,7 @@ const network = ref<iNetworkConfig>({
 const dialogTitle = computed(() => t(`dialog.${props.modalName}.title`));
 
 const mapOptions = computed(() =>
-  mapsList.rawMapsList.value.map((item) => ({
+  dedupeMapsByInnerID(mapsList.rawMapsList.value).map((item) => ({
     label: item.title || item.name,
     value: item.id,
   })),
@@ -320,6 +321,9 @@ const zoomOptions = computed(() =>
     value: zoom,
   })),
 );
+
+// What the server can use; `socks` resolves names on the proxy (Tor needs it).
+const proxyProtocols = ['socks', 'socks5', 'socks4', 'http', 'https'];
 
 const userAgentOptions = ref<Array<{ label: string; value: string }>>([
   {

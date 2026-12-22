@@ -3,7 +3,9 @@ export const useMapLayersStore = defineStore('mapLayers', {
   state: () => ({
     baseLayer: 'arcgissat',
     overlayLayers: [] as string[],
-    hideWaterPolygons: true,
+    // Chosen style id per map/layer id, for entries with more than one
+    // available style. Falls back to that item's own style[0] when absent.
+    mapStyles: {} as Record<string, string>,
   }),
   actions: {
     setBaseLayer(layer: string) {
@@ -19,6 +21,14 @@ export const useMapLayersStore = defineStore('mapLayers', {
     },
     clearOverlayLayers() {
       this.overlayLayers = [];
+    },
+    setMapStyle(mapID: string, style: string) {
+      this.mapStyles[mapID] = style;
+    },
+    getMapStyle(mapID: string, availableStyles?: string[]): string | undefined {
+      // A saved choice the map no longer offers falls back to its first style.
+      const chosen = this.mapStyles[mapID];
+      return chosen && availableStyles?.includes(chosen) ? chosen : availableStyles?.[0];
     },
   },
   persist: true,

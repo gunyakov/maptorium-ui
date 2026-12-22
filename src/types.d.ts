@@ -64,6 +64,7 @@ declare global {
         style: StyleSpecification | string,
         options?: { diff?: boolean; validate?: boolean },
       ): Map;
+      isStyleLoaded(): boolean;
       addSource(id: string, source: SourceSpecification): Map;
       isSourceLoaded(id: string): boolean;
       removeSource(id: string): Map;

@@ -21,10 +21,12 @@ const urlList = {
   'core.mapStorage': '/core/map-storage',
   'core.default': '/core/default',
   'core.mode': '/core/mode',
+  'core.proxy': '/core/proxy',
   'fs.current': '/fs/current',
   'fs.list': '/fs/list',
   'fs.create': '/fs/create',
   'fs.rename': '/fs/rename',
+  'fs.mbtiles': '/fs/mbtiles',
   'job.start': '/job/start',
   'job.stop': '/job/stop',
   'job.list': '/job/list',
@@ -53,6 +55,9 @@ const urlList = {
   'auth.users': '/auth/users',
   'auth.users.add': '/auth/users/add',
   'auth.users.delete': '/auth/users/delete',
+  'userStyles.list': '/userStyles',
+  'userStyles.save': '/userStyles/save',
+  'userStyles.delete': '/userStyles/delete',
 };
 
 type UrlKey = keyof typeof urlList;

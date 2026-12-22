@@ -95,4 +95,30 @@ export default class Alerts {
       },
     });
   }
+
+  static confirm(
+    title: string,
+    message: string,
+    messageParams: Record<string, unknown> = {},
+  ): Promise<boolean> {
+    return new Promise((resolve) => {
+      Dialog.create({
+        title: t(title),
+        message: t(message, messageParams),
+        persistent: true,
+        ok: {
+          label: t('txt.confirm'),
+          color: 'negative',
+        },
+        cancel: {
+          label: t('txt.cancel'),
+          color: 'primary',
+          flat: true,
+        },
+      })
+        .onOk(() => resolve(true))
+        .onCancel(() => resolve(false))
+        .onDismiss(() => resolve(false));
+    });
+  }
 }

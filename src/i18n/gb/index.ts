@@ -45,10 +45,25 @@ export default {
         zoom_invalid: 'Zooms list contains invalid values.',
         from_zoom_invalid: 'Invalid base zoom value.',
         generate_flags_invalid: 'Generate flags are invalid. Skip add job to queue.',
+        date_invalid: 'Pick a date for overwriting tiles.',
+        proxy_invalid: 'Check the job proxy: protocol, host, port, and the login if authorization is on.',
+        too_many_tiles: 'Too many tiles for one job. Use a smaller polygon or fewer zooms.',
         generate_zoom_relation_invalid: 'Generated zooms must be less than base zoom.',
+        generate_format_invalid: 'Only image maps can be generated.',
+        generate_zoom_too_far: 'Base zoom is too far: a tile can be drawn from at most 8 zooms up. Turn on "Draw from the previous zoom".',
       },
     },
     core: {
+      proxy: {
+        updated: 'Server proxy saved. Downloads use it from now on.',
+        body_invalid: 'Proxy settings could not be read.',
+        protocol_invalid: 'Pick the proxy protocol.',
+        host_invalid: 'Enter the proxy host (a name or an address, nothing else).',
+        port_invalid: 'Enter the proxy port.',
+        user_invalid: 'Enter the proxy login or turn authorization off.',
+        save_failed: 'The server could not save the proxy settings. Nothing was changed.',
+        load_failed: 'Could not read the server proxy settings.',
+      },
       default: {
         updated: 'Default config was updated.',
         updated_with_save_warning: 'Default config was updated, but saving finished with warnings.',
@@ -64,7 +79,7 @@ export default {
       map_storage: {
         map_id_missing: 'Map ID is missing.',
         path_missing: 'Storage path is missing.',
-        path_invalid: 'Selected path is invalid or not a folder.',
+        path_invalid: 'Selected path is invalid: pick a folder or an .mbtiles file in an existing folder.',
         update_failed: 'Unable to update map storage path.',
         updated: 'Map storage path was updated.',
       },
@@ -79,6 +94,7 @@ export default {
         poi_not_polygon: 'Abort tile calculation. POI type is not Polygon.',
         build_started: 'Cached map building started. Wait for result.',
         build_canceled: 'Cached map building canceled.',
+        too_many_tiles: 'Too many tiles for a cache map. Use a smaller polygon or zoom.',
         cleaned: 'Tile cached map was cleaned from memory.',
       },
     },
@@ -138,6 +154,58 @@ export default {
         failed: 'Error adding Mark to DB.',
       },
     },
+    auth: {
+      required: 'Please log in.',
+      admin_only: 'Only an admin can do this.',
+      failed: 'Server error while handling users.',
+      name_invalid: 'Name: 1 to 64 characters.',
+      name_taken: 'A user with this name already exists.',
+      password_invalid: 'Password: at least 4 characters.',
+      setup: {
+        success: 'Admin created.',
+        done: 'The first user already exists. Please log in.',
+      },
+      login: {
+        success: 'Logged in.',
+        wrong: 'Wrong name or password.',
+      },
+      logout: {
+        success: 'Logged out.',
+      },
+      password: {
+        success: 'Password changed.',
+        wrong: 'The current password is wrong.',
+      },
+      users: {
+        add: { success: 'User added.' },
+        delete: {
+          success: 'User deleted with their POI.',
+          self: 'You cannot delete yourself.',
+          not_found: 'User not found.',
+        },
+      },
+    },
+    userStyles: {
+      list: {
+        empty: 'No saved styles yet.',
+      },
+      get: {
+        id_invalid: 'Can’t read style ID. Skip.',
+        not_found: 'Saved style was not found.',
+      },
+      save: {
+        name_invalid: 'Style name is empty. Skip save.',
+        style_invalid: 'Current map style is invalid. Skip save.',
+        success: 'Style was saved.',
+        failed: 'Error saving style.',
+        exception: 'Unexpected error while saving style.',
+      },
+      delete: {
+        id_invalid: 'Can’t read style ID. Skip.',
+        success: 'Style was deleted.',
+        failed: 'Error deleting style.',
+      },
+    },
   },
   auth: {
     login_title: 'Log in to Maptorium',
@@ -163,6 +231,11 @@ export default {
       updated: 'Storage path updated.',
       save_failed: 'Unable to save map storage path.',
     },
+    api_key: {
+      updated: 'API key updated.',
+      save_failed: 'Unable to save API key.',
+      required: 'This map/layer requires an API key. Please click the key icon and add a valid API key before activating it.',
+    },
     poi_backup: {
       export_done: 'POI backup was exported.',
       import_done: 'POI backup was imported.',
@@ -172,6 +245,7 @@ export default {
   menu: {
     maps: 'Maps',
     layers: 'Layers',
+    styles: 'Styles',
     sea: {
       root: 'Sea',
       show_ports: 'Show ports',
@@ -194,6 +268,7 @@ export default {
       poi_manager: 'POI Manager',
       gps_info: 'GPS info',
       job_manager: 'Job Manager',
+      pro_mode: 'Pro mode',
       poi_manager_actions: {
         create: 'Create folder',
         rename: 'Rename',
@@ -223,6 +298,7 @@ export default {
         delete: 'Delete',
         download: 'Download...',
         cached_map: 'Cached map...',
+        generate: 'Generate zooms...',
       },
       measure: {
         title: 'Measure',
@@ -263,6 +339,7 @@ export default {
       preferences: {
         root: 'Preferences',
         language: 'Language',
+        proxy: 'Server proxy...',
         backup: {
           root: 'Bakup',
           export: 'Export',
@@ -280,10 +357,57 @@ export default {
       forceReload: 'Force reload map',
       quit: 'Quit',
     },
+    pro: {
+      root: 'Pro',
+      inspect_map: 'Inspect Map',
+      layer_inspector: 'Layer Inspector',
+      user_styles: {
+        root: 'User Styles',
+        empty: 'No saved styles',
+        save_title: 'Save style',
+        save_prompt: 'Style name:',
+        delete_title: 'Delete style?',
+        delete_confirm: 'Delete style "{name}"?',
+        applied: 'Style applied.',
+      },
+    },
+  },
+  layer_inspector: {
+    title: 'Layer Inspector',
+    filter_placeholder: 'Filter layers...',
+    empty: 'No layers on the map yet.',
+    save: 'Save as user style...',
+    visible: 'Visible',
+    props: {
+      fill_color: 'Fill color',
+      fill_opacity: 'Fill opacity',
+      fill_outline_color: 'Outline color',
+      line_color: 'Line color',
+      line_width: 'Line width',
+      line_opacity: 'Line opacity',
+      text_color: 'Text color',
+      text_halo_color: 'Text halo color',
+      text_size: 'Text size',
+      circle_color: 'Circle color',
+      circle_radius: 'Circle radius',
+      circle_opacity: 'Circle opacity',
+      background_color: 'Background color',
+      background_opacity: 'Background opacity',
+      raster_opacity: 'Raster opacity',
+      hillshade_exaggeration: 'Exaggeration',
+      hillshade_shadow_color: 'Shadow color',
+      hillshade_highlight_color: 'Highlight color',
+      fill_extrusion_color: 'Extrusion color',
+      fill_extrusion_opacity: 'Extrusion opacity',
+      fill_extrusion_height: 'Extrusion height',
+      heatmap_opacity: 'Heatmap opacity',
+      heatmap_intensity: 'Heatmap intensity',
+    },
   },
   txt: {
     job: {
       size: 'Size',
+      generate: 'Generate',
       tiles: 'Tiles',
       ese: 'E/S/E',
       time: 'Time',
@@ -348,11 +472,14 @@ export default {
     preLoader: 'Awaiting server connection...',
     initializing: 'Initializing...',
     wait_exiting_app: 'Please wait, exiting app...',
+    confirm: 'Confirm',
+    cancel: 'Cancel',
   },
   dialog: {
     actions: {
       ok: 'OK',
       cancel: 'Cancel',
+      close: 'Close',
     },
     help: {
       about: {
@@ -507,7 +634,7 @@ export default {
         timeout: 'Timeout (ms)',
         agent: 'User-Agent',
         ban_time_mode: 'Ban time mode',
-        proxy_custom: 'Use proxy',
+        proxy_custom: 'Own proxy for this job (otherwise the server proxy)',
         proxy_protocol: 'Proxy protocol',
         proxy_host: 'Proxy host',
         proxy_port: 'Proxy port',
@@ -515,9 +642,30 @@ export default {
         proxy_user: 'Proxy username',
         proxy_password: 'Proxy password',
       },
+      generate: {
+        title: 'Generate zooms',
+        from_zoom: 'Base zoom',
+        zooms: 'Zooms to make',
+        previous_zoom: 'Draw from the previous zoom',
+        update_tiles: 'Overwrite existing tiles',
+        complete_tiles: 'Complete tiles only',
+      },
+    },
+    proxy: {
+      title: 'Server proxy',
+      hint: 'Every download goes through it: map browsing and jobs. A job may name its own proxy.',
+      enable: 'Use a proxy',
+      tor: 'The proxy is Tor: ask for a new exit when a source answers 403',
+      tor_password: 'Tor control password (not the hash)',
+      tor_port: 'Tor control port',
+    },
+    api_key: {
+      title: 'API key: {name}',
+      label: 'API key',
     },
     filesystem_tree: {
-      title: 'Storage folder: {name}',
+      title: 'Storage: {name}',
+      root: 'Computer',
       create: {
         title: 'Create folder',
         message: 'Folder name',
@@ -526,11 +674,16 @@ export default {
         title: 'Rename folder',
         message: 'New folder name',
       },
+      mbtiles: {
+        title: 'Create MBTiles file',
+        message: 'File name',
+      },
       errors: {
         read_folder: 'Unable to read folder.',
         create_folder: 'Unable to create folder.',
         rename_folder: 'Unable to rename folder.',
         read_server_folder: 'Unable to read server folder.',
+        create_mbtiles: 'Unable to create MBTiles file.',
         select_folder_to_rename: 'Select folder to rename.',
       },
     },

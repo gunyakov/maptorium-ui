@@ -8,6 +8,7 @@ import { setCachedMapBarProgress, type CachedMapProgress } from 'src/composables
 class MAPTORIUMCACHEDMAP implements maplibregl.IControl {
   private _map: maplibregl.Map | null = null;
   private _cachedMap: CachedTilesInfo | null = null;
+  private _waitingForStyle = false;
   private _lastDrawTime = Math.floor(Date.now() / 1000);
   private _options = {
     colorMissing: 'rgb(0, 0, 0)',
@@ -38,6 +39,14 @@ class MAPTORIUMCACHEDMAP implements maplibregl.IControl {
 
   public setData(cachedMap: CachedTilesInfo) {
     this._cachedMap = cachedMap;
+    this._options.tileSize = cachedMap.tileSize ?? 256;
+    this._redraw();
+  }
+
+  /** Removes the view, e.g. when another user logs in. */
+  public clear() {
+    if (!this._cachedMap) return;
+    this._cachedMap = { map: '', zoom: 0, tiles: {} };
     this._redraw();
   }
 
@@ -67,6 +76,17 @@ class MAPTORIUMCACHEDMAP implements maplibregl.IControl {
   }
   private _redraw() {
     if (!this._map || !this._cachedMap) return;
+    // Sources can be added only to a loaded style: draw once it is.
+    if (!this._map.isStyleLoaded()) {
+      if (!this._waitingForStyle) {
+        this._waitingForStyle = true;
+        this._map.once('idle', () => {
+          this._waitingForStyle = false;
+          this._redraw();
+        });
+      }
+      return;
+    }
 
     this._geojsonEmpty.features = [];
     this._geojsonMissing.features = [];

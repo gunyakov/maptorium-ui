@@ -7,6 +7,7 @@ import { layerManipulator } from 'src/map/LayerManipulator';
 import { drawer } from 'src/map/Drawer';
 import TileGrid from 'src/map/TileGrid';
 import CachedMap from 'src/map/CachedMap';
+import mapInspector from 'src/map/MapInspector';
 import GPSMarker from 'src/map/GPSMarker';
 import RouteControl from 'src/map/RouteControl';
 import Searoute from 'src/map/Searoute';
@@ -93,17 +94,7 @@ class MaptoriumMap {
         this._map.addControl(RouteControl, 'top-right');
         this._map.addControl(GPSMarker, 'top-right');
         this._map.addControl(Searoute, 'top-right');
-        this._map.addControl(
-          new MaplibreInspect({
-            showMapPopup: true,
-            showMapPopupOnHover: false,
-            showInspectMapPopupOnHover: false,
-            popup: new maplibregl.Popup({
-              closeButton: false,
-              closeOnClick: false,
-            }),
-          }),
-        );
+        this._map.addControl(mapInspector.getControl(), 'top-right');
         drawer.restoreSavedDrawings();
         // The server sends the GPS position only when it moves: ask for the current one.
         void GPS.now();
@@ -205,6 +196,7 @@ class MaptoriumMap {
       safeRemoveControl(GPSMarker, 'gps marker');
       safeRemoveControl(RouteControl, 'route');
       safeRemoveControl(Searoute, 'sea route');
+      safeRemoveControl(mapInspector.getControl(), 'map inspector');
       try {
         currentMap.remove();
       } catch (error) {
@@ -223,7 +215,11 @@ class MaptoriumMap {
     this.init();
   }
 
-  public getInstance(): maplibregl.Map | null {
+  /**
+   * The map if MapComponent has made it (after login), without making it.
+   * Use this to reach the map; only MapComponent calls init().
+   */
+  public current(): maplibregl.Map | null {
     return this._map;
   }
 

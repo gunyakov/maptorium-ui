@@ -10,9 +10,9 @@ export enum eMapType {
 
 export enum eMapFormat {
   raster = 'raster',
+  vector = 'vector',
   // Elevation tiles: drawn by hillshade or color-relief layers of the map's style.
   dem = 'dem',
-  vector = 'vector',
 }
 
 export enum ResponseType {
@@ -113,6 +113,8 @@ export enum TileInCache {
   empty = 'empty',
 }
 
+// The server reads GPS only over TCP: serial ports and other sources are
+// shared over TCP by maptorium-gps-gate.
 export enum GPSType {
   tcp = 'tcp',
 }

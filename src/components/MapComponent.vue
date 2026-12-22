@@ -41,7 +41,6 @@ onMounted(async () => {
   settingsStore.poiManager = false;
   settingsStore.jobManager = false;
   Alerts.showLoading('txt.preLoader');
-  console.log('Waiting for socket connection...');
   //Wait for the socket connection before initializing the map and fetching data
   while (noConnection) {
     await wait(1000);
