@@ -1,94 +1,55 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
-    <q-card style="min-width: 520px; max-width: 860px; width: 90vw">
-      <q-card-section class="text-h6">{{ dialogTitle }}</q-card-section>
-
+    <q-card class="q-dialog-plugin help-card">
+      <q-card-section class="text-h6">{{ t('dialog.help.main.title') }}</q-card-section>
       <q-card-section class="q-pt-none" style="max-height: 65vh; overflow-y: auto">
-        <div class="text-body1 q-mb-md">{{ t('dialog.help.main.intro') }}</div>
+        <p>{{ t('dialog.help.main.intro') }}</p>
+        <p class="text-caption text-grey">{{ t('dialog.help.main.data_disclaimer') }}</p>
 
-        <div v-for="section in sections" :key="section.title" class="q-mb-md">
-          <div class="text-subtitle1 text-weight-medium q-mb-xs">{{ section.title }}</div>
-          <ul class="q-mt-none q-mb-none q-pl-md">
-            <li v-for="item in section.items" :key="item" class="q-mb-xs">
-              {{ item }}
-            </li>
-          </ul>
+        <div v-for="section in sections" :key="section" class="q-mb-sm">
+          <div class="text-subtitle2">{{ t(`dialog.help.main.sections.${section}.title`) }}</div>
+          <div>{{ t(`dialog.help.main.sections.${section}.text`) }}</div>
         </div>
-      </q-card-section>
 
+        <p class="q-mt-md">{{ t('dialog.help.main.question', { email: authorEmail }) }}</p>
+      </q-card-section>
       <q-card-actions align="right">
-        <q-btn color="primary" :label="t('dialog.actions.ok')" @click="onOKClick" />
+        <q-btn flat :label="t('dialog.actions.close')" color="primary" @click="onDialogOK" />
       </q-card-actions>
     </q-card>
   </q-dialog>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
 import { useDialogPluginComponent } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { ModalsList } from 'src/composables/useDialogs';
 
-const { t } = useI18n();
-
-const props = defineProps<{
-  modalName: ModalsList;
-}>();
-
-const dialogTitle = computed(() => t(`dialog.${props.modalName}.title`));
-
-const sections = computed(() => [
-  {
-    title: t('dialog.help.main.basemap.title'),
-    items: [
-      t('dialog.help.main.basemap.step1'),
-      t('dialog.help.main.basemap.step2'),
-      t('dialog.help.main.basemap.step3'),
-    ],
-  },
-  {
-    title: t('dialog.help.main.layers.title'),
-    items: [
-      t('dialog.help.main.layers.step1'),
-      t('dialog.help.main.layers.step2'),
-      t('dialog.help.main.layers.step3'),
-    ],
-  },
-  {
-    title: t('dialog.help.main.draw.title'),
-    items: [
-      t('dialog.help.main.draw.step1'),
-      t('dialog.help.main.draw.step2'),
-      t('dialog.help.main.draw.step3'),
-    ],
-  },
-  {
-    title: t('dialog.help.main.gps.title'),
-    items: [
-      t('dialog.help.main.gps.step1'),
-      t('dialog.help.main.gps.step2'),
-      t('dialog.help.main.gps.step3'),
-      t('dialog.help.main.gps.step4'),
-      t('dialog.help.main.gps.step5'),
-      t('dialog.help.main.gps.step6'),
-      t('dialog.help.main.gps.step7'),
-    ],
-  },
-  {
-    title: t('dialog.help.main.view.title'),
-    items: [t('dialog.help.main.view.step1'), t('dialog.help.main.view.step2')],
-  },
-  {
-    title: t('dialog.help.main.file.title'),
-    items: [t('dialog.help.main.file.step1'), t('dialog.help.main.file.step2')],
-  },
-]);
+defineOptions({
+  name: 'HelpDialog',
+});
 
 defineEmits([...useDialogPluginComponent.emits]);
 
+const { t } = useI18n();
 const { dialogRef, onDialogHide, onDialogOK } = useDialogPluginComponent();
 
-const onOKClick = () => {
-  onDialogOK({ data: true });
-};
+const authorEmail = 'web@gunyakov.pro';
+const sections = [
+  'maps',
+  'layers',
+  'styles',
+  'formats',
+  'draw',
+  'gps',
+  'view',
+  'pro',
+  'downloads',
+] as const;
 </script>
+
+<style scoped>
+.help-card {
+  width: 700px;
+  max-width: 90vw;
+}
+</style>

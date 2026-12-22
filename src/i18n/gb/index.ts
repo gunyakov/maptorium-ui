@@ -46,11 +46,13 @@ export default {
         from_zoom_invalid: 'Invalid base zoom value.',
         generate_flags_invalid: 'Generate flags are invalid. Skip add job to queue.',
         date_invalid: 'Pick a date for overwriting tiles.',
-        proxy_invalid: 'Check the job proxy: protocol, host, port, and the login if authorization is on.',
+        proxy_invalid:
+          'Check the job proxy: protocol, host, port, and the login if authorization is on.',
         too_many_tiles: 'Too many tiles for one job. Use a smaller polygon or fewer zooms.',
         generate_zoom_relation_invalid: 'Generated zooms must be less than base zoom.',
         generate_format_invalid: 'Only image maps can be generated.',
-        generate_zoom_too_far: 'Base zoom is too far: a tile can be drawn from at most 8 zooms up. Turn on "Draw from the previous zoom".',
+        generate_zoom_too_far:
+          'Base zoom is too far: a tile can be drawn from at most 8 zooms up. Turn on "Draw from the previous zoom".',
       },
     },
     core: {
@@ -79,7 +81,8 @@ export default {
       map_storage: {
         map_id_missing: 'Map ID is missing.',
         path_missing: 'Storage path is missing.',
-        path_invalid: 'Selected path is invalid: pick a folder or an .mbtiles file in an existing folder.',
+        path_invalid:
+          'Selected path is invalid: pick a folder or an .mbtiles file in an existing folder.',
         update_failed: 'Unable to update map storage path.',
         updated: 'Map storage path was updated.',
       },
@@ -234,7 +237,8 @@ export default {
     api_key: {
       updated: 'API key updated.',
       save_failed: 'Unable to save API key.',
-      required: 'This map/layer requires an API key. Please click the key icon and add a valid API key before activating it.',
+      required:
+        'This map/layer requires an API key. Please click the key icon and add a valid API key before activating it.',
     },
     poi_backup: {
       export_done: 'POI backup was exported.',
@@ -496,48 +500,50 @@ export default {
         copyright: 'Copyright (c) 2020-2026 Maptorium Team. All rights reserved.',
       },
       main: {
-        title: 'Maptorium Help',
+        title: 'How to use Maptorium',
         intro:
-          'This quick guide describes key application functions: basemap switching, layer control and GPS tools.',
-        basemap: {
-          title: 'Change Basemap',
-          step1: 'Open the Maps menu in the top panel.',
-          step2: 'Select the map source (OSM, Google, Mapbox, Yandex, etc.).',
-          step3: 'The selected map becomes the active basemap immediately.',
+          'Maptorium lets you browse, download and manage offline map tiles from multiple providers, alongside GPS tracking and POI tools.',
+        data_disclaimer:
+          'Map data and tiles are provided by third-party map services (Mapbox, Google, OpenStreetMap, ArcGIS, Yandex and others). These sources are not part of Maptorium, and their availability, accuracy and terms of use are outside our control.',
+        sections: {
+          maps: {
+            title: 'Maps',
+            text: 'Use the Maps menu to switch the active base map. Providers marked with a key icon require an API key — click the key icon next to the map name and add a valid key before the map can be activated.',
+          },
+          layers: {
+            title: 'Layers',
+            text: 'Use the Layers menu to toggle overlay layers on top of the base map. Overlays can be freely combined with any base map, and some may also require an API key.',
+          },
+          styles: {
+            title: 'Styles',
+            text: 'The Styles menu appears after Layers only when a map or layer on screen has more than one style. It lists those maps and layers; open one to choose its style.',
+          },
+          formats: {
+            title: 'Map & layer types',
+            text: 'Each item in the Maps and Layers menus shows its format in parentheses: V for vector tiles, R for raster tiles, and DEM for elevation/terrain data.',
+          },
+          draw: {
+            title: 'Drawing',
+            text: 'The Draw menu lets you place points, polylines, polygons or a tile-download square directly on the map for measuring, marking, or selecting an area to work with.',
+          },
+          gps: {
+            title: 'GPS',
+            text: 'The GPS menu connects to a GPS device, records and displays routes, and can center or follow the map on your current GPS position.',
+          },
+          view: {
+            title: 'View',
+            text: 'The View menu toggles dark mode, globe mode, the POI manager, the GPS info panel, the job manager, and the tile grid overlay.',
+          },
+          pro: {
+            title: 'Pro',
+            text: 'The Pro menu adds advanced tools: Inspect Map (highlights raw vector layers via MapLibre Inspect), the Layer Inspector (live-edit paint properties of every layer currently on the map), and User Styles (save the current map look under a name and reapply or delete it later).',
+          },
+          downloads: {
+            title: 'Downloading tiles',
+            text: 'Draw a tile square over the area you need, then choose "Download..." to queue a tile download job. Progress can be tracked in the Job Manager.',
+          },
         },
-        layers: {
-          title: 'Add / Remove Layer',
-          step1: 'Open the Layers menu to manage visible map layers.',
-          step2: 'Enable a layer to add it to the map and disable it to remove it.',
-          step3: 'Use View options to show POI manager and other data controls.',
-        },
-        draw: {
-          title: 'Draw Tools',
-          step1: 'Use Draw to create points, polylines, polygons or tile squares.',
-          step2:
-            'Right-click drawn geometry to open context actions (properties, edit, move, delete).',
-          step3: 'Use Save/Delete/Cancel controls while editing geometry.',
-        },
-        gps: {
-          title: 'GPS Menu (Short Description)',
-          step1: 'GPS service: Start/stop GPS receiver and open GPS options.',
-          step2: 'Route -> Record: enable or disable route recording.',
-          step3: 'Route -> Show on map: toggle route visibility.',
-          step4: 'Route -> Start new route: begin a new track with a custom name.',
-          step5: 'Route -> Sample time / Distance to go / Load from file: route utilities.',
-          step6: 'History: clear route history or show/hide saved routes.',
-          step7: 'Center on GPS Position: lock map centering to current GPS coordinates.',
-        },
-        view: {
-          title: 'View Menu',
-          step1: 'Toggle dark mode, globe mode and tile grid rendering.',
-          step2: 'Open POI Manager, GPS info and Job Manager panels.',
-        },
-        file: {
-          title: 'File / Preferences',
-          step1: 'In Preferences you can change language, network mode and POI backups.',
-          step2: 'Use Force reload map to refresh map state when needed.',
-        },
+        question: 'Still have a question? Contact the developer at {email}.',
       },
     },
     cached_map: {
