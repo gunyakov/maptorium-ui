@@ -3,6 +3,8 @@ import request from './ajax';
 import { useNetworkMode } from 'src/composables/useNetworkMode';
 import { useGPS } from 'src/composables/useGPS';
 import { DownloadMode } from 'src/enum';
+import GPS from 'src/API/GPS';
+import Routes from 'src/API/Routes';
 
 export default async function init() {
   // Placeholder for any initialization logic needed for the API module
@@ -17,5 +19,8 @@ export default async function init() {
     gps.data.value.port = data.gpsServer?.port || 2947;
     gps.run.value = data.gpsServiceRun || false;
     gps.record.value = data.recordRoute || false;
+    if (data.distanceToGo) GPS.distanceToGo(Number(data.distanceToGo), data.units);
   }
+  // Distance run counts from the start of the current recorded route.
+  GPS.Points(await Routes.Points());
 }

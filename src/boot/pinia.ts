@@ -16,8 +16,7 @@ export default defineBoot(({ app } /* { app, router, ... } */) => {
   app.use(pinia);
 
   const settings = useSettingsStore();
-  // Ensure side panels are closed on startup (override any older persisted values)
-  settings.jobManager = false;
+  // The POI panel starts closed; the job manager keeps its saved state.
   settings.poiManager = false;
   if (settings.locale) {
     const i18n = getI18nInstance();

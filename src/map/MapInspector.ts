@@ -46,7 +46,6 @@ class MapInspector {
       this._control = new window.MaplibreInspect({
         showInspectButton: false,
         showInspectMap: useSettingsStore().inspectMode,
-        showMapPopup: true,
         showMapPopupOnHover: false,
         showInspectMapPopupOnHover: false,
         popup: new maplibregl.Popup({

@@ -39,7 +39,6 @@ socket.on('pong', () => {
 onMounted(async () => {
   const settingsStore = useSettingsStore();
   settingsStore.poiManager = false;
-  settingsStore.jobManager = false;
   Alerts.showLoading('txt.preLoader');
   //Wait for the socket connection before initializing the map and fetching data
   while (noConnection) {

@@ -8,6 +8,7 @@ import type {
   TileInCache,
   GPSType,
   NetworkMode,
+  DistanceUnits,
 } from './enum';
 export interface iMapItem {
   id: string;
@@ -80,6 +81,14 @@ export interface DefaultConfig {
   gpsServer?: GPSConfig;
   apiKeys?: { [id: string]: string };
   mapStoragePaths?: { [id: string]: string };
+  distanceToGo?: number;
+  units?: keyof typeof DistanceUnits;
+}
+
+/** Distance left to run, as entered in the Distance to go dialog. */
+export interface DistanceToGo {
+  distance: number;
+  units: keyof typeof DistanceUnits;
 }
 
 export interface GPSConfig {

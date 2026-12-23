@@ -75,6 +75,7 @@ export const useSettingsStore = defineStore('settings', {
       return '2.1.0';
     },
   },
+  // jobManager is persisted: the download panel reopens as it was left.
   // layerInspector deliberately excluded: Layer Inspector must always start
   // closed on app launch, regardless of whether it was left open last time.
   persist: {

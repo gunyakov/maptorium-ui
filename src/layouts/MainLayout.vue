@@ -18,7 +18,7 @@
       <TopBarMenuComponent />
     </q-header>
 
-    <q-drawer v-if="auth.isAdmin" v-model="jobManagerOpen" bordered show-if-above :width="320">
+    <q-drawer v-if="auth.isAdmin" v-model="jobManagerOpen" bordered :width="320">
       <JobManager />
     </q-drawer>
 

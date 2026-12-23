@@ -1,7 +1,7 @@
 //----------------------------------------------------------------------------------------------------------------------
 //MAPTORIUM GPSCoords interface
 //----------------------------------------------------------------------------------------------------------------------
-import type { GPSConfig, GPSCoords } from 'src/interface';
+import type { DistanceToGo, GPSConfig, GPSCoords } from 'src/interface';
 import type { Feature, GeoJsonProperties, LineString } from 'geojson';
 //----------------------------------------------------------------------------------------------------------------------
 //List of GPS events
@@ -34,6 +34,11 @@ const dialogs = useDialogs();
 import { usePOIStore } from 'src/stores/poi';
 import { useGPS } from 'src/composables/useGPS';
 const gps = useGPS();
+/** Meters between two route points; 0 when either is missing. */
+function legMeters(from: GPSCoords | undefined, to: GPSCoords | undefined): number {
+  if (!from || !to) return 0;
+  return turf.distance([from.lng, from.lat], [to.lng, to.lat], { units: 'meters' });
+}
 //----------------------------------------------------------------------------------------------------------------------
 //MAPTORIUM CLASS to handle GPS events and control GPS service on server
 //----------------------------------------------------------------------------------------------------------------------
@@ -41,6 +46,7 @@ class MAPTORIUMGPS {
   private _lastCoords: GPSCoords = { lat: 0, lng: 0, dir: 0 };
 
   public _distanceToGo: number = 0;
+  private _distanceToGoInput: DistanceToGo = { distance: 0, units: 'nmile' };
   public _distanceRun: number = 0;
   public distanceRun: Ref<number> = ref(0);
   public leaveDistance: Ref<number> = ref(0);
@@ -92,20 +98,17 @@ class MAPTORIUMGPS {
 
         const speed = (dist / this.units / time) * 3600;
 
-        if (speed > 0) {
-          this.speed.value = Math.round(speed * 100) / 100;
-          this.time.value = secondsToHms((this.leaveDistance.value / speed) * 3600);
-        }
+        if (speed > 0) this.speed.value = Math.round(speed * 100) / 100;
 
         if (!dir) {
           const prevPoint = this._speedLog[this._speedLog.length - 2];
           const currentPoint = this._speedLog[this._speedLog.length - 1];
           if (prevPoint && currentPoint) {
-            this.dir.value =
-              Math.round(
-                turf.bearing([prevPoint.lat, prevPoint.lng], [currentPoint.lat, currentPoint.lng]) /
-                  100,
-              ) * 100;
+            const bearing = turf.bearing(
+              [prevPoint.lng, prevPoint.lat],
+              [currentPoint.lng, currentPoint.lat],
+            );
+            this.dir.value = Math.round(((bearing + 360) % 360) * 100) / 100;
           }
         }
       }
@@ -115,20 +118,21 @@ class MAPTORIUMGPS {
       this._fire(GPSEvents.update, lat, lng, dir);
       if (gps.center.value) this._fire(GPSEvents.center, lat, lng);
       if (gps.follow.value) this._fire(GPSEvents.follow, lat, lng);
-      if (this._points.length > 2) {
-        const lastPoint = this._points[this._points.length - 1];
-        if (lastPoint) {
-          const lastDistance = turf.distance([lastPoint.lng, lastPoint.lat], [lng, lat], {
-            units: 'meters',
-          });
-          this.distanceRun.value =
-            Math.round(((this._distanceRun + lastDistance) / this.units) * 100) / 100;
-          //Calculate how much distance still need run
-          this.leaveDistance.value = this._distanceToGo / this.units - this.distanceRun.value;
-          if (this.leaveDistance.value < 0) this.leaveDistance.value = 0;
-        }
-      }
+      this._updateProgress();
     }
+  }
+  /**
+   * Recompute distance run, distance left and time to go. Distance run is the
+   * recorded route plus the leg from its last point to the current position.
+   */
+  private _updateProgress(): void {
+    const here = this._lastCoords.lat !== 0 ? this._lastCoords : undefined;
+    const runMeters = this._distanceRun + legMeters(this._points[this._points.length - 1], here);
+    this.distanceRun.value = Math.round((runMeters / this.units) * 100) / 100;
+    const leftMeters = Math.max(0, this._distanceToGo - runMeters);
+    this.leaveDistance.value = leftMeters / this.units;
+    const hoursLeft = this.speed.value > 0 ? this.leaveDistance.value / this.speed.value : 0;
+    this.time.value = hoursLeft > 0 ? secondsToHms(hoursLeft * 3600) : '';
   }
   /** Function to override geolocation in browser*/
   // overrideGeolocation(lat: number, lon: number, dir: number, speed: number) {
@@ -174,8 +178,11 @@ class MAPTORIUMGPS {
    * Set units coeficient to convert distance
    */
   setUnits(units: keyof typeof DistanceUnits) {
-    this.units = DistanceUnits[units];
+    const factor = DistanceUnits[units];
+    this.speed.value = Math.round(((this.speed.value * this.units) / factor) * 100) / 100;
+    this.units = factor;
     this.untisKey = units;
+    this._updateProgress();
   }
   /**
    * Start server GPS service
@@ -228,7 +235,7 @@ class MAPTORIUMGPS {
       'dialog.gps.route_new_name.descr',
     )) as false | string;
     if (name) {
-      await request<boolean>('gps.routenew', { name: name }, 'post', true);
+      if (await request<boolean>('gps.routenew', { name: name }, 'post', true)) this.Points(false);
     }
   }
 
@@ -306,33 +313,27 @@ class MAPTORIUMGPS {
    * SET distance to go for time calculation
    */
   public async distanceToGoModal() {
-    const data = (await dialogs(ModalsList.DistanceToGO, {
-      distance: this._distanceToGo,
-    })) as
+    const data = (await dialogs(ModalsList.DistanceToGO, { ...this._distanceToGoInput })) as
       | false
-      | {
-          distance: number;
-          units: keyof typeof DistanceUnits;
-        };
-    if (data) {
-      if (
-        await request<boolean>(
-          'core.default',
-          { distanceToGo: data.distance, units: data.units },
-          'post',
-          true,
-        )
-      ) {
-        this.distanceToGo(data.distance, data.units);
-      }
-    }
-    return this._distanceToGo;
+      | DistanceToGo;
+    if (!data) return;
+    const saved = await request<boolean>(
+      'core.default',
+      { distanceToGo: data.distance, units: data.units },
+      'post',
+      true,
+    );
+    if (saved) this.distanceToGo(data.distance, data.units);
   }
-
+  /**
+   * Distance to go as the user entered it; kept in meters for the math.
+   */
   public distanceToGo(distance: number, units: keyof typeof DistanceUnits = 'nmile') {
-    this.units = DistanceUnits[units];
-    this._distanceToGo = distance * this.units;
-    this.untisKey = units;
+    const factor = DistanceUnits[units];
+    if (!Number.isFinite(distance) || distance < 0 || factor === undefined) return;
+    this._distanceToGoInput = { distance, units };
+    this._distanceToGo = distance * factor;
+    this._updateProgress();
   }
 
   public async GPSConfigModal() {
@@ -346,40 +347,20 @@ class MAPTORIUMGPS {
    * @param points - GPS coords array
    */
   public Points(points: Array<GPSCoords> | false) {
-    if (points) {
-      this._points = points;
-      this._distanceRun = 0;
-      for (let i = 1; i < this._points.length; i++) {
-        const prevPoint = this._points[i - 1];
-        const currentPoint = this._points[i];
-        if (prevPoint && currentPoint) {
-          this._distanceRun +=
-            Math.floor(
-              turf.distance([prevPoint.lng, prevPoint.lat], [currentPoint.lng, currentPoint.lat], {
-                units: 'meters',
-              }) * 100,
-            ) / 100;
-        }
-      }
-      this.distanceRun.value = Math.round((this._distanceRun / this.units) * 100) / 100;
+    this._points = points || [];
+    this._distanceRun = 0;
+    for (let i = 1; i < this._points.length; i++) {
+      this._distanceRun += legMeters(this._points[i - 1], this._points[i]);
     }
+    this._updateProgress();
   }
 
   public RoutePoint(lat: number, lng: number) {
-    this._points.push({ lat, lng, dir: 0 });
-    if (this._points.length > 1) {
-      const length = this._points.length - 1;
-      const prevPoint = this._points[length - 1];
-      const currentPoint = this._points[length];
-      if (prevPoint && currentPoint) {
-        this._distanceRun += turf.distance(
-          [prevPoint.lng, prevPoint.lat],
-          [currentPoint.lng, currentPoint.lat],
-          { units: 'meters' },
-        );
-        this.distanceRun.value = Math.round((this._distanceRun / this.units) * 100) / 100;
-      }
-    }
+    const prevPoint = this._points[this._points.length - 1];
+    const point = { lat, lng, dir: 0 };
+    this._points.push(point);
+    this._distanceRun += legMeters(prevPoint, point);
+    this._updateProgress();
   }
 
   public get lastCoords() {
