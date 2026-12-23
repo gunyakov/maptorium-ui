@@ -22,12 +22,12 @@
       <JobManager />
     </q-drawer>
 
-    <q-drawer v-model="poiManagerOpen" side="right" bordered show-if-above :width="320">
+    <q-drawer v-model="poiManagerOpen" side="right" bordered :width="320">
       <POIManager />
     </q-drawer>
 
     <!--
-      No show-if-above here (unlike the drawers above): that prop forces the
+      No show-if-above on any drawer here: that prop forces the
       drawer open on initial render whenever the viewport is above the
       breakpoint, REGARDLESS of v-model - which is exactly why this kept
       appearing on startup even with layerInspector excluded from persisted

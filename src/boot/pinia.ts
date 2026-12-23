@@ -16,8 +16,6 @@ export default defineBoot(({ app } /* { app, router, ... } */) => {
   app.use(pinia);
 
   const settings = useSettingsStore();
-  // The POI panel starts closed; the job manager keeps its saved state.
-  settings.poiManager = false;
   if (settings.locale) {
     const i18n = getI18nInstance();
     if (typeof i18n.global.locale === 'string') {

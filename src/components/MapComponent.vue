@@ -19,7 +19,6 @@ import CachedMapBar from 'src/components/CachedMapBar.vue';
 import DrawMeasureOverlay from 'src/components/DrawMeasureOverlay.vue';
 import RouteHoverMeasureOverlay from 'src/components/RouteHoverMeasureOverlay.vue';
 import SeaRouteHoverOverlay from 'src/components/SeaRouteHoverOverlay.vue';
-import { useSettingsStore } from 'src/stores/settings';
 import { useAuthStore } from 'src/stores/auth';
 import Routes from 'src/API/Routes';
 import init from 'src/API/init';
@@ -37,8 +36,6 @@ socket.on('pong', () => {
 });
 //On component mount
 onMounted(async () => {
-  const settingsStore = useSettingsStore();
-  settingsStore.poiManager = false;
   Alerts.showLoading('txt.preLoader');
   //Wait for the socket connection before initializing the map and fetching data
   while (noConnection) {
